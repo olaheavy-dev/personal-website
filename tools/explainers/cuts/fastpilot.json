@@ -1,0 +1,34 @@
+{
+  "picks": [
+    {
+      "scene": "02-ask",
+      "from": 31,
+      "to": 36,
+      "caption": "The answer streams in as it's written."
+    },
+    {
+      "scene": "03-sources",
+      "from": 38,
+      "to": 42,
+      "caption": "Every claim carries a citation."
+    },
+    {
+      "scene": "05-retrieval",
+      "from": 6,
+      "to": 11.5,
+      "caption": "Behind every answer, FastPilot searches the docs two ways at once in Qdrant: by meaning, and by exact words."
+    },
+    {
+      "scene": "06-agent",
+      "from": 137,
+      "to": 143,
+      "caption": "In Agent mode, you watch it work. It plans an endpoint, writes the code and runs it, showing you each step."
+    },
+    {
+      "scene": "07-playground",
+      "from": 154,
+      "to": 158.4,
+      "caption": "In the Playground, the code is yours. Change it, run it, and if it fails, ask for a fix."
+    }
+  ]
+}

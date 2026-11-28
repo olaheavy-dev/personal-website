@@ -1,41 +1,16 @@
-import { useEffect, useState } from "react";
-import { Composition, cancelRender, continueRender, delayRender, staticFile } from "remotion";
-import type { Scene } from "./manifest";
+import { Composition, staticFile } from "remotion";
+import cut from "../cuts/fastpilot.json";
+import { FastPilotCut } from "./compositions/FastPilotCut";
+import { FastPilotDemo, demoFrames } from "./compositions/FastPilotDemo";
+import { FPS as DEMO_FPS } from "./compositions/parts";
+import { type Manifest, type Scene, loadManifest } from "./manifest";
+import { cutFrames } from "./timeline";
 import { previewRetrieval, previewRunner } from "./previewScenes";
 import { RetrievalScene, retrievalFrames } from "./scenes/RetrievalScene";
 import { RunnerScene, runnerFrames } from "./scenes/RunnerScene";
-import type { Tokens } from "./tokens";
+import { useAssets } from "./useAssets";
 
-const FPS = 30;
-
-/** Loads the site colours and fonts that `pnpm --filter explainers prepare-assets` copied into public/. */
-function useAssets(): Tokens | null {
-  const [tokens, setTokens] = useState<Tokens | null>(null);
-  useEffect(() => {
-    const handle = delayRender("tokens and fonts");
-    (async () => {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = staticFile("fonts/fonts.css");
-      document.head.appendChild(link);
-      await new Promise((ok, fail) => {
-        link.onload = ok;
-        link.onerror = () =>
-          fail(new Error("fonts.css is missing: run pnpm --filter explainers prepare-assets"));
-      });
-      await Promise.all(
-        ['700 40px "Bricolage Grotesque"', "400 28px Geist", '500 26px "Geist Mono"'].map((f) =>
-          document.fonts.load(f, "Aa'"),
-        ),
-      );
-      const res = await fetch(staticFile("tokens.json"));
-      if (!res.ok) throw new Error("tokens.json is missing: run pnpm --filter explainers prepare-assets");
-      setTokens((await res.json()) as Tokens);
-      continueRender(handle);
-    })().catch((e) => cancelRender(e));
-  }, []);
-  return tokens;
-}
+const FPS = DEMO_FPS;
 
 type Props = { scene: Scene };
 
@@ -49,9 +24,53 @@ function Runner({ scene }: Props) {
   return tokens ? <RunnerScene scene={scene} tokens={tokens} /> : null;
 }
 
+type DemoInput = { manifest: Manifest | null };
+
+/** Reads the manifest that `pnpm --filter explainers prepare-footage` copied into public/footage/fastpilot. */
+async function fetchManifest(): Promise<Manifest> {
+  const res = await fetch(staticFile("footage/fastpilot/manifest.json"));
+  if (!res.ok) throw new Error("manifest.json is missing: run pnpm --filter explainers prepare-footage");
+  const json = (await res.json()) as { scenes?: { audio: string }[] };
+  // prepare-footage has already checked that every audio file exists on disk.
+  return loadManifest(json, new Set((json.scenes ?? []).map((s) => s.audio)));
+}
+
+function Demo({ manifest }: DemoInput) {
+  const tokens = useAssets();
+  return tokens && manifest ? <FastPilotDemo manifest={manifest} tokens={tokens} /> : null;
+}
+
+function Cut({ manifest }: DemoInput) {
+  const tokens = useAssets();
+  return tokens && manifest ? <FastPilotCut manifest={manifest} cut={cut} tokens={tokens} /> : null;
+}
+
 export function Root() {
   return (
     <>
+      <Composition
+        id="FastPilotDemo"
+        component={Demo}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={1}
+        defaultProps={{ manifest: null } as DemoInput}
+        calculateMetadata={async () => {
+          const manifest = await fetchManifest();
+          return { durationInFrames: demoFrames(manifest), props: { manifest } };
+        }}
+      />
+      <Composition
+        id="FastPilotCut"
+        component={Cut}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={cutFrames(cut, FPS)}
+        defaultProps={{ manifest: null } as DemoInput}
+        calculateMetadata={async () => ({ props: { manifest: await fetchManifest() } })}
+      />
       <Composition
         id="retrieval"
         component={Retrieval}

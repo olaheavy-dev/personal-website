@@ -45,9 +45,34 @@ function Pill({ text, tokens, style }: { text: string; tokens: Tokens; style: CS
   );
 }
 
-/** The disclosure that the voice is AI-generated. It is in the root layer, so every frame shows it. */
+/** The label shows this long at the start and at the end of the demo. */
+export const LABEL_SECONDS = 5;
+/** It fades in and out over this long. */
+export const LABEL_FADE_SECONDS = 0.3;
+
+/**
+ * How visible the label is at a frame: 1 in the first and last LABEL_SECONDS of the demo, 0 in between,
+ * with a short fade at each edge. `total` is the composition's length in frames.
+ */
+export function labelOpacity(frame: number, total: number, fps: number): number {
+  const show = LABEL_SECONDS * fps;
+  const fade = LABEL_FADE_SECONDS * fps;
+  // Start: fully shown from frame 0, then fades out. End: fades in, then stays to the last frame.
+  const start = frame < show ? Math.min(1, (show - frame) / fade) : 0;
+  const end = Math.min(1, Math.max(0, (frame - (total - show)) / fade));
+  return Math.max(start, end);
+}
+
+/**
+ * The disclosure that the voice is AI-generated. It is in the root layer, outside the scenes, so its timing does
+ * not depend on them. It shows at the start and at the end of the demo only, so it does not cover the app.
+ */
 export function NarrationLabel({ text, tokens }: { text: string; tokens: Tokens }) {
-  return <Pill text={text} tokens={tokens} style={{ right: 40, bottom: 28 }} />;
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const opacity = labelOpacity(frame, durationInFrames, fps);
+  if (opacity <= 0) return null;
+  return <Pill text={text} tokens={tokens} style={{ right: 40, bottom: 28, opacity }} />;
 }
 
 /** Shown while footage plays faster than it was recorded. Top right, clear of the narration label. */

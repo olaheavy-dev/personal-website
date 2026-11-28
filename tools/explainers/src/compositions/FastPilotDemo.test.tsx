@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Manifest, Scene } from "../manifest";
 import type { Tokens } from "../tokens";
 import { FastPilotDemo } from "./FastPilotDemo";
-import { EXPLAINERS, NarrationLabel } from "./parts";
+import { EXPLAINERS, NarrationLabel, labelOpacity } from "./parts";
 
 const tokens: Tokens = { paper: "#fff", ink: "#000", lilac: "#a", teal: "#b", tealText: "#c" };
 const scene: Scene = {
@@ -56,7 +56,7 @@ describe("FastPilotDemo", () => {
     expect(label).toBeDefined();
     expect((label!.props as { text: string }).text).toBe("Narration is AI-generated");
   });
-  it("keeps the label out of every Sequence, so it shows on every frame", () => {
+  it("keeps the label out of every Sequence, so its timing does not depend on the scenes", () => {
     const sequences = elementsIn(root.props.children).filter((el) => el.type === Sequence);
     expect(sequences).toHaveLength(manifest.scenes.length);
     for (const s of sequences) expect(contains(s, NarrationLabel)).toBe(false);
@@ -65,5 +65,31 @@ describe("FastPilotDemo", () => {
     for (const s of manifest.scenes.filter((x) => x.kind === "explainer")) {
       expect(EXPLAINERS[s.name], s.name).toBeDefined();
     }
+  });
+  describe("label timing", () => {
+    const total = 4056;
+    const fps = 30;
+    it("is visible at frame 0 and on the last frame", () => {
+      expect(labelOpacity(0, total, fps)).toBe(1);
+      expect(labelOpacity(total - 1, total, fps)).toBe(1);
+    });
+    it("is visible through the first 4.7 s and the last 4.7 s", () => {
+      expect(labelOpacity(Math.round(4.7 * fps), total, fps)).toBe(1);
+      expect(labelOpacity(total - Math.round(4.7 * fps), total, fps)).toBe(1);
+    });
+    it("is hidden in the middle", () => {
+      expect(labelOpacity(Math.floor(total / 2), total, fps)).toBe(0);
+      expect(labelOpacity(5 * fps, total, fps)).toBe(0);
+      expect(labelOpacity(total - 5 * fps - 1, total, fps)).toBe(0);
+    });
+    it("fades over about 0.3 s", () => {
+      const half = labelOpacity(Math.round(4.85 * fps), total, fps);
+      expect(half).toBeGreaterThan(0);
+      expect(half).toBeLessThan(1);
+    });
+    it("follows the total length, not fixed frames", () => {
+      expect(labelOpacity(2000, 4000 + 20, fps)).toBe(0);
+      expect(labelOpacity(2000, 2100, fps)).toBe(1);
+    });
   });
 });

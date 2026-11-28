@@ -6,9 +6,11 @@ import { CorpusScene } from "../scenes/CorpusScene";
 import { QualityScene } from "../scenes/QualityScene";
 import { RetrievalScene } from "../scenes/RetrievalScene";
 import { RunnerScene } from "../scenes/RunnerScene";
-import type { Tokens } from "../tokens";
+import { type Tokens, px } from "../tokens";
 import { FONT } from "../ui";
 
+// Type, spacing and radii come from the design tokens (see `px` in tokens.ts). The numbers that place things on the
+// canvas (edge offsets of full frame boxes, video size, border widths) are layout geometry and stay numeric.
 export const FPS = 30;
 export const FOOTAGE_DIR = "footage/fastpilot";
 
@@ -30,13 +32,13 @@ function Pill({ text, tokens, style }: { text: string; tokens: Tokens; style: CS
       style={{
         position: "absolute",
         fontFamily: FONT.mono,
-        fontWeight: 500,
-        fontSize: 22,
+        fontWeight: tokens.fontWeight.medium,
+        fontSize: px(tokens.fontSize.xs),
         color: tokens.ink,
         background: tokens.paper,
         border: `2px solid ${tokens.ink}`,
-        borderRadius: 999,
-        padding: "6px 18px",
+        borderRadius: tokens.radius.full,
+        padding: `${px(tokens.space[1])}px ${px(tokens.space[2])}px`,
         ...style,
       }}
     >
@@ -72,12 +74,20 @@ export function NarrationLabel({ text, tokens }: { text: string; tokens: Tokens 
   const { fps, durationInFrames } = useVideoConfig();
   const opacity = labelOpacity(frame, durationInFrames, fps);
   if (opacity <= 0) return null;
-  return <Pill text={text} tokens={tokens} style={{ right: 40, bottom: 28, opacity }} />;
+  return (
+    <Pill
+      text={text}
+      tokens={tokens}
+      style={{ right: px(tokens.space[4]), bottom: px(tokens.space[4]), opacity }}
+    />
+  );
 }
 
 /** Shown while footage plays faster than it was recorded. Top right, clear of the narration label. */
 export function SpedUpPill({ tokens }: { tokens: Tokens }) {
-  return <Pill text="Sped up" tokens={tokens} style={{ right: 40, top: 28 }} />;
+  return (
+    <Pill text="Sped up" tokens={tokens} style={{ right: px(tokens.space[4]), top: px(tokens.space[4]) }} />
+  );
 }
 
 /** One short caption at a time, on a paper strip near the bottom. Chunks come from `captionChunks`. */
@@ -111,13 +121,13 @@ export function Captions({
       <div
         style={{
           fontFamily: FONT.body,
-          fontSize: 44,
+          fontSize: px(tokens.fontSize.lg),
           color: tokens.ink,
           background: tokens.paper,
           opacity: 0.94,
-          borderRadius: 16,
+          borderRadius: px(tokens.radius.md),
           border: `2px solid ${tokens.ink}`,
-          padding: "10px 28px",
+          padding: `${px(tokens.space[2])}px ${px(tokens.space[3])}px`,
         }}
       >
         {chunk.text}

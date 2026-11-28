@@ -1,7 +1,7 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { Scene } from "../manifest";
 import { sceneFrames, stepAt } from "../timing";
-import type { Tokens } from "../tokens";
+import { type Tokens, px } from "../tokens";
 import { Arrow, Chip, Header, Node, Stage, useLit } from "../ui";
 
 // Every word on screen is here, so the owner can approve the copy in one place.
@@ -52,7 +52,7 @@ export function RunnerScene({ scene, tokens }: { scene: Scene; tokens: Tokens })
         title={L.runner}
         dashed
       >
-        <div style={{ display: "flex", gap: 16 }}>
+        <div style={{ display: "flex", gap: px(tokens.space[2]) }}>
           <Chip tokens={tokens} text={L.noNetwork} show={s1} />
           <Chip tokens={tokens} text={L.noKeys} show={s1} />
         </div>

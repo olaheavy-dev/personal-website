@@ -1,7 +1,7 @@
 import { AbsoluteFill, OffthreadVideo, Sequence } from "remotion";
 import type { Manifest } from "../manifest";
 import { type Cut, cutTimeline } from "../timeline";
-import type { Tokens } from "../tokens";
+import { type Tokens, px } from "../tokens";
 import { Captions, ExplainerBody, FPS, VIDEO_STYLE, footageFile } from "./parts";
 
 export type CutProps = { manifest: Manifest; cut: Cut; tokens: Tokens };
@@ -10,7 +10,7 @@ export type CutProps = { manifest: Manifest; cut: Cut; tokens: Tokens };
 export const CUT_FRAME = { left: 249, top: 40, width: 1422, height: 800 } as const;
 const SCALE = CUT_FRAME.width / 1920;
 /** The caption strip is centred in the band under the frame, which ends at 1040. */
-const CAPTION_BOTTOM = 130;
+const CAPTION_BOTTOM = 120;
 
 /** The website cut: a few picks from the demo, silent, with captions only. */
 export function FastPilotCut({ manifest, cut, tokens }: CutProps) {
@@ -28,10 +28,8 @@ export function FastPilotCut({ manifest, cut, tokens }: CutProps) {
                 ...CUT_FRAME,
                 overflow: "hidden",
                 border: `2px solid ${tokens.ink}`,
-                borderRadius: 16,
-                boxSizing: "content-box",
-                marginLeft: -2,
-                marginTop: -2,
+                borderRadius: px(tokens.radius.md),
+                boxSizing: "border-box",
               }}
             >
               {/* The picture is drawn at 1920x1080 and scaled down to fit the frame. */}

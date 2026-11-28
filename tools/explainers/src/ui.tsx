@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import type { Tokens } from "./tokens";
+import { type Tokens, px } from "./tokens";
 import { stepStart } from "./timing";
 
 export const FONT = {
@@ -47,19 +47,27 @@ export function Header({
   active: number;
 }) {
   return (
+    // The x, y and size numbers in this file place things on the canvas (layout geometry), so they stay numeric.
     <div style={{ position: "absolute", left: 160, top: 80, right: 160 }}>
-      <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 64, letterSpacing: -1.5 }}>
+      <div
+        style={{
+          fontFamily: FONT.display,
+          fontWeight: tokens.fontWeight.bold,
+          fontSize: px(tokens.fontSize.xl),
+          letterSpacing: `${tokens.letterSpacing.tight}em`,
+        }}
+      >
         {title}
       </div>
-      <div style={{ display: "flex", gap: 16, marginTop: 28 }}>
+      <div style={{ display: "flex", gap: px(tokens.space[2]), marginTop: px(tokens.space[3]) }}>
         {steps.map((s, i) => (
           <div
             key={s}
             style={{
               fontFamily: FONT.mono,
-              fontSize: 24,
-              padding: "8px 20px",
-              borderRadius: 999,
+              fontSize: px(tokens.fontSize.xs),
+              padding: `${px(tokens.space[1])}px ${px(tokens.space[2])}px`,
+              borderRadius: tokens.radius.full,
               border: `2px solid ${tokens.ink}`,
               background: i === active ? tokens.teal : "transparent",
               opacity: i === active ? 1 : 0.5,
@@ -95,7 +103,7 @@ export function Node({ tokens, x, y, w, h, lit, fill, title, sub, children, dash
     top: y,
     width: w,
     height: h,
-    borderRadius: 28,
+    borderRadius: px(tokens.radius.md),
     boxSizing: "border-box",
   };
   return (
@@ -107,16 +115,25 @@ export function Node({ tokens, x, y, w, h, lit, fill, title, sub, children, dash
           left: 0,
           top: 0,
           border: `3px ${dashed ? "dashed" : "solid"} ${tokens.ink}`,
-          padding: 28,
+          padding: px(tokens.space[3]),
           display: "flex",
           flexDirection: "column",
-          gap: 12,
+          gap: px(tokens.space[2]),
         }}
       >
-        <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 40, lineHeight: 1.1 }}>
+        <div
+          style={{
+            fontFamily: FONT.display,
+            fontWeight: tokens.fontWeight.bold,
+            fontSize: px(tokens.fontSize.md),
+            lineHeight: tokens.lineHeight.snug,
+          }}
+        >
           {title}
         </div>
-        {sub ? <div style={{ fontSize: 28, lineHeight: 1.3 }}>{sub}</div> : null}
+        {sub ? (
+          <div style={{ fontSize: px(tokens.fontSize.sm), lineHeight: tokens.lineHeight.normal }}>{sub}</div>
+        ) : null}
         {children}
       </div>
     </div>
@@ -129,14 +146,14 @@ export function Chip({ tokens, text, show }: { tokens: Tokens; text: string; sho
     <div
       style={{
         fontFamily: FONT.mono,
-        fontSize: 26,
-        padding: "8px 18px",
-        borderRadius: 999,
+        fontSize: px(tokens.fontSize.sm),
+        padding: `${px(tokens.space[1])}px ${px(tokens.space[2])}px`,
+        borderRadius: tokens.radius.full,
         border: `2px solid ${tokens.ink}`,
         background: tokens.paper,
         alignSelf: "flex-start",
         opacity: show,
-        transform: `translateY(${interpolate(show, [0, 1], [12, 0])}px)`,
+        transform: `translateY(${interpolate(show, [0, 1], [px(tokens.space[2]), 0])}px)`,
       }}
     >
       {text}
@@ -195,7 +212,7 @@ export function Arrow({
             top: Math.min(y1, y2) - 44,
             textAlign: "center",
             fontFamily: FONT.mono,
-            fontSize: 24,
+            fontSize: px(tokens.fontSize.xs),
             opacity: lit,
           }}
         >

@@ -1,12 +1,15 @@
+import { readFileSync } from "node:fs";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { AbsoluteFill, Sequence } from "remotion";
 import { describe, expect, it } from "vitest";
 import type { Manifest, Scene } from "../manifest";
-import type { Tokens } from "../tokens";
+import { type Tokens, readTokens } from "../tokens";
 import { FastPilotDemo } from "./FastPilotDemo";
 import { EXPLAINERS, NarrationLabel, labelOpacity } from "./parts";
 
-const tokens: Tokens = { paper: "#fff", ink: "#000", lilac: "#a", teal: "#b", tealText: "#c" };
+const tokens: Tokens = readTokens(
+  readFileSync(new URL("../../../../src/styles/tokens.css", import.meta.url), "utf8"),
+);
 const scene: Scene = {
   name: "01-open",
   kind: "footage",

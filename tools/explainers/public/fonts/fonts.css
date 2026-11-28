@@ -1,0 +1,22 @@
+/* The latin subset of each variable font, the same files the site serves. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+  src: url(BricolageGrotesque-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url(Geist-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url(GeistMono-latin.woff2) format("woff2");
+}

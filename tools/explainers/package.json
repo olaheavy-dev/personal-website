@@ -1,0 +1,28 @@
+{
+  "name": "explainers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development only: renders the FastPilot showcase video with Remotion. Never imported by src/ and never part of the Next.js build (decision 0012).",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepare-assets": "node --experimental-strip-types scripts/prepare.ts",
+    "prepare-footage": "node --experimental-strip-types scripts/prepare-footage.ts",
+    "render:fastpilot-demo": "remotion render FastPilotDemo out/fastpilot-demo.mp4 --codec=h264 && node --experimental-strip-types scripts/write-vtt.ts",
+    "render:fastpilot-cut": "remotion render FastPilotCut out/fastpilot-cut.mp4 --codec=h264 && remotion render FastPilotCut out/fastpilot-cut.webm --codec=vp9 && remotion still FastPilotCut out/fastpilot-cut-poster.jpg --frame=60 --image-format=jpeg",
+    "write-vtt": "node --experimental-strip-types scripts/write-vtt.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.0.5"
+  }
+}

@@ -1,9 +1,8 @@
 import { AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence } from "remotion";
 import type { Manifest, Scene } from "../manifest";
-import { sceneCaption } from "../manifest";
 import { type TimelineEntry, sceneTimeline } from "../timeline";
 import type { Tokens } from "../tokens";
-import { Captions, Explainer, FPS, NarrationLabel, SpedUpPill, VIDEO_STYLE, footageFile } from "./parts";
+import { Explainer, FPS, NarrationLabel, SpedUpPill, VIDEO_STYLE, footageFile } from "./parts";
 
 export const NARRATION_LABEL = "Narration is AI-generated";
 
@@ -43,7 +42,7 @@ function Footage({ scene, tokens, src, entry }: FootageProps) {
 
 type FootageProps = { scene: Scene; tokens: Tokens; src: string; entry: TimelineEntry };
 
-/** The whole demo: footage windows and explainer scenes end to end, each with its narration and captions. */
+/** The whole demo: footage windows and explainer scenes end to end, each with its narration. Captions are in the VTT file (see `buildVtt`), so nothing covers the app. */
 export function FastPilotDemo({ manifest, tokens }: DemoProps) {
   const timeline = sceneTimeline(manifest, FPS);
   return (
@@ -63,7 +62,6 @@ export function FastPilotDemo({ manifest, tokens }: DemoProps) {
             ) : (
               <Explainer scene={scene} tokens={tokens} />
             )}
-            <Captions text={sceneCaption(scene)} seconds={scene.seconds} tokens={tokens} />
             <Audio src={footageFile(`audio/${scene.audio}`)} />
           </Sequence>
         );

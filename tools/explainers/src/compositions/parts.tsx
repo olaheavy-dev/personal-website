@@ -56,7 +56,17 @@ export function SpedUpPill({ tokens }: { tokens: Tokens }) {
 }
 
 /** One short caption at a time, on a paper strip near the bottom. Chunks come from `captionChunks`. */
-export function Captions({ text, seconds, tokens }: { text: string; seconds: number; tokens: Tokens }) {
+export function Captions({
+  text,
+  seconds,
+  tokens,
+  bottom = 92,
+}: {
+  text: string;
+  seconds: number;
+  tokens: Tokens;
+  bottom?: number;
+}) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -68,7 +78,7 @@ export function Captions({ text, seconds, tokens }: { text: string; seconds: num
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: 92,
+        bottom,
         display: "flex",
         justifyContent: "center",
       }}
@@ -101,7 +111,7 @@ export const EXPLAINERS: Record<string, ExplainerComponent> = {
   "08-runner": RunnerScene,
 };
 
-function ExplainerBody({ scene, tokens }: { scene: Scene; tokens: Tokens }) {
+export function ExplainerBody({ scene, tokens }: { scene: Scene; tokens: Tokens }) {
   const Body = EXPLAINERS[scene.name];
   if (!Body) throw new Error(`No explainer scene for "${scene.name}"`);
   return <Body scene={scene} tokens={tokens} />;

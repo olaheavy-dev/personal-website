@@ -9,8 +9,9 @@
     "typecheck": "tsc --noEmit",
     "prepare-assets": "node --experimental-strip-types scripts/prepare.ts",
     "prepare-footage": "node --experimental-strip-types scripts/prepare-footage.ts",
-    "render:fastpilot-demo": "remotion render FastPilotDemo out/fastpilot-demo.mp4 --codec=h264",
-    "render:fastpilot-cut": "remotion render FastPilotCut out/fastpilot-cut.mp4 --codec=h264 && remotion render FastPilotCut out/fastpilot-cut.webm --codec=vp9 && remotion still FastPilotCut out/fastpilot-cut-poster.jpg --frame=60 --image-format=jpeg"
+    "render:fastpilot-demo": "remotion render FastPilotDemo out/fastpilot-demo.mp4 --codec=h264 && node --experimental-strip-types scripts/write-vtt.ts",
+    "render:fastpilot-cut": "remotion render FastPilotCut out/fastpilot-cut.mp4 --codec=h264 && remotion render FastPilotCut out/fastpilot-cut.webm --codec=vp9 && remotion still FastPilotCut out/fastpilot-cut-poster.jpg --frame=60 --image-format=jpeg",
+    "write-vtt": "node --experimental-strip-types scripts/write-vtt.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.545",

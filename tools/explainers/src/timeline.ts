@@ -1,5 +1,5 @@
 import type { Manifest } from "./manifest";
-import { sceneFrames } from "./timing";
+import { sceneFrames } from "./timing.ts";
 
 export type TimelineEntry = {
   name: string;

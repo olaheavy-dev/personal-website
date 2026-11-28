@@ -5,14 +5,15 @@ import type { Tokens } from "../tokens";
 import { Arrow, Header, Node, Stage, useLit } from "../ui";
 
 // Every word on screen is here, so the owner can approve the copy in one place.
-// Number: FastPilot docs/evaluation-strategy.md (v3 faithfulness 0.952), said as "95 percent" in the narration.
+// Source: FastPilot docs/evaluation-strategy.md: golden dataset of 12 questions, v3 faithfulness 0.952 (a mean),
+// said as "about 95 percent" in the narration. No claim about how often it runs.
 export const QUALITY_LABELS = {
   title: "How we check the answers",
-  steps: ["Real questions", "Answers", "Claims checked", "Result"],
-  questions: "Real questions",
+  steps: ["Questions", "Answers", "Claims checked", "Result"],
+  questions: "A fixed set of FastAPI questions",
   answers: "Answers",
   checked: "Claims checked against sources",
-  result: "95%",
+  result: "About 95%",
   resultSub: "of claims backed by sources",
 };
 
@@ -56,7 +57,7 @@ export function QualityScene({ scene, tokens }: { scene: Scene; tokens: Tokens }
         x={1490}
         y={420}
         w={270}
-        h={240}
+        h={290}
         lit={s3}
         fill={tokens.teal}
         title={L.result}

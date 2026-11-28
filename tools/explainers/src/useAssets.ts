@@ -15,7 +15,11 @@ export function useAssets(): Tokens | null {
       await new Promise((ok, fail) => {
         link.onload = ok;
         link.onerror = () =>
-          fail(new Error("fonts.css is missing: run pnpm --filter explainers prepare-assets"));
+          fail(
+            new Error(
+              "The committed public/fonts/fonts.css is missing: restore it with git checkout -- tools/explainers/public/fonts",
+            ),
+          );
       });
       await Promise.all(
         ['700 40px "Bricolage Grotesque"', "400 28px Geist", '500 26px "Geist Mono"'].map((f) =>

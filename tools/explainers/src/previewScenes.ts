@@ -23,11 +23,11 @@ export const previewRunner: Scene = {
 export const previewCorpus: Scene = {
   ...previewRetrieval,
   name: "04b-corpus",
-  seconds: 11,
+  seconds: 10.72,
 };
 
 export const previewQuality: Scene = {
   ...previewRetrieval,
   name: "05b-quality",
-  seconds: 8,
+  seconds: 7.48,
 };

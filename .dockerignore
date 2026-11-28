@@ -7,7 +7,7 @@
 .design
 .local
 supporting-documents
-node_modules
+**/node_modules
 .next
 .artifacts
 coverage
@@ -18,6 +18,9 @@ e2e
 docs
 deploy
 supabase
+# The video tool is development only; only its package.json enters, for the workspace lockfile.
+tools/
+!tools/explainers/package.json
 **/.env
 **/.env.*
 **/*.pem

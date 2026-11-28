@@ -12,7 +12,7 @@ import { FONT } from "../ui";
 export const FPS = 30;
 export const FOOTAGE_DIR = "footage/fastpilot";
 
-/** The recording fills the frame. It is 16:10, so "cover" trims about 2.8% from the top and the bottom. */
+/** The recording fills the frame. It is 16:10, so "cover" from 1600x1000 to 1920x1080 trims about 5% from the top and 5% from the bottom. */
 export const VIDEO_STYLE = {
   position: "absolute",
   left: 0,
@@ -142,10 +142,10 @@ export function ExplainerBody({ scene, tokens }: { scene: Scene; tokens: Tokens 
   return <Body scene={scene} tokens={tokens} />;
 }
 
-/** The explainer scenes, picked by their manifest name. They are drawn at 90% so the caption band stays clear. */
+/** The explainer scenes, picked by their manifest name. They fill the frame, because the demo has no burned-in captions. */
 export function Explainer({ scene, tokens }: { scene: Scene; tokens: Tokens }) {
   return (
-    <div style={{ position: "absolute", inset: 0, transform: "scale(0.9)", transformOrigin: "50% 0" }}>
+    <div style={{ position: "absolute", inset: 0 }}>
       <ExplainerBody scene={scene} tokens={tokens} />
     </div>
   );

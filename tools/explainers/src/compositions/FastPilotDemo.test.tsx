@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Manifest, Scene } from "../manifest";
 import type { Tokens } from "../tokens";
 import { FastPilotDemo } from "./FastPilotDemo";
-import { NarrationLabel } from "./parts";
+import { EXPLAINERS, NarrationLabel } from "./parts";
 
 const tokens: Tokens = { paper: "#fff", ink: "#000", lilac: "#a", teal: "#b", tealText: "#c" };
 const scene: Scene = {
@@ -24,7 +24,12 @@ const manifest: Manifest = {
   recorded: "2026-11-28",
   url: "https://example.test",
   video: "v.webm",
-  scenes: [scene, { ...scene, name: "05-retrieval", kind: "explainer", start: null, end: null }],
+  scenes: [
+    scene,
+    { ...scene, name: "04b-corpus", kind: "explainer", start: null, end: null },
+    { ...scene, name: "05-retrieval", kind: "explainer", start: null, end: null },
+    { ...scene, name: "05b-quality", kind: "explainer", start: null, end: null },
+  ],
 };
 
 function elementsIn(node: ReactNode): ReactElement[] {
@@ -55,5 +60,10 @@ describe("FastPilotDemo", () => {
     const sequences = elementsIn(root.props.children).filter((el) => el.type === Sequence);
     expect(sequences).toHaveLength(manifest.scenes.length);
     for (const s of sequences) expect(contains(s, NarrationLabel)).toBe(false);
+  });
+  it("has an explainer scene for every explainer in the manifest", () => {
+    for (const s of manifest.scenes.filter((x) => x.kind === "explainer")) {
+      expect(EXPLAINERS[s.name], s.name).toBeDefined();
+    }
   });
 });

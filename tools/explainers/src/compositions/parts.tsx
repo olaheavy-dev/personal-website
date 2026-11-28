@@ -1,6 +1,9 @@
+import type { CSSProperties, ReactElement } from "react";
 import { staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { captionChunks } from "../captions";
 import type { Scene } from "../manifest";
+import { CorpusScene } from "../scenes/CorpusScene";
+import { QualityScene } from "../scenes/QualityScene";
 import { RetrievalScene } from "../scenes/RetrievalScene";
 import { RunnerScene } from "../scenes/RunnerScene";
 import type { Tokens } from "../tokens";
@@ -9,19 +12,23 @@ import { FONT } from "../ui";
 export const FPS = 30;
 export const FOOTAGE_DIR = "footage/fastpilot";
 
-/** Where the recording sits in the frame: it is shown whole, with the caption band beneath it. */
-export const VIDEO_BOX = { left: 192, top: 0, width: 1536, height: 960 } as const;
+/** The recording fills the frame. It is 16:10, so "cover" trims about 2.5% from the top and the bottom. */
+export const VIDEO_STYLE = {
+  position: "absolute",
+  left: 0,
+  top: 0,
+  width: 1920,
+  height: 1080,
+  objectFit: "cover",
+} as const;
 
 export const footageFile = (path: string) => staticFile(`${FOOTAGE_DIR}/${path}`);
 
-/** The disclosure that the voice is AI-generated. It is in the root layer, so every frame shows it. */
-export function NarrationLabel({ text, tokens }: { text: string; tokens: Tokens }) {
+function Pill({ text, tokens, style }: { text: string; tokens: Tokens; style: CSSProperties }) {
   return (
     <div
       style={{
         position: "absolute",
-        right: 40,
-        bottom: 28,
         fontFamily: FONT.mono,
         fontWeight: 500,
         fontSize: 22,
@@ -30,6 +37,7 @@ export function NarrationLabel({ text, tokens }: { text: string; tokens: Tokens 
         border: `2px solid ${tokens.ink}`,
         borderRadius: 999,
         padding: "6px 18px",
+        ...style,
       }}
     >
       {text}
@@ -37,7 +45,17 @@ export function NarrationLabel({ text, tokens }: { text: string; tokens: Tokens 
   );
 }
 
-/** One short caption at a time, in the band under the picture. Chunks come from `captionChunks`. */
+/** The disclosure that the voice is AI-generated. It is in the root layer, so every frame shows it. */
+export function NarrationLabel({ text, tokens }: { text: string; tokens: Tokens }) {
+  return <Pill text={text} tokens={tokens} style={{ right: 40, bottom: 28 }} />;
+}
+
+/** Shown while footage plays faster than it was recorded. Top right, clear of the narration label. */
+export function SpedUpPill({ tokens }: { tokens: Tokens }) {
+  return <Pill text="Sped up" tokens={tokens} style={{ right: 40, top: 28 }} />;
+}
+
+/** One short caption at a time, on a paper strip near the bottom. Chunks come from `captionChunks`. */
 export function Captions({ text, seconds, tokens }: { text: string; seconds: number; tokens: Tokens }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -50,28 +68,46 @@ export function Captions({ text, seconds, tokens }: { text: string; seconds: num
         position: "absolute",
         left: 0,
         right: 0,
-        top: VIDEO_BOX.height,
-        height: 1080 - VIDEO_BOX.height,
+        bottom: 92,
         display: "flex",
-        alignItems: "center",
         justifyContent: "center",
-        fontFamily: FONT.body,
-        fontSize: 44,
-        color: tokens.ink,
       }}
     >
-      {chunk.text}
+      <div
+        style={{
+          fontFamily: FONT.body,
+          fontSize: 44,
+          color: tokens.ink,
+          background: tokens.paper,
+          opacity: 0.94,
+          borderRadius: 16,
+          border: `2px solid ${tokens.ink}`,
+          padding: "10px 28px",
+        }}
+      >
+        {chunk.text}
+      </div>
     </div>
   );
 }
 
+type ExplainerComponent = (props: { scene: Scene; tokens: Tokens }) => ReactElement;
+
+/** The explainer scenes, by manifest name. */
+export const EXPLAINERS: Record<string, ExplainerComponent> = {
+  "04b-corpus": CorpusScene,
+  "05-retrieval": RetrievalScene,
+  "05b-quality": QualityScene,
+  "08-runner": RunnerScene,
+};
+
 function ExplainerBody({ scene, tokens }: { scene: Scene; tokens: Tokens }) {
-  if (scene.name === "05-retrieval") return <RetrievalScene scene={scene} tokens={tokens} />;
-  if (scene.name === "08-runner") return <RunnerScene scene={scene} tokens={tokens} />;
-  throw new Error(`No explainer scene for "${scene.name}"`);
+  const Body = EXPLAINERS[scene.name];
+  if (!Body) throw new Error(`No explainer scene for "${scene.name}"`);
+  return <Body scene={scene} tokens={tokens} />;
 }
 
-/** The two explainer scenes, picked by their manifest name. They are drawn at 90% so the caption band stays clear. */
+/** The explainer scenes, picked by their manifest name. They are drawn at 90% so the caption band stays clear. */
 export function Explainer({ scene, tokens }: { scene: Scene; tokens: Tokens }) {
   return (
     <div style={{ position: "absolute", inset: 0, transform: "scale(0.9)", transformOrigin: "50% 0" }}>

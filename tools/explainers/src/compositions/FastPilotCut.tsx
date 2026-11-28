@@ -2,11 +2,9 @@ import { AbsoluteFill, OffthreadVideo, Sequence } from "remotion";
 import type { Manifest } from "../manifest";
 import { type Cut, cutTimeline } from "../timeline";
 import type { Tokens } from "../tokens";
-import { Captions, Explainer, FPS, VIDEO_BOX, footageFile } from "./parts";
+import { Captions, Explainer, FPS, VIDEO_STYLE, footageFile } from "./parts";
 
 export type CutProps = { manifest: Manifest; cut: Cut; tokens: Tokens };
-
-const videoStyle = { ...VIDEO_BOX, position: "absolute", objectFit: "contain" } as const;
 
 /** The website cut: a few picks from the demo, silent, with captions only. */
 export function FastPilotCut({ manifest, cut, tokens }: CutProps) {
@@ -24,7 +22,7 @@ export function FastPilotCut({ manifest, cut, tokens }: CutProps) {
                 trimBefore={Math.round(pick.from * FPS)}
                 trimAfter={Math.round(pick.to * FPS)}
                 muted
-                style={videoStyle}
+                style={VIDEO_STYLE}
               />
             ) : (
               // A negative `from` starts the explainer part way in, at the picked second.

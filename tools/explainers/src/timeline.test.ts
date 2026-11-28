@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import cut from "../cuts/fastpilot.json";
 import type { Manifest, Scene } from "./manifest";
-import { cutFrames, cutTimeline, sceneTimeline } from "./timeline";
+import { cutFrames, cutTimeline, footageParts, sceneTimeline } from "./timeline";
 
 const base: Scene = {
   name: "x",
@@ -32,10 +32,11 @@ const manifest: Manifest = {
 describe("sceneTimeline", () => {
   const t = sceneTimeline(manifest, 30);
   it("freezes the last frame when the line is longer than the clip", () => {
-    expect(t[0]).toEqual({ name: "01", from: 0, frames: 225, freezeFrames: 45 });
+    expect(t[0]).toMatchObject({ name: "01", from: 0, frames: 225, freezeFrames: 45, speedFrames: 0 });
   });
-  it("keeps the whole clip when the clip is longer than the line", () => {
-    expect(t[2]).toMatchObject({ frames: 300, freezeFrames: 0 });
+  it("speeds up a long wait after the line", () => {
+    // 10 s window, 3 s line: 4.5 s at 1x, then 5.5 s sped up at 1.5x.
+    expect(t[2]).toMatchObject({ normalFrames: 135, speedRate: 1.5, speedFrames: 110, freezeFrames: 0 });
   });
   it("lasts as long as the line for an explainer", () => {
     expect(t[1]).toMatchObject({ frames: 120, freezeFrames: 0 });
@@ -43,6 +44,40 @@ describe("sceneTimeline", () => {
   it("follows the manifest order with no gaps", () => {
     expect(t.map((e) => e.name)).toEqual(["01", "02", "03"]);
     for (let i = 1; i < t.length; i++) expect(t[i]!.from).toBe(t[i - 1]!.from + t[i - 1]!.frames);
+  });
+});
+
+describe("footageParts", () => {
+  const fps = 30;
+  it("keeps a sped part of at most 6 s for a 60 s window and a 9.6 s line", () => {
+    const p = footageParts({ start: 0, end: 60, done: null, seconds: 9.6 }, fps);
+    expect(p.normal).toBe(333); // 9.6 s line plus a 1.5 s hold
+    expect(p.rate).toBe(8.5); // 48.9 s / 6 s = 8.15, rounded up to the next half step
+    expect(p.speed).toBeLessThanOrEqual(6 * fps);
+    expect(p.speed).toBe(Math.ceil((60 * fps - 333) / 8.5));
+    expect(p.freeze).toBe(0);
+  });
+  it("starts the speed up at done when that is later than the line plus the hold", () => {
+    const p = footageParts({ start: 10, end: 70, done: 40, seconds: 5 }, fps);
+    expect(p.normal).toBe(900);
+  });
+  it("ignores done when it is the end of the window", () => {
+    const p = footageParts({ start: 0, end: 60, done: 60, seconds: 9.6 }, fps);
+    expect(p.normal).toBe(333);
+  });
+  it("still freezes when the window is shorter than the line", () => {
+    const p = footageParts({ start: 0, end: 6, done: null, seconds: 7.5 }, fps);
+    expect(p).toEqual({ normal: 180, speed: 0, rate: 1, freeze: 45 });
+  });
+  it("does not speed up a wait of under a second", () => {
+    const p = footageParts({ start: 0, end: 11, done: null, seconds: 9.6 }, fps);
+    expect(p.speed).toBe(0);
+    expect(p.normal).toBe(330);
+  });
+  it("makes the total frames the sum of the parts", () => {
+    for (const e of sceneTimeline(manifest, fps)) {
+      expect(e.frames).toBe(e.normalFrames + e.speedFrames + e.freezeFrames);
+    }
   });
 });
 

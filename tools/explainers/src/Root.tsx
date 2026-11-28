@@ -5,7 +5,9 @@ import { FastPilotDemo, demoFrames } from "./compositions/FastPilotDemo";
 import { FPS as DEMO_FPS } from "./compositions/parts";
 import { type Manifest, type Scene, loadManifest } from "./manifest";
 import { cutFrames } from "./timeline";
-import { previewRetrieval, previewRunner } from "./previewScenes";
+import { previewCorpus, previewQuality, previewRetrieval, previewRunner } from "./previewScenes";
+import { CorpusScene, corpusFrames } from "./scenes/CorpusScene";
+import { QualityScene, qualityFrames } from "./scenes/QualityScene";
 import { RetrievalScene, retrievalFrames } from "./scenes/RetrievalScene";
 import { RunnerScene, runnerFrames } from "./scenes/RunnerScene";
 import { useAssets } from "./useAssets";
@@ -43,6 +45,16 @@ function Demo({ manifest }: DemoInput) {
 function Cut({ manifest }: DemoInput) {
   const tokens = useAssets();
   return tokens && manifest ? <FastPilotCut manifest={manifest} cut={cut} tokens={tokens} /> : null;
+}
+
+function Corpus({ scene }: Props) {
+  const tokens = useAssets();
+  return tokens ? <CorpusScene scene={scene} tokens={tokens} /> : null;
+}
+
+function Quality({ scene }: Props) {
+  const tokens = useAssets();
+  return tokens ? <QualityScene scene={scene} tokens={tokens} /> : null;
 }
 
 export function Root() {
@@ -90,6 +102,26 @@ export function Root() {
         durationInFrames={runnerFrames(previewRunner, FPS)}
         defaultProps={{ scene: previewRunner }}
         calculateMetadata={({ props }) => ({ durationInFrames: runnerFrames(props.scene, FPS) })}
+      />
+      <Composition
+        id="corpus"
+        component={Corpus}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={corpusFrames(previewCorpus, FPS)}
+        defaultProps={{ scene: previewCorpus }}
+        calculateMetadata={({ props }) => ({ durationInFrames: corpusFrames(props.scene, FPS) })}
+      />
+      <Composition
+        id="quality"
+        component={Quality}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={qualityFrames(previewQuality, FPS)}
+        defaultProps={{ scene: previewQuality }}
+        calculateMetadata={({ props }) => ({ durationInFrames: qualityFrames(props.scene, FPS) })}
       />
     </>
   );

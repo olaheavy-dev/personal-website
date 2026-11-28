@@ -29,6 +29,7 @@ function useAssets(): Tokens | null {
         ),
       );
       const res = await fetch(staticFile("tokens.json"));
+      if (!res.ok) throw new Error("tokens.json is missing: run pnpm --filter explainers prepare-assets");
       setTokens((await res.json()) as Tokens);
       continueRender(handle);
     })().catch((e) => cancelRender(e));

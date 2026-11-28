@@ -13,9 +13,9 @@ export const RUNNER_LABELS = {
   runner: "A separate runner",
   noNetwork: "No network",
   noKeys: "No keys",
-  ownUser: "Its own user for each visitor",
-  limits: "Memory and processes limited",
-  cleaned: "Everything removed after every run",
+  ownUser: "Runs use separate users",
+  limits: "Time, memory and processes limited",
+  cleaned: "Leftover files and processes removed",
   output: "Output",
 };
 
@@ -47,7 +47,7 @@ export function RunnerScene({ scene, tokens }: { scene: Scene; tokens: Tokens })
         y={330}
         w={720}
         h={420}
-        lit={Math.max(s1, 0.0)}
+        lit={s1}
         fill={tokens.teal}
         title={L.runner}
         dashed
@@ -56,8 +56,8 @@ export function RunnerScene({ scene, tokens }: { scene: Scene; tokens: Tokens })
           <Chip tokens={tokens} text={L.noNetwork} show={s1} />
           <Chip tokens={tokens} text={L.noKeys} show={s1} />
         </div>
+        <Chip tokens={tokens} text={L.limits} show={s1} />
         <Chip tokens={tokens} text={L.ownUser} show={s2} />
-        <Chip tokens={tokens} text={L.limits} show={s2} />
         <Chip tokens={tokens} text={L.cleaned} show={s3} />
       </Node>
       <Arrow tokens={tokens} from={[1410, 540]} to={[1500, 540]} lit={s3} />

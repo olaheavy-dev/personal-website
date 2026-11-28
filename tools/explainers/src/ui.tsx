@@ -158,7 +158,7 @@ export function Arrow({
   lit: number;
   label?: string;
 }) {
-  if (lit < 0.02) return null;
+  if (lit < 0.1) return null;
   const [x1, y1] = from;
   const [x2, y2] = to;
   const x = x1 + (x2 - x1) * lit;

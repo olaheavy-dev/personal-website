@@ -14,4 +14,8 @@ describe("RunnerScene", () => {
   it("has one weight per step", () => {
     expect(RUNNER_WEIGHTS).toHaveLength(RUNNER_LABELS.steps.length);
   });
+  it("states only what the wiki supports about the runner", () => {
+    expect(RUNNER_LABELS.ownUser).toBe("Runs use separate users");
+    expect(RUNNER_LABELS.cleaned).toBe("Leftover files and processes removed");
+  });
 });

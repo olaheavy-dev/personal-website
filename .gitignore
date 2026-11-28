@@ -1,5 +1,5 @@
 # Dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 
@@ -24,6 +24,10 @@ next-env.d.ts
 # Visual regression baselines: only Linux images (made in CI) are committed
 /e2e/__screenshots__/*-darwin.png
 /e2e/__screenshots__/*-win32.png
+
+# Showcase video: copied footage and rendered output (tools/explainers)
+/tools/explainers/public/footage/
+/tools/explainers/out/
 
 # Environment files: only the example is committed
 .env*

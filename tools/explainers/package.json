@@ -1,0 +1,21 @@
+{
+  "name": "explainers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development only: renders the FastPilot showcase video with Remotion. Never imported by src/ and never part of the Next.js build (decision 0012).",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/media-utils": "4.0.545",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3",
+    "vitest": "5.0.5"
+  }
+}

@@ -29,19 +29,14 @@ type Parts = { normal: number; speed: number; rate: number; freeze: number };
 
 /**
  * Splits a footage window into a normal part, a sped up part and a held last frame.
- * The normal part lasts until the line ends plus a short hold, or until the page shows it is done
- * (`done`, when that is before the end of the window), whichever is later. The rest plays faster, at a rate
- * that makes it last at most MAX_SPED_SECONDS. If the line is longer than the window, the last frame is held.
+ * The normal part lasts until the line ends plus a short hold. Everything after that plays faster, at a rate
+ * that makes it last at most MAX_SPED_SECONDS. The sped part never reads past the end of the window.
+ * If the line is longer than the window, the last frame is held.
  */
-export function footageParts(
-  scene: { start: number; end: number; done: number | null; seconds: number },
-  fps: number,
-): Parts {
+export function footageParts(scene: { start: number; end: number; seconds: number }, fps: number): Parts {
   const window = windowFrames(scene.start, scene.end, fps);
   const line = Math.ceil(scene.seconds * fps);
-  const doneAt =
-    scene.done !== null && scene.done < scene.end ? Math.round((scene.done - scene.start) * fps) : 0;
-  const normal = Math.min(window, Math.max(line + Math.round(HOLD_SECONDS * fps), doneAt));
+  const normal = Math.min(window, line + Math.round(HOLD_SECONDS * fps));
   const rest = window - normal;
   if (rest < fps) {
     // Nothing worth speeding up: play the window as it is, and hold the last frame if the line is longer.
@@ -49,7 +44,8 @@ export function footageParts(
   }
   const exact = rest / (MAX_SPED_SECONDS * fps);
   const rate = Math.max(MIN_RATE, Math.ceil(exact / RATE_STEP) * RATE_STEP);
-  return { normal, speed: Math.ceil(rest / rate), rate, freeze: 0 };
+  // Rounded down, so the last media frame read (speed * rate) stays inside the window.
+  return { normal, speed: Math.floor(rest / rate), rate, freeze: 0 };
 }
 
 /**

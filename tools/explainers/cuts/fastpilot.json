@@ -2,14 +2,14 @@
   "picks": [
     {
       "scene": "02-ask",
-      "from": 31,
-      "to": 36,
+      "from": 30,
+      "to": 34,
       "caption": "The answer streams in as it's written."
     },
     {
       "scene": "03-sources",
       "from": 38,
-      "to": 42,
+      "to": 41.5,
       "caption": "Every claim carries a citation."
     },
     {
@@ -20,14 +20,14 @@
     },
     {
       "scene": "06-agent",
-      "from": 137,
-      "to": 143,
+      "from": 103,
+      "to": 107.5,
       "caption": "In Agent mode, you watch it work. It plans an endpoint, writes the code and runs it, showing you each step."
     },
     {
       "scene": "07-playground",
-      "from": 154,
-      "to": 158.4,
+      "from": 111.4,
+      "to": 114.4,
       "caption": "In the Playground, the code is yours. Change it, run it, and if it fails, ask for a fix."
     }
   ]

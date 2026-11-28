@@ -12,7 +12,7 @@ import { FONT } from "../ui";
 export const FPS = 30;
 export const FOOTAGE_DIR = "footage/fastpilot";
 
-/** The recording fills the frame. It is 16:10, so "cover" trims about 2.5% from the top and the bottom. */
+/** The recording fills the frame. It is 16:10, so "cover" trims about 2.8% from the top and the bottom. */
 export const VIDEO_STYLE = {
   position: "absolute",
   left: 0,

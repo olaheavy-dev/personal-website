@@ -50,27 +50,37 @@ describe("sceneTimeline", () => {
 describe("footageParts", () => {
   const fps = 30;
   it("keeps a sped part of at most 6 s for a 60 s window and a 9.6 s line", () => {
-    const p = footageParts({ start: 0, end: 60, done: null, seconds: 9.6 }, fps);
+    const p = footageParts({ start: 0, end: 60, seconds: 9.6 }, fps);
     expect(p.normal).toBe(333); // 9.6 s line plus a 1.5 s hold
     expect(p.rate).toBe(8.5); // 48.9 s / 6 s = 8.15, rounded up to the next half step
     expect(p.speed).toBeLessThanOrEqual(6 * fps);
-    expect(p.speed).toBe(Math.ceil((60 * fps - 333) / 8.5));
+    expect(p.speed).toBe(Math.floor((60 * fps - 333) / 8.5));
     expect(p.freeze).toBe(0);
   });
-  it("starts the speed up at done when that is later than the line plus the hold", () => {
-    const p = footageParts({ start: 10, end: 70, done: 40, seconds: 5 }, fps);
-    expect(p.normal).toBe(900);
+  it("speeds up everything after the line plus the hold, whatever the page shows", () => {
+    const p = footageParts({ start: 10, end: 70, seconds: 5 }, fps);
+    expect(p.normal).toBe(Math.ceil(5 * fps) + 45);
   });
-  it("ignores done when it is the end of the window", () => {
-    const p = footageParts({ start: 0, end: 60, done: 60, seconds: 9.6 }, fps);
-    expect(p.normal).toBe(333);
+  it("never reads media past the end of the window", () => {
+    for (const [end, seconds] of [
+      [60, 9.6],
+      [44, 9.6],
+      [9.4, 3],
+      [119.3, 5.2],
+      [20, 1],
+      [33.3, 7.7],
+    ] as const) {
+      const p = footageParts({ start: 0, end, seconds }, fps);
+      const window = Math.round(end * fps);
+      expect(p.normal + p.speed * p.rate).toBeLessThanOrEqual(window);
+    }
   });
   it("still freezes when the window is shorter than the line", () => {
-    const p = footageParts({ start: 0, end: 6, done: null, seconds: 7.5 }, fps);
+    const p = footageParts({ start: 0, end: 6, seconds: 7.5 }, fps);
     expect(p).toEqual({ normal: 180, speed: 0, rate: 1, freeze: 45 });
   });
   it("does not speed up a wait of under a second", () => {
-    const p = footageParts({ start: 0, end: 11, done: null, seconds: 9.6 }, fps);
+    const p = footageParts({ start: 0, end: 11, seconds: 9.6 }, fps);
     expect(p.speed).toBe(0);
     expect(p.normal).toBe(330);
   });

@@ -102,15 +102,12 @@ describe("the FastPilot cut", () => {
     for (let i = 1; i < t.length; i++) expect(t[i]!.at).toBe(t[i - 1]!.at + t[i - 1]!.frames);
   });
   const recorded = new URL("../public/footage/fastpilot/manifest.json", import.meta.url);
-  // Owner-approved cut captions that are not a quote of the manifest (owner, 28 Nov 2026).
-  const ownerApproved = ["Answers cite their sources."];
   it.skipIf(!existsSync(recorded))("only restates the approved captions of the manifest", () => {
     const m = JSON.parse(readFileSync(recorded, "utf8")) as Manifest;
     const squash = (s: string) => s.replace(/\s+/g, " ");
     for (const pick of cut.picks) {
       const scene = m.scenes.find((s) => s.name === pick.scene);
       expect(scene, pick.scene).toBeDefined();
-      if (ownerApproved.includes(pick.caption)) continue;
       expect(squash(scene!.caption)).toContain(squash(pick.caption));
     }
   });

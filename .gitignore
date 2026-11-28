@@ -43,3 +43,5 @@ next-env.d.ts
 .vercel
 npm-debug.log*
 .pnpm-debug.log*
+/tools/explainers/public/tokens.json
+/tools/explainers/public/fonts/

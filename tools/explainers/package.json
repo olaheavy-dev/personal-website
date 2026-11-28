@@ -6,15 +6,19 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare-assets": "node --experimental-strip-types scripts/prepare.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.545",
     "@remotion/media-utils": "4.0.545",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "remotion": "4.0.545"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
     "typescript": "5.9.3",
     "vitest": "5.0.5"
   }

@@ -7,6 +7,8 @@ import { Arrow, Chip, Header, Node, Stage, useLit } from "../ui";
 // Every word on screen is here, so the owner can approve the copy in one place.
 // Source: FastPilot wiki/component-architecture.md (RAG pipeline). The only number is "ten":
 // wiki/component-architecture.md:32 (rerank top 50 to top 10) and app/config.py rerank_top_k=10.
+// The Gemini box claims no more than the narration: app/prompts/templates.py tells the model to use only the given
+// context, but nothing enforces it, so the label only says it generates answers from the retrieved chunks.
 export const RETRIEVAL_LABELS = {
   title: "How an answer is built",
   steps: ["The stack", "Two searches", "Rerank", "Answer"],
@@ -21,12 +23,12 @@ export const RETRIEVAL_LABELS = {
   rerank: "Voyage reranker",
   rerankSub: "Keeps the ten best passages",
   gemini: "Gemini",
-  geminiSub: "Answers only from those passages",
+  geminiSub: "Generates answers from the retrieved chunks",
   answer: "Answer with citations",
 };
 
-/** Share of the scene for each step, in seconds of narration (22.15 s in total). */
-export const RETRIEVAL_WEIGHTS = [6, 6.7, 7.4, 2.1];
+/** Share of the scene for each step, in seconds of narration (23.19 s in total; the last step starts at the pause before "The Gemini model", about 20.1 s). */
+export const RETRIEVAL_WEIGHTS = [6, 6.7, 7.4, 3.1];
 
 export function retrievalFrames(scene: Pick<Scene, "seconds">, fps: number): number {
   return sceneFrames(scene, fps);

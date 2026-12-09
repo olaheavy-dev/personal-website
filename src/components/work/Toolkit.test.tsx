@@ -27,11 +27,15 @@ describe("Toolkit", () => {
     expect(screen.queryByText(/^0\d$/)).toBeNull();
   });
 
-  it("hides every plate and icon from assistive technology, except the Redis wordmark, which names its chip", () => {
+  it("hides every plate and category icon from assistive technology, except the Redis wordmark, which names its chip", () => {
     const { container } = render(<Toolkit />);
+    // 9 non-wordmark brand logos + 4 established abbreviations (AWS, GCP, GHA, ADO) = 13 hidden plates.
     const plates = container.querySelectorAll(".toolkit-plate:not([data-wordmark])");
-    expect(plates).toHaveLength(36);
+    expect(plates).toHaveLength(13);
     plates.forEach((plate) => expect(plate).toHaveAttribute("aria-hidden", "true"));
+    const groupIcons = container.querySelectorAll(".toolkit-cat-icon");
+    expect(groupIcons).toHaveLength(6);
+    groupIcons.forEach((icon) => expect(icon).toHaveAttribute("aria-hidden", "true"));
     const logos = container.querySelectorAll(".toolkit-plate:not([data-wordmark]) img");
     expect(logos).toHaveLength(9);
     logos.forEach((img) => expect(img).toHaveAttribute("alt", ""));

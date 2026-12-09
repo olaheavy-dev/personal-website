@@ -1,8 +1,10 @@
+import { LogoMark } from "@/components/logos/LogoMark";
 import { MetricChip } from "@/components/ticket/MetricChip";
 import { Ticket } from "@/components/ticket/Ticket";
 import { TicketAreas } from "@/components/ticket/TicketAreas";
 import { TicketEyebrow } from "@/components/ticket/TicketEyebrow";
 import { TicketExpander } from "@/components/ticket/TicketExpander";
+import { logoBySlug } from "@/lib/logos";
 import type { WorkTicketModel } from "@/lib/work/route";
 
 // One stop on /work. A flagship stop (HBK, Optty, Access Bank) is a large ticket with its sourced
@@ -119,16 +121,32 @@ export function WorkStopTicket({
     </p>
   ) : null;
   const eyebrow = showEyebrow ? <TicketEyebrow {...ticket.eyebrow} /> : undefined;
-  const titleClassName = `${eyebrow ? "mt-3 " : ""}${titleSize}`;
+  const logo = logoBySlug(ticket.slug);
+  const mark =
+    logo || ticket.current ? (
+      <span className="inline-flex items-center gap-3">
+        {ticket.current ? (
+          <span className="label-mono inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-2.5 py-1 font-medium text-teal-text">
+            <span className="size-1.5 rounded-full bg-live" aria-hidden="true" />
+            Current
+          </span>
+        ) : null}
+        {logo ? <LogoMark logo={logo} /> : null}
+      </span>
+    ) : undefined;
+  const surface = ticket.current ? "solid" : "soft";
+  const titleClassName = `${eyebrow || mark ? "mt-3 " : ""}${titleSize}`;
   const link = ticket.href ? { href: ticket.href } : {};
 
   if (ticket.kind === "flagship") {
     return (
       <Ticket
         {...link}
+        surface={surface}
         title={ticket.title}
         headingLevel={headingLevel}
         eyebrow={eyebrow}
+        mark={mark}
         titleClassName={titleClassName}
         bodyPadding="flex-1 px-6 pt-5 pb-5"
         stub={ticket.outcome ? <Figure ticket={ticket} /> : undefined}
@@ -156,9 +174,11 @@ export function WorkStopTicket({
     <Ticket
       {...link}
       size="compact"
+      surface={surface}
       title={ticket.title}
       headingLevel={headingLevel}
       eyebrow={eyebrow}
+      mark={mark}
       titleClassName={titleClassName}
       bodyPadding="px-6 pt-5 pb-5"
     >

@@ -18,13 +18,14 @@ export function LabMiniCard({ card }: { card: LabMiniCardModel }) {
   ) : card.inProgress ? (
     <InProgressTag />
   ) : null;
-  const stub = stubContent ? <div className="flex min-h-11 items-center">{stubContent}</div> : undefined;
+  const stub = stubContent ? <div className="flex min-h-18 items-center">{stubContent}</div> : undefined;
 
   return (
     <Ticket
       title={card.name}
       headingLevel={3}
       size="compact"
+      surface="workbench"
       className="w-full"
       bodyPadding="flex flex-1 flex-col px-5 pt-5 pb-5"
       data-lab-card={card.slug}

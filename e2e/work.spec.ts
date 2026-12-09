@@ -361,12 +361,12 @@ test.describe("work page", () => {
     await expect(page.locator('main a[href="/lab"]')).toHaveCount(0);
   });
 
-  test("lays out a rail and tickets in two columns from md, one title size, tickets at most 760 px", async ({
+  test("lays out a rail and tickets in two columns from md, one title size, tickets flush with the container", async ({
     page,
   }, testInfo) => {
     test.skip(
       (testInfo.project.use.viewport?.width ?? 0) < 1100,
-      "the 240 and 760 px columns need a wide screen",
+      "the 240 px rail and full ticket column need a wide screen",
     );
     await page.goto("/work");
     const stops = page.locator("[data-work-entry]");
@@ -375,9 +375,10 @@ test.describe("work page", () => {
         entry.boundingBox(),
         entry.locator(".ticket").first().boundingBox(),
       ]);
-      // The ticket starts after the 240 px rail column and the 40 px gap.
-      expect(ticket!.x - rail!.x).toBeCloseTo(280, 0);
-      expect(ticket!.width).toBeLessThanOrEqual(760);
+      // Direct stops start after the 240 px rail and 40 px gap; Deimos client stops sit inside the dashed group rail.
+      const isDeimos = (await entry.getAttribute("data-work-entry")) === "Deimos";
+      expect(ticket!.x - rail!.x).toBeGreaterThanOrEqual(isDeimos ? 298 : 279);
+      expect(Math.abs(ticket!.x + ticket!.width - (rail!.x + rail!.width))).toBeLessThanOrEqual(2);
     }
     const sizes = await page
       .locator("[data-work-entry] .ticket h2, [data-work-entry] .ticket h3")

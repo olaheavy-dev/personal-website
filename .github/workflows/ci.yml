@@ -72,7 +72,7 @@ jobs:
     # digest appears in three places (this job, the visual job below, and the Post-deploy
     # smoke workflow); bump all three together. `make check` fails if they differ.
     container:
-      image: mcr.microsoft.com/playwright@sha256:47b510dd9230bf0b9bfc9b20102241e577ea7a99334ab4c3ca19f19770e9b8ea
+      image: mcr.microsoft.com/playwright@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
     env:
       HOME: /root
       NEXT_TELEMETRY_DISABLED: "1"
@@ -169,12 +169,12 @@ jobs:
       contents: read
     # Screenshots are compared only on Linux, inside the official Playwright image, so
     # fonts and anti-aliasing match the committed baselines (e2e/__screenshots__/*-linux.png).
-    # Tag v1.64.1-noble, multi-arch index digest. Keep it in step with @playwright/test
+    # Tag v1.65.1-noble, multi-arch index digest. Keep it in step with @playwright/test
     # (the "Check the container matches" step fails if it drifts). The digest appears in
     # three places (this job, the e2e job above, and post-deploy-smoke.yml); bump all three
     # together. `make check` fails if they differ.
     container:
-      image: mcr.microsoft.com/playwright@sha256:47b510dd9230bf0b9bfc9b20102241e577ea7a99334ab4c3ca19f19770e9b8ea
+      image: mcr.microsoft.com/playwright@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
     env:
       HOME: /root
       NEXT_TELEMETRY_DISABLED: "1"

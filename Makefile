@@ -1,5 +1,5 @@
 # Every automated check runs through this file, locally and in CI.
-# Requires Node 24 (see .nvmrc) and pnpm via Corepack (`corepack enable`).
+# Requires Node 24.15.0 or newer within Node 24 (see .nvmrc) and pnpm via Corepack (`corepack enable`).
 
 .DEFAULT_GOAL := help
 export NEXT_TELEMETRY_DISABLED := 1

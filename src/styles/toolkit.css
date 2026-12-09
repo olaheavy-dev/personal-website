@@ -50,6 +50,35 @@
     clip-path: inset(0 50% 0 0);
   }
 
+  .toolkit-group-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .toolkit-cat-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--toolkit-plate) + var(--space-1));
+    height: calc(var(--toolkit-plate) + var(--space-1));
+    border-radius: var(--border-radius-sm);
+  }
+  .toolkit-cat-icon[data-tint="lilac"] {
+    background: var(--color-lilac-soft);
+    color: var(--color-lilac-text);
+  }
+  .toolkit-cat-icon[data-tint="teal"] {
+    background: var(--color-teal-soft);
+    color: var(--color-teal-text);
+  }
+  .toolkit-cat-icon svg {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+
   .toolkit-group-name {
     font-size: var(--toolkit-group-size);
     line-height: var(--line-height-snug);
@@ -79,26 +108,31 @@
     .toolkit-group {
       grid-template-columns: var(--toolkit-label-width) minmax(0, 1fr);
       column-gap: var(--space-5);
+      align-items: start;
     }
   }
 
-  /* A chip. The shadow sits inside the flex gap's reach: the gap is wider than the rest shadow. */
+  /* Calm editorial pill inside the notched outer ticket: hairline border and warm secondary fill
+     instead of competing hard shadows, lifting subtly on hover and focus. */
   .toolkit-chip {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     box-sizing: border-box;
     max-width: 100%;
-    min-height: calc(var(--toolkit-plate) + 2 * var(--space-1) + 2 * var(--toolkit-border));
-    margin: 0 var(--space-1) var(--space-1) 0;
-    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
-    border: var(--toolkit-border) solid var(--color-border-strong);
+    min-height: calc(var(--toolkit-plate) + 2 * var(--space-1) + 2px);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border-primary);
     border-radius: var(--border-radius-md);
-    background: var(--color-bg-elevated);
-    box-shadow: var(--shadow-chip);
+    background: var(--color-bg-secondary);
     transition:
-      transform var(--duration-normal) var(--easing-bounce),
-      box-shadow var(--duration-normal) var(--easing-bounce);
+      transform var(--duration-normal) var(--easing-out),
+      border-color var(--duration-fast) var(--easing-default),
+      background-color var(--duration-fast) var(--easing-default),
+      box-shadow var(--duration-fast) var(--easing-default);
+  }
+  .toolkit-chip:has(.toolkit-plate) {
+    padding-inline-start: var(--space-1);
   }
   .toolkit-chip-name {
     font-family: var(--font-family-mono);
@@ -118,17 +152,21 @@
     color: var(--color-text-secondary);
   }
 
-  /* Lift up and left onto the deeper shadow. Hover only where a pointer can hover; focus covers
-     the day a chip becomes a link. Under reduced motion the shadow changes and nothing moves. */
+  /* Subtle lift onto elevated paper with a crisp border. Hover only where a pointer can hover;
+     focus covers the day a chip becomes a link. Under reduced motion only the border and fill change. */
   @media (hover: hover) {
     .toolkit-chip:hover {
-      transform: translate(calc(-1 * var(--toolkit-chip-lift)), calc(-1 * var(--toolkit-chip-lift)));
-      box-shadow: var(--shadow-chip-hover);
+      transform: translateY(calc(-1 * var(--toolkit-chip-lift)));
+      border-color: var(--color-border-strong);
+      background: var(--color-bg-elevated);
+      box-shadow: var(--shadow-sm);
     }
   }
   .toolkit-chip:focus-within {
-    transform: translate(calc(-1 * var(--toolkit-chip-lift)), calc(-1 * var(--toolkit-chip-lift)));
-    box-shadow: var(--shadow-chip-hover);
+    transform: translateY(calc(-1 * var(--toolkit-chip-lift)));
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-elevated);
+    box-shadow: var(--shadow-sm);
   }
   @media (prefers-reduced-motion: reduce) {
     .toolkit-chip,

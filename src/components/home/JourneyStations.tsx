@@ -33,7 +33,7 @@ export function JourneyStations() {
                 tone={index === 0 ? "start" : index === stations.length - 1 ? "end" : "default"}
                 vehicle={index === stations.length - 2 ? <PlaneVehicle /> : undefined}
               />
-              <div>
+              <div className="-mx-2 rounded-md px-2 py-1 transition-colors duration-150 hover:bg-bg-secondary motion-reduce:transition-none md:py-2">
                 <p className="font-display text-lg tracking-tight">{station.name}</p>
                 <p className="mt-1 max-w-(--max-width-caption) text-sm text-text-secondary">{station.note}</p>
               </div>

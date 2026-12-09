@@ -86,7 +86,7 @@ export function WorkRoute({ entries, handover = null }: WorkRouteProps) {
                 key={key}
                 id={entry.type === "stop" ? entry.ticket.slug : undefined}
                 data-work-entry={key}
-                className="relative grid gap-y-4 md:grid-cols-[var(--work-rail-width-md)_minmax(0,var(--work-ticket-max))] md:gap-x-6 lg:grid-cols-[var(--work-rail-width)_minmax(0,var(--work-ticket-max))] lg:gap-x-10"
+                className="relative grid gap-y-4 md:grid-cols-[var(--work-rail-width-md)_minmax(0,1fr)] md:gap-x-6 lg:grid-cols-[var(--work-rail-width)_minmax(0,1fr)] lg:gap-x-10"
               >
                 <div
                   className="grid grid-cols-[var(--route-pin-size)_minmax(0,1fr)] gap-x-(--route-rail-gap)"
@@ -127,7 +127,10 @@ export function WorkRoute({ entries, handover = null }: WorkRouteProps) {
                 ) : (
                   <>
                     <h2 className="sr-only">{entry.heading.replaceAll(" · ", ", ")}</h2>
-                    <ol role="list" className="grid gap-4 pl-7 md:col-start-2 md:pl-0">
+                    <ol
+                      role="list"
+                      className="grid gap-4 pl-7 md:col-start-2 md:border-l-2 md:border-dashed md:border-border-primary md:pl-5"
+                    >
                       {entry.tickets.map((ticket) => (
                         <li key={ticket.slug} id={ticket.slug} data-work-stop={ticket.slug}>
                           <WorkStopTicket ticket={ticket} headingLevel={3} showEyebrow />

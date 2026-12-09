@@ -225,10 +225,18 @@
     }
   }
 
+  /* Compact company mark inside a ticket header: equal visual area, right aligned, turns
+     brand colour when the surrounding ticket is hovered. */
+  .ticket-logo .logo-mark {
+    --logo-unit: calc(var(--space-5) * 1.35);
+    mask-position: right center;
+  }
+
   /* Hover colours only on devices that really hover, so a tap never leaves one lit. The
      colour change itself stays under reduced motion; only the fade goes. */
   @media (hover: hover) {
-    .logo-cell:hover .logo-mark {
+    .logo-cell:hover .logo-mark,
+    .ticket:hover .ticket-logo .logo-mark {
       --logo-colour: var(--logo-hover);
     }
   }

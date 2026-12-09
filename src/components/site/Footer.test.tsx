@@ -31,6 +31,8 @@ describe("Footer", () => {
     const footer = screen.getByRole("contentinfo");
     expect(footer).not.toHaveTextContent(/Stop\s*06/);
     expect(within(footer).getByText("Availability")).toBeInTheDocument();
+    expect(within(footer).getByText(/and consulting\./)).toBeInTheDocument();
+    expect(within(footer).getByText("United Kingdom")).toBeInTheDocument();
   });
 
   it("shows the profiles inside the ticket, each opening in a new tab", () => {

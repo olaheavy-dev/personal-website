@@ -22,13 +22,16 @@ export function NextStopBand() {
           <>
             <div>
               <p className="label-mono text-text-tertiary">Availability</p>
-              <p className="mt-3 flex max-w-(--max-width-caption) items-start gap-2 text-sm text-text-secondary">
+              <p className="mt-3 flex max-w-(--max-width-caption) items-start gap-2 text-sm leading-relaxed text-text-secondary">
                 <span className="mt-1.5 size-2 shrink-0 rounded-full bg-live" aria-hidden="true" />
                 <span>
-                  <span className="block">{site.availabilityParts[0]}</span>
-                  <span className="block">{site.availabilityParts[1]}</span>
+                  {site.availabilityParts[0]}, and {site.availabilityParts[1]}.
                 </span>
               </p>
+            </div>
+            <div className="border-t border-border-primary pt-4">
+              <p className="label-mono text-text-tertiary">Based in</p>
+              <p className="label-mono mt-1.5 font-medium text-text-primary">United Kingdom</p>
             </div>
             {profiles.length || site.resumeUrl ? (
               <ul aria-label="Profiles" className="flex flex-wrap items-center gap-2">
@@ -40,7 +43,7 @@ export function NextStopBand() {
                       target="_blank"
                       aria-label={`${profile.label} (opens in a new tab)`}
                       title={profile.label}
-                      className="grid size-12 place-items-center rounded-full border border-border-strong text-text-primary transition-colors duration-150 hover:bg-bg-secondary"
+                      className="grid size-12 place-items-center rounded-full border border-border-pill bg-bg-elevated text-text-primary transition-colors duration-150 hover:border-border-strong hover:bg-bg-tertiary"
                     >
                       <ProfileIcon kind={profile.key} />
                     </a>
@@ -50,7 +53,7 @@ export function NextStopBand() {
                   <li>
                     <a
                       href={site.resumeUrl}
-                      className="inline-flex min-h-12 items-center rounded-full border border-border-strong px-5 text-sm font-medium transition-colors duration-150 hover:bg-bg-secondary"
+                      className="inline-flex min-h-12 items-center rounded-full border border-border-pill bg-bg-elevated px-5 text-sm font-medium transition-colors duration-150 hover:border-border-strong hover:bg-bg-tertiary"
                     >
                       Résumé
                     </a>

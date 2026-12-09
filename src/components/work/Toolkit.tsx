@@ -56,8 +56,8 @@ function Plate({ tool, group }: { tool: ToolkitTool; group: ToolkitGroup }) {
         <img
           src={`${toolLogoDir}${plate.file}`}
           alt={plate.wordmark ? tool.name : ""}
-          width={plate.wordmark ? 51 : 18}
-          height={plate.wordmark ? 16 : 18}
+          width={plate.wordmark ? 51 : 15}
+          height={plate.wordmark ? 15 : 15}
           decoding="async"
         />
       </span>
@@ -70,20 +70,8 @@ function Plate({ tool, group }: { tool: ToolkitTool; group: ToolkitGroup }) {
       </span>
     );
   }
-  return (
-    <span className="toolkit-plate" data-plate="icon" data-tint={group.tint} aria-hidden="true">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d={iconPaths[group.icon]} />
-      </svg>
-    </span>
-  );
+  // Generic group icons sit once beside the group heading, not repeated on every pill.
+  return null;
 }
 
 export function Toolkit() {
@@ -93,7 +81,7 @@ export function Toolkit() {
       data-toolkit=""
       className="mx-auto w-full max-w-wide px-(--gutter)"
     >
-      <div className="grid gap-y-4 md:grid-cols-[var(--work-rail-width-md)_minmax(0,var(--work-ticket-max))] md:gap-x-6 lg:grid-cols-[var(--work-rail-width)_minmax(0,var(--work-ticket-max))] lg:gap-x-10">
+      <div className="grid gap-y-4 md:grid-cols-[var(--work-rail-width-md)_minmax(0,1fr)] md:gap-x-6 lg:grid-cols-[var(--work-rail-width)_minmax(0,1fr)] lg:gap-x-10">
         <SectionLabel id="toolkit-heading" className="md:pt-0.5">
           Toolkit
         </SectionLabel>
@@ -107,9 +95,23 @@ export function Toolkit() {
                     <span className="toolkit-notch" data-side="right" aria-hidden="true" />
                   </>
                 ) : null}
-                <h3 id={`toolkit-${group.id}`} className="toolkit-group-name">
-                  {group.name}
-                </h3>
+                <div className="toolkit-group-head">
+                  <span className="toolkit-cat-icon" data-tint={group.tint} aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d={iconPaths[group.icon]} />
+                    </svg>
+                  </span>
+                  <h3 id={`toolkit-${group.id}`} className="toolkit-group-name">
+                    {group.name}
+                  </h3>
+                </div>
                 <ul aria-labelledby={`toolkit-${group.id}`} className="toolkit-chips">
                   {group.tools.map((tool) => (
                     <li key={tool.name} className="toolkit-chip">

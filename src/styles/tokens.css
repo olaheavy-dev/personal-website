@@ -93,7 +93,12 @@
   --color-border-primary: var(--paper-400);
   --color-border-secondary: #ece6dc;
   --color-border-strong: var(--ink-900); /* outlined pills, tickets */
+  --color-border-pill: var(--ink-900); /* secondary pill outlines (calmer in dark) */
   --color-border-focus: var(--lilac-600);
+
+  /* Surface accents */
+  --color-hero-grid: rgb(20 20 24 / 0.08);
+  --color-ticket-stub: var(--paper-200); /* warm tinted tear-off stub */
 
   /* Accents */
   --color-accent-primary: var(--ink-900); /* primary CTA = solid ink pill */
@@ -157,6 +162,10 @@
   --ticket-drop: drop-shadow(1px 0 0 var(--ink-900)) drop-shadow(-1px 0 0 var(--ink-900))
     drop-shadow(0 1px 0 var(--ink-900)) drop-shadow(0 -1px 0 var(--ink-900))
     drop-shadow(4px 4px 0 var(--ink-900));
+  /* Calmer rest drop for secondary tickets so Hero, Current stop and Footer lead the hierarchy. */
+  --ticket-drop-soft: drop-shadow(1px 0 0 var(--ink-900)) drop-shadow(-1px 0 0 var(--ink-900))
+    drop-shadow(0 1px 0 var(--ink-900)) drop-shadow(0 -1px 0 var(--ink-900))
+    drop-shadow(2px 2px 0 rgb(20 20 24 / 0.16));
   --vehicle-drop: drop-shadow(
     2px 2px 0 var(--ink-900)
   ); /* side views of the Work vehicles: the tickets' shadow, smaller */
@@ -199,7 +208,10 @@
   --color-border-primary: #2f2c37;
   --color-border-secondary: #24222b;
   --color-border-strong: var(--ink-200);
+  --color-border-pill: #454054;
   --color-border-focus: var(--lilac-200);
+  --color-hero-grid: rgb(205 184 255 / 0.08);
+  --color-ticket-stub: var(--ink-800);
   --color-plate-ring: var(
     --color-border-primary
   ); /* the plate is bright on dark, so a quiet ring is enough */
@@ -248,6 +260,9 @@
   --ticket-drop: drop-shadow(1px 0 0 var(--ticket-edge)) drop-shadow(-1px 0 0 var(--ticket-edge))
     drop-shadow(0 1px 0 var(--ticket-edge)) drop-shadow(0 -1px 0 var(--ticket-edge))
     drop-shadow(4px 4px 0 var(--ticket-shade));
+  --ticket-drop-soft: drop-shadow(1px 0 0 rgb(160 143 208 / 0.7)) drop-shadow(-1px 0 0 rgb(160 143 208 / 0.7))
+    drop-shadow(0 1px 0 rgb(160 143 208 / 0.7)) drop-shadow(0 -1px 0 rgb(160 143 208 / 0.7))
+    drop-shadow(2px 2px 0 rgb(77 69 112 / 0.5));
   --vehicle-drop: drop-shadow(0 0 1px rgb(205 184 255 / 0.7)) drop-shadow(2px 2px 0 var(--ticket-shade)); /* side views of the Work vehicles: the tickets' dark outline and hard offset, smaller */
   --ticket-tear-angle: 1deg; /* a wider tear so the lift reads on the dark surface */
   --ticket-drop-hover: drop-shadow(1px 0 0 var(--ticket-edge)) drop-shadow(-1px 0 0 var(--ticket-edge))
@@ -278,7 +293,10 @@
     --color-border-primary: #2f2c37;
     --color-border-secondary: #24222b;
     --color-border-strong: var(--ink-200);
+    --color-border-pill: #454054;
     --color-border-focus: var(--lilac-200);
+    --color-hero-grid: rgb(205 184 255 / 0.08);
+    --color-ticket-stub: var(--ink-800);
     --color-plate-ring: var(
       --color-border-primary
     ); /* the plate is bright on dark, so a quiet ring is enough */
@@ -322,6 +340,9 @@
     --ticket-drop: drop-shadow(1px 0 0 var(--ticket-edge)) drop-shadow(-1px 0 0 var(--ticket-edge))
       drop-shadow(0 1px 0 var(--ticket-edge)) drop-shadow(0 -1px 0 var(--ticket-edge))
       drop-shadow(4px 4px 0 var(--ticket-shade));
+    --ticket-drop-soft: drop-shadow(1px 0 0 rgb(160 143 208 / 0.7))
+      drop-shadow(-1px 0 0 rgb(160 143 208 / 0.7)) drop-shadow(0 1px 0 rgb(160 143 208 / 0.7))
+      drop-shadow(0 -1px 0 rgb(160 143 208 / 0.7)) drop-shadow(2px 2px 0 rgb(77 69 112 / 0.5));
     --vehicle-drop: drop-shadow(0 0 1px rgb(205 184 255 / 0.7)) drop-shadow(2px 2px 0 var(--ticket-shade)); /* side views of the Work vehicles: the tickets' dark outline and hard offset, smaller */
     --ticket-tear-angle: 1deg; /* a wider tear so the lift reads on the dark surface */
     --ticket-drop-hover: drop-shadow(1px 0 0 var(--ticket-edge)) drop-shadow(-1px 0 0 var(--ticket-edge))
@@ -440,30 +461,27 @@
   --inline-portrait-baseline: -0.08em;
   --mini-route-width: 2.4em;
   --mini-route-height: 0.5em;
-  --mini-route-gap: 0.12em;
+  --mini-route-gap: 0.16em;
   --line-height-display-sub: 1.05; /* hero's second, smaller display line */
   --max-width-lead: 56ch; /* lead paragraph measure */
   --max-width-caption: 32ch; /* short notes under labels */
   --work-rail-width: 15rem; /* 240: the Work timeline's rail from lg, close enough that the years, role and vehicle read as the ticket's */
   --work-rail-width-md: 12.5rem; /* 200: the rail at tablet width, so tickets keep their room */
-  --work-ticket-max: 47.5rem; /* 760: widest Work ticket */
   --ticket-tilt: 2deg;
-  --ticket-tilt-back: -5deg;
+  --ticket-tilt-back: -3.5deg;
   --ticket-max-width: 22rem;
   --ticket-stub-width: 18rem; /* tear-off stub of the wide "pass" ticket */
   --ticket-lift: -0.25rem; /* hover and focus lift of a linked ticket */
   --ticket-tear-width: 2px; /* dashed tear line on tickets */
   --ticket-seam-overlap: 1px; /* body runs this far under the stub so no hairline shows */
   --ticket-tear-angle: 0.6deg; /* how far the stub lifts when Email me is hovered or focused */
-  /* Toolkit (Work page, #10): one big ticket of grouped tool chips */
+  /* Toolkit (Work page, #10): one big ticket of grouped tool pills */
   --toolkit-border: 2px; /* outline of the ticket and its notches */
-  --toolkit-label-width: 10.5rem; /* 168: group name column from lg */
-  --toolkit-group-size: 1.375rem; /* 22: group name */
-  --toolkit-plate: 1.75rem; /* 28: round plate in a chip */
-  --toolkit-logo: 1.125rem; /* 18: logo inside the plate */
-  --toolkit-chip-lift: 2px; /* a chip lifts up and left by this much on hover and focus */
-  --shadow-chip: 3px 3px 0 0 var(--color-border-strong); /* hard offset, as the ticket's */
-  --shadow-chip-hover: 5px 5px 0 0 var(--color-border-strong);
+  --toolkit-label-width: 12rem; /* 192: group name column from lg */
+  --toolkit-group-size: 1.125rem; /* 18: group name */
+  --toolkit-plate: 1.5rem; /* 24: round plate in a pill */
+  --toolkit-logo: 0.9375rem; /* 15: logo inside the plate */
+  --toolkit-chip-lift: 2px; /* a pill lifts by this much on hover and focus */
   --shadow-plate-ring: inset 0 0 0 1px var(--color-plate-ring); /* the thin inner ring of a logo plate */
   --z-skip-link: 100;
 
@@ -523,6 +541,7 @@
   --color-border-primary: var(--color-border-primary);
   --color-border-secondary: var(--color-border-secondary);
   --color-border-strong: var(--color-border-strong);
+  --color-border-pill: var(--color-border-pill);
   --color-border-focus: var(--color-border-focus);
   --color-accent-primary: var(--color-accent-primary);
   --color-accent-primary-hover: var(--color-accent-primary-hover);

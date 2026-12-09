@@ -15,10 +15,13 @@ const link = "group inline-flex min-h-11 items-center gap-1.5 font-medium text-l
 
 function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <p className="mt-4">
-      <a href={href} className={link}>
-        <span className="underline decoration-1 underline-offset-4 group-hover:no-underline">{children}</span>
-        <ArrowRight />
+    <p className="mt-6 md:flex md:justify-end">
+      <a
+        href={href}
+        className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border-pill px-5 text-sm font-medium text-text-primary transition-colors duration-150 hover:border-border-strong hover:bg-bg-secondary"
+      >
+        <span>{children}</span>
+        <ArrowRight className="text-lilac-text transition-transform duration-150 ease-out-expo group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
       </a>
     </p>
   );

@@ -24,6 +24,22 @@
 }
 
 @layer components {
+  /* Hero dot-grid atmosphere: architectural transit texture built with CSS only (zero image bytes). */
+  .hero-atmosphere {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--space-6)) 0 calc(-1 * var(--space-5));
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--color-hero-grid) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 84% 78% at 50% 44%, #000 42%, transparent 94%);
+  }
+
   /* Ticket (src/components/ticket/Ticket.tsx). Two pieces, a body and an optional
      stub, each masked on its own: the body cuts half notches at its corners on the
      stub side and the stub cuts the other halves, so together they make whole
@@ -39,7 +55,25 @@
     transition:
       filter var(--duration-normal) var(--easing-out),
       translate var(--duration-normal) var(--easing-out),
-      rotate var(--duration-normal) var(--easing-out);
+      rotate var(--duration-normal) var(--easing-out),
+      border-color var(--duration-fast) var(--easing-default);
+  }
+  .ticket[data-surface="soft"] {
+    filter: var(--ticket-drop-soft);
+  }
+  /* Tier 3 workbench card (Lab strip on Home): warm secondary ground, crisp hairline border and
+     elevated dashed footer instead of a hard offset shadow, so Lab reads distinct from Work. */
+  .ticket[data-surface="workbench"] {
+    filter: none;
+    overflow: hidden;
+    border: 1.5px solid var(--color-border-primary);
+    background: var(--color-bg-secondary);
+  }
+  @media (hover: hover) {
+    .ticket[data-surface="workbench"]:hover {
+      border-color: var(--color-border-strong);
+      translate: 0 calc(-1 * var(--space-1) / 2);
+    }
   }
   .ticket[data-tilt="front"] {
     rotate: var(--ticket-tilt);
@@ -56,8 +90,12 @@
     --n: var(--ticket-notch);
     background: var(--ticket-bg, var(--color-bg-elevated));
   }
+  .ticket-stub {
+    background-color: var(--ticket-stub-bg, var(--color-ticket-stub));
+  }
   .ticket[data-tone="lilac"] {
     --ticket-bg: var(--color-lilac);
+    --ticket-stub-bg: var(--color-lilac);
     color: var(--color-text-on-accent);
   }
   .ticket-body {
@@ -100,17 +138,27 @@
 
   /* Stacked layout: the stub sits below the body, notches on the left and right
      edges. The "pass" layout does the same below md, without notches. */
-  .ticket[data-layout="stacked"][data-stub] > .ticket-body {
+  .ticket[data-layout="stacked"][data-stub]:not([data-surface="workbench"]) > .ticket-body {
     mask:
       radial-gradient(circle var(--n) at 0 calc(100% - var(--ticket-seam-overlap)), #0000 97%, #000) left /
         51% 100% no-repeat no-clip,
       radial-gradient(circle var(--n) at 100% calc(100% - var(--ticket-seam-overlap)), #0000 97%, #000)
         right / 51% 100% no-repeat no-clip;
   }
-  .ticket[data-layout="stacked"] > .ticket-stub {
+  .ticket[data-layout="stacked"]:not([data-surface="workbench"]) > .ticket-stub {
     mask:
       radial-gradient(circle var(--n) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat no-clip,
       radial-gradient(circle var(--n) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat no-clip;
+  }
+  .ticket[data-surface="workbench"] > .ticket-body {
+    background: var(--color-bg-secondary);
+    border-radius: 0;
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+  .ticket[data-surface="workbench"] > .ticket-stub {
+    background-color: var(--color-bg-elevated);
+    border-radius: 0;
   }
 
   /* Pass layout from md: stub on the right, notches top and bottom on the tear line. */
@@ -222,11 +270,12 @@
     .ticket[data-tilt="front"] {
       rotate: none;
     }
-    .ticket[data-linked]:is(:hover, :has(.ticket-link:focus-visible)) {
+    .ticket[data-linked]:is(:hover, :has(.ticket-link:focus-visible)),
+    .ticket[data-surface="workbench"]:hover {
       translate: none;
     }
     .ticket {
-      transition-property: filter;
+      transition-property: filter, border-color;
     }
   }
 

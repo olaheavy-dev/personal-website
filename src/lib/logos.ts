@@ -89,3 +89,10 @@ export const allLogos: Logo[] = [
   ...railItems.flatMap((item) => (item.kind === "logo" ? [item.logo] : item.logos)),
   deimos,
 ];
+
+const logoMap = new Map<string, Logo>(allLogos.map((logo) => [logo.slug, logo]));
+
+/** Look up a company logo by its stop slug, or null when none exists. */
+export function logoBySlug(slug: string): Logo | null {
+  return logoMap.get(slug) ?? null;
+}

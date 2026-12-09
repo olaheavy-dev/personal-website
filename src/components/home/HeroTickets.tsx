@@ -7,15 +7,15 @@ import { heroFrontEyebrow, heroPeekEyebrow } from "@/lib/home/hero-tickets";
 // Copy follows the claims policy in .design/portfolio/DESIGN_BRIEF.md.
 export function HeroTickets() {
   return (
-    <div className="relative mx-auto w-full max-w-(--ticket-max-width) pt-10 pb-6 lg:mx-0 lg:ml-auto">
-      {/* Previous stop, peeking behind */}
+    <div className="relative mx-auto w-full max-w-(--ticket-max-width) pt-12 pb-6 lg:mx-0 lg:ml-auto">
+      {/* Previous stop, peeking behind with room so its station label never clips */}
       <Ticket
         as="div"
         tone="lilac"
         tilt="back"
         notches="side"
-        className="absolute inset-x-6 top-0"
-        bodyPadding="px-5 pt-4 pb-16"
+        className="absolute inset-x-5 top-0"
+        bodyPadding="px-5 pt-3.5 pb-16"
         eyebrow={heroPeekEyebrow}
         aria-hidden="true"
       />

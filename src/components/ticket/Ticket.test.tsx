@@ -109,4 +109,14 @@ describe("Ticket", () => {
     render(<Ticket as="div" notches="side" eyebrow="2022 to 2024" />);
     expect(document.querySelector(".ticket")).toHaveAttribute("data-notches", "side");
   });
+
+  it("supports soft and workbench surfaces and a decorative header mark", () => {
+    const { container, rerender } = render(
+      <Ticket surface="soft" title="Optty" mark={<span data-testid="mark" />} />,
+    );
+    expect(container.firstElementChild).toHaveAttribute("data-surface", "soft");
+    expect(screen.getByTestId("mark")).toBeInTheDocument();
+    rerender(<Ticket surface="workbench" title="Foresight" />);
+    expect(container.firstElementChild).toHaveAttribute("data-surface", "workbench");
+  });
 });

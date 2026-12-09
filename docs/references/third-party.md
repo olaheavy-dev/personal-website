@@ -39,14 +39,14 @@ Before using a package's API, read the official documentation for the **pinned**
 | -------------------------------- | ------------------------ |
 | actions/checkout                 | v7.0.1                   |
 | actions/setup-node               | v7.1.0                   |
-| pnpm/action-setup                | v6.1.0                   |
+| pnpm/action-setup                | v6.1.1                   |
 | actions/upload-artifact          | v7.0.2                   |
-| actions/dependency-review-action | v5.0.0                   |
-| zizmorcore/zizmor-action         | v0.8.0 (zizmor 1.31.1)   |
+| actions/dependency-review-action | v5.0.1                   |
+| zizmorcore/zizmor-action         | v0.9.2 (zizmor 1.31.1)   |
 | rhysd/actionlint (Docker image)  | 1.7.12, pinned by digest |
 | docker/setup-buildx-action       | v4.4.1                   |
 | docker/build-push-action         | v7.4.0                   |
-| docker/login-action              | v4.7.0                   |
+| docker/login-action              | v4.8.0                   |
 
 ## Source link checker (issue #127)
 

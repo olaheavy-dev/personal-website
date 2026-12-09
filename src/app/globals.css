@@ -35,8 +35,11 @@
     inset: calc(-1 * var(--space-6)) 0 calc(-1 * var(--space-5));
     z-index: -1;
     pointer-events: none;
-    background-image: radial-gradient(var(--color-hero-grid) 1.25px, transparent 1.25px);
-    background-size: 22px 22px;
+    background-image: radial-gradient(
+      var(--color-hero-grid) var(--hero-grid-dot-radius),
+      transparent var(--hero-grid-dot-radius)
+    );
+    background-size: var(--hero-grid-spacing) var(--hero-grid-spacing);
     mask-image: radial-gradient(ellipse 84% 78% at 50% 44%, #000 42%, transparent 94%);
   }
 

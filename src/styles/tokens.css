@@ -448,6 +448,10 @@
   --z-route-vehicle: 11; /* a parked vehicle sits just above the route pins (z-10) */
   --vehicle-pin-size: 2rem; /* the round vehicle pins on phones (danfo and bus) */
 
+  /* Hero background grid */
+  --hero-grid-dot-radius: 1.25px;
+  --hero-grid-spacing: 22px;
+
   /* Optical details: deliberate em-relative tweaks that scale with the type
      they sit in (hero name highlight, inline portrait, dotted mini-route) */
   --highlight-radius: 0.18em;

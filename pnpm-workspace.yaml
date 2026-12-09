@@ -5,3 +5,10 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   esbuild: false
+
+overrides:
+  # Fix GHSA-3924-r96c-gp9w for this version of typescript-estree.
+  # Recheck the lockfile and remove this pin at the next typescript-eslint update.
+  "@typescript-eslint/typescript-estree@8.73.0>minimatch": 11.0.10
+  # Fix GHSA-37g9-w4hg-h9qr until Remotion resolves a patched ws.
+  "@remotion/renderer>ws@8.21.0": 8.23.1

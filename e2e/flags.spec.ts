@@ -479,7 +479,7 @@ test("@flags the site reads its flags from the fake, never from .env.local", asy
   // explicitly, which wins over .env.local (node_modules/next/dist/docs/01-app/02-guides/
   // environment-variables.md, "Environment Variable Load Order": process.env is looked up first,
   // then the .env files), and Playwright passes its own environment on
-  // to the server it starts (playwright 1.64.1, lib/runner/index.js, webServer env is
+  // to the server it starts (playwright 1.65.1, lib/runner/index.js, webServer env is
   // { ...DEFAULT_ENVIRONMENT_VARIABLES, ...process.env }). This proves the running site really
   // uses the fake.
   const before = (await control(request, { reset: true })).reads;

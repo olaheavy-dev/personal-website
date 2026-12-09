@@ -51,9 +51,13 @@ export function MetricChip({ value, label, source, attribution }: MetricChipProp
     credit ? (
       <span className={`${gap} inline-block whitespace-nowrap text-text-secondary`}>{credit}</span>
     ) : null;
-  // Only the words are underlined, not the arrow, the space or the credit after them.
+  // Only the description words are underlined, not the bold display figure, the arrow or the credit.
   const underline = "underline decoration-1 underline-offset-4 group-hover:no-underline";
-  const figure = <span className="font-semibold whitespace-nowrap text-text-primary">{value}</span>;
+  const figure = (
+    <span className="mb-1 block font-display text-lg leading-none font-semibold tracking-tight whitespace-nowrap text-text-primary tabular-nums">
+      {value}
+    </span>
+  );
 
   if (source.kind === "own") {
     return (
@@ -77,9 +81,7 @@ export function MetricChip({ value, label, source, attribution }: MetricChipProp
       className="group flex min-h-11 w-fit max-w-full items-center text-sm text-lilac-text"
     >
       <span className="text-balance">
-        <span className={underline}>
-          {figure} {lead}
-        </span>
+        {figure} <span className={underline}>{lead}</span>
         <span className="whitespace-nowrap">
           <span className={underline}>{lastWord}</span>
           <svg

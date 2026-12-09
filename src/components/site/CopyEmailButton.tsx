@@ -110,7 +110,7 @@ export function CopyEmailButton() {
         <button
           type="button"
           onClick={copy}
-          className="inline-grid min-h-11 items-center rounded-full border border-border-strong px-6 py-3.5 font-medium transition-colors duration-150 hover:bg-bg-secondary motion-reduce:transition-none"
+          className="inline-grid min-h-11 items-center rounded-full border border-border-pill px-6 py-3.5 font-medium transition-colors duration-150 hover:border-border-strong hover:bg-bg-secondary motion-reduce:transition-none"
         >
           <span className={`${label} ${copied ? "opacity-0" : ""}`} aria-hidden={copied}>
             <svg {...iconProps}>

@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto grid w-full max-w-wide gap-12 px-(--gutter) pt-10 md:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8"
+      className="hero-atmosphere mx-auto grid w-full max-w-wide gap-12 px-(--gutter) pt-10 md:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8"
     >
       <div className="lg:col-span-8">
         <AvailabilityChip />
@@ -34,7 +34,7 @@ export function Hero() {
           <span className="mt-3 block text-display-md leading-(--line-height-display-sub) text-text-secondary md:mt-4">
             I take products from{" "}
             <span className="whitespace-nowrap">
-              idea
+              <span className="text-text-primary">idea</span>
               <MiniRoute />
             </span>{" "}
             to <span className="whitespace-nowrap text-text-primary">production,</span>{" "}
@@ -53,7 +53,7 @@ export function Hero() {
           <EmailButton size="lg" />
           <a
             href="#journey"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-6 py-3.5 font-medium transition-colors duration-150 hover:bg-bg-secondary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-pill px-6 py-3.5 font-medium transition-colors duration-150 hover:border-border-strong hover:bg-bg-secondary"
           >
             See how I work
             <svg

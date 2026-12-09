@@ -84,9 +84,13 @@ test.describe("work toolkit", () => {
     await expect(page.locator(".toolkit-ticket .ticket-stub")).toHaveCount(0);
   });
 
-  test("keeps the plates out of the accessibility tree and serves every logo file", async ({ page }) => {
+  test("keeps the plates and category icons out of the accessibility tree and serves every logo file", async ({
+    page,
+  }) => {
     await page.goto("/work");
-    await expect(page.locator(".toolkit-plate[aria-hidden='true']")).toHaveCount(36);
+    // 9 non-wordmark brand logos + 4 abbreviations (AWS, GCP, GHA, ADO) = 13 hidden plates, plus 6 category icons.
+    await expect(page.locator(".toolkit-plate[aria-hidden='true']")).toHaveCount(13);
+    await expect(page.locator(".toolkit-cat-icon[aria-hidden='true']")).toHaveCount(6);
     // The Redis wordmark is the chip's name, so it is the one logo assistive technology reads.
     await expect(toolkit(page).getByRole("img")).toHaveCount(1);
     await expect(toolkit(page).getByRole("img", { name: "Redis" })).toBeVisible();
@@ -132,18 +136,16 @@ test.describe("work toolkit", () => {
     });
   }
 
-  test("a chip lifts up and left onto a deeper shadow on hover", async ({ page }) => {
+  test("a chip lifts softly onto an elevated fill and crisp border on hover", async ({ page }) => {
     await page.goto("/work");
     test.skip(!(await hoverable(page)), "touch devices cannot hover");
     await chip(page, "Playwright").scrollIntoViewIfNeeded();
-    const rest = await chip(page, "Playwright").evaluate((el) => getComputedStyle(el).boxShadow);
+    const restBg = await chip(page, "Playwright").evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(await transformOf(page, "Playwright")).toBe("none");
     await chip(page, "Playwright").hover();
-    await expect.poll(() => transformOf(page, "Playwright")).toBe("matrix(1, 0, 0, 1, -2, -2)");
-    const lifted = await chip(page, "Playwright").evaluate((el) => getComputedStyle(el).boxShadow);
-    expect(lifted).not.toBe(rest);
-    expect(rest).toMatch(/3px 3px 0px 0px/);
-    expect(lifted).toMatch(/5px 5px 0px 0px/);
+    await expect.poll(() => transformOf(page, "Playwright")).toBe("matrix(1, 0, 0, 1, 0, -2)");
+    const liftedBg = await chip(page, "Playwright").evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(liftedBg).not.toBe(restBg);
   });
 
   test("a chip lifts the same way when something inside it takes focus", async ({ page }) => {
@@ -156,19 +158,20 @@ test.describe("work toolkit", () => {
       el.append(link);
     });
     await chip(page, "GitLab").getByRole("link").focus();
-    await expect.poll(() => transformOf(page, "GitLab")).toBe("matrix(1, 0, 0, 1, -2, -2)");
+    await expect.poll(() => transformOf(page, "GitLab")).toBe("matrix(1, 0, 0, 1, 0, -2)");
   });
 
-  test("with reduced motion the shadow deepens and nothing moves", async ({ browser }, testInfo) => {
+  test("with reduced motion the border and fill update and nothing moves", async ({ browser }, testInfo) => {
     const context = await browser.newContext({ ...testInfo.project.use, reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("/work");
     test.skip(!(await hoverable(page)), "touch devices cannot hover");
     await chip(page, "Playwright").scrollIntoViewIfNeeded();
+    const restBg = await chip(page, "Playwright").evaluate((el) => getComputedStyle(el).backgroundColor);
     await chip(page, "Playwright").hover();
     await expect
-      .poll(() => chip(page, "Playwright").evaluate((el) => getComputedStyle(el).boxShadow))
-      .toMatch(/5px 5px 0px 0px/);
+      .poll(() => chip(page, "Playwright").evaluate((el) => getComputedStyle(el).backgroundColor))
+      .not.toBe(restBg);
     expect(await transformOf(page, "Playwright")).toBe("none");
     await context.close();
   });
@@ -198,7 +201,8 @@ test.describe("work toolkit without JavaScript", () => {
       await expect(
         section.getByText(name, { exact: true }).or(section.getByAltText(name, { exact: true })),
       ).toBeVisible();
-    await expect(page.locator(".toolkit-plate")).toHaveCount(37);
+    await expect(page.locator(".toolkit-plate")).toHaveCount(14);
+    await expect(page.locator(".toolkit-cat-icon")).toHaveCount(6);
     await expect(page.locator(".toolkit-notch")).toHaveCount(10);
     expect(await overflow(page)).toBeLessThanOrEqual(0);
   });

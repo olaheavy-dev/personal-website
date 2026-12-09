@@ -30,8 +30,8 @@ export function AvailabilityChip() {
   const fill = `(function(){var el=document.getElementById(${JSON.stringify(id)});if(el)el.textContent=new Intl.DateTimeFormat("en-GB",${JSON.stringify(formatOptions)}).format(new Date())})()`;
 
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-text-secondary">
-      <span className="inline-flex items-center gap-2 rounded-full border border-border-primary bg-bg-elevated px-3 py-1.5 font-medium text-text-primary">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-text-secondary sm:text-sm">
+      <span className="inline-flex items-center gap-2 rounded-full border border-border-primary bg-bg-elevated px-2.5 py-1 font-medium text-text-primary sm:px-3 sm:py-1.5">
         <span className="relative flex size-2" aria-hidden="true">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden" />
           <span className="relative inline-flex size-2 rounded-full bg-live" />

@@ -4,7 +4,7 @@ Before using a package's API, read the official documentation for the **pinned**
 
 | Package / tool                                                                | Pinned                                              | Official documentation                                                                                                                                                             |
 | ----------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js                                                                       | 24 (`.nvmrc`)                                       | https://nodejs.org/docs/latest-v24.x/api/                                                                                                                                          |
+| Node.js                                                                       | 24 (`.nvmrc`), minimum 24.15.0 (`engines`)          | https://nodejs.org/docs/latest-v24.x/api/                                                                                                                                          |
 | pnpm                                                                          | 11.28.2 (`packageManager`)                          | https://pnpm.io/motivation                                                                                                                                                         |
 | Next.js                                                                       | 16.4.6                                              | Bundled: `node_modules/next/dist/docs/` (read this first); https://nextjs.org/docs                                                                                                 |
 | Next.js DevTools MCP (agent tool, trial)                                      | 0.4.0 (`.mcp.json`)                                 | Bundled: `node_modules/next/dist/docs/01-app/02-guides/mcp.md`; https://github.com/vercel/next-devtools-mcp                                                                        |
@@ -14,8 +14,8 @@ Before using a package's API, read the official documentation for the **pinned**
 | ESLint + eslint-config-next                                                   | 9.39.5 / 16.4.6                                     | https://eslint.org/docs/latest/ · https://nextjs.org/docs/app/api-reference/config/eslint                                                                                          |
 | Prettier + Tailwind plugin                                                    | 3.10.1 / 0.8.1                                      | https://prettier.io/docs/ · https://github.com/tailwindlabs/prettier-plugin-tailwindcss                                                                                            |
 | Vitest + coverage-v8                                                          | 5.1.2                                               | https://vitest.dev/guide/                                                                                                                                                          |
-| Testing Library (React, jest-dom, user-event)                                 | 16.3.3 / 7.0.1 / 14.6.13                            | https://testing-library.com/docs/react-testing-library/intro/                                                                                                                      |
-| jsdom                                                                         | 30.1.3                                              | https://github.com/jsdom/jsdom                                                                                                                                                     |
+| Testing Library (React, jest-dom, user-event)                                 | 16.3.3 / 8.0.0 / 14.6.13                            | https://testing-library.com/docs/react-testing-library/intro/                                                                                                                      |
+| jsdom                                                                         | 31.0.1                                              | https://github.com/jsdom/jsdom                                                                                                                                                     |
 | Playwright                                                                    | 1.65.1                                              | https://playwright.dev/docs/intro                                                                                                                                                  |
 | Playwright visual comparisons (`toHaveScreenshot`)                            | 1.65.1                                              | https://playwright.dev/docs/test-snapshots                                                                                                                                         |
 | Playwright Docker image (pin the image to the version, root and sandbox)      | 1.65.1 (`v1.65.1-noble`)                            | https://playwright.dev/docs/docker                                                                                                                                                 |
@@ -39,14 +39,14 @@ Before using a package's API, read the official documentation for the **pinned**
 | -------------------------------- | ------------------------ |
 | actions/checkout                 | v7.0.1                   |
 | actions/setup-node               | v7.1.0                   |
-| pnpm/action-setup                | v6.1.0                   |
+| pnpm/action-setup                | v6.1.1                   |
 | actions/upload-artifact          | v7.0.2                   |
-| actions/dependency-review-action | v5.0.0                   |
-| zizmorcore/zizmor-action         | v0.8.0 (zizmor 1.31.1)   |
+| actions/dependency-review-action | v5.0.1                   |
+| zizmorcore/zizmor-action         | v0.9.2 (zizmor 1.31.1)   |
 | rhysd/actionlint (Docker image)  | 1.7.12, pinned by digest |
 | docker/setup-buildx-action       | v4.4.1                   |
 | docker/build-push-action         | v7.4.0                   |
-| docker/login-action              | v4.7.0                   |
+| docker/login-action              | v4.8.0                   |
 
 ## Source link checker (issue #127)
 

@@ -1,0 +1,24 @@
+# Design Review Asset Register
+
+Tracks every committed design-review render and bespoke visual asset across the page-by-page redesign ([Epic #184](https://github.com/olaheavy-dev/personal-website/issues/184)).
+
+## Page 1: Home (`/`)
+
+| Asset Path                                                   | Role                                                 | Viewports / Themes        | Status   |
+| ------------------------------------------------------------ | ---------------------------------------------------- | ------------------------- | -------- |
+| `docs/design-review/home/renders/before-390-light.webp`      | Live baseline (mobile light)                         | 390 px, full page, light  | Captured |
+| `docs/design-review/home/renders/before-390-dark.webp`       | Live baseline (mobile dark)                          | 390 px, full page, dark   | Captured |
+| `docs/design-review/home/renders/before-768-light.webp`      | Live baseline (tablet light)                         | 768 px, full page, light  | Captured |
+| `docs/design-review/home/renders/before-768-dark.webp`       | Live baseline (tablet dark)                          | 768 px, full page, dark   | Captured |
+| `docs/design-review/home/renders/before-1440-light.webp`     | Live baseline (desktop light)                        | 1440 px, full page, light | Captured |
+| `docs/design-review/home/renders/before-1440-dark.webp`      | Live baseline (desktop dark)                         | 1440 px, full page, dark  | Captured |
+| `docs/design-review/home/renders/before-1440-atf-light.webp` | Live baseline (desktop above the fold, light)        | 1440x900, light           | Captured |
+| `docs/design-review/home/renders/before-1440-atf-dark.webp`  | Live baseline (desktop above the fold, dark)         | 1440x900, dark            | Captured |
+| `docs/design-review/home/renders/after-390-light.webp`       | Approved redesign v7 (mobile light)                  | 390 px, full page, light  | Approved |
+| `docs/design-review/home/renders/after-390-dark.webp`        | Approved redesign v7 (mobile dark)                   | 390 px, full page, dark   | Approved |
+| `docs/design-review/home/renders/after-768-light.webp`       | Approved redesign v7 (tablet light)                  | 768 px, full page, light  | Approved |
+| `docs/design-review/home/renders/after-768-dark.webp`        | Approved redesign v7 (tablet dark)                   | 768 px, full page, dark   | Approved |
+| `docs/design-review/home/renders/after-1440-light.webp`      | Approved redesign v7 (desktop light)                 | 1440 px, full page, light | Approved |
+| `docs/design-review/home/renders/after-1440-dark.webp`       | Approved redesign v7 (desktop dark)                  | 1440 px, full page, dark  | Approved |
+| `docs/design-review/home/renders/after-1440-atf-light.webp`  | Approved redesign v7 (desktop above the fold, light) | 1440x900, light           | Approved |
+| `docs/design-review/home/renders/after-1440-atf-dark.webp`   | Approved redesign v7 (desktop above the fold, dark)  | 1440x900, dark            | Approved |

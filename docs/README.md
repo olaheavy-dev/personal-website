@@ -7,6 +7,7 @@
 docs/
 ├── README.md            this index
 ├── decisions/           one record per decision, plus the register
+├── design-review/       page-by-page design review specs, shared direction, and renders
 └── references/          pinned versions and official documentation links
 AGENTS.md                the rulebook for how work is done (CLAUDE.md links to it)
 ```
@@ -27,6 +28,7 @@ AGENTS.md                the rulebook for how work is done (CLAUDE.md links to i
 | [Database](database.md)                                                      | Supabase schema, row level security, keys, readers, the flag webhook, owner steps      | Current |
 | [Source link checker](source-links.md)                                       | The weekly check of every cited source, its issue and how to read it                   | Current |
 | [Feature flags](flags.md)                                                    | Every flag, what it controls, its state and how to switch it                           | Current |
+| [Design direction](design-review/DESIGN_DIRECTION.md)                        | Shared visual rules, asset register, and approved page-by-page redesign specs          | Current |
 | [AGENTS.md](../AGENTS.md)                                                    | Planning, building, reviewing, merging, dependencies                                   | Current |
 
 Accepted decision records override anything in other documents that contradicts them. For process, `AGENTS.md` is the single current rulebook (decision 0011).

@@ -31,9 +31,9 @@ Aligned with **#175 (Option 1)** and **#161**:
   - Page canvas: `--color-bg-primary` (`#FAF8F5` / `#131217`)
   - Secondary surface: `--color-bg-secondary` (`#F3EFE8` / `#1C1B22`)
   - Tertiary / stub well: `--color-bg-tertiary` (`#EAE4DA` / `#24222B`)
-  - Elevated surface (nav pill, hero ticket, footer pass): `--color-bg-elevated` (`#FDFCFA` / `#1C1B22`)
+  - Elevated surface (nav pill, hero ticket, footer pass): `--color-bg-elevated` (`#FDFCFA` / `#1F1D26`)
 - **Accents & contrast rule:**
-  - Brand lilac (`#CDB8FF`) and brand teal (`#1FA59A`) are **fills** with `--color-text-on-accent` (`#141418`) on top, never text on light paper.
+  - Brand lilac (`#CDB8FF`) and brand teal (`#1FA59A`) are **fills** with `--color-text-on-accent` (`#141418` light / `#131217` dark) on top, never text on light paper.
   - Inline links and text accents use `--color-text-link` (`#5B3FB8` light / `#CDB8FF` dark) and `--color-accent-teal-text` (`#0B6A62` light / `#5FD3C7` dark).
 - **Typography:**
   - Display: **Bricolage Grotesque** (700 to 800, tight negative tracking)

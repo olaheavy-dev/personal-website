@@ -66,3 +66,18 @@ Tracks every committed design-review render and bespoke visual asset across the 
 | `docs/design-review/lab/renders/after-1440-dark.webp`       | Approved redesign v2 (desktop dark)                          | 1440 px, full page, dark       | Approved |
 | `docs/design-review/lab/renders/after-1440-atf-light.webp`  | Approved redesign v2 (desktop above the fold, light)         | 1440x900, light                | Approved |
 | `docs/design-review/lab/renders/after-1440-atf-dark.webp`   | Approved redesign v2 (desktop above the fold, dark)          | 1440x900, dark                 | Approved |
+
+## Page 4: Lab Case Study (`/lab/[slug]`, FastPilot specimen)
+
+_(Net-new route with no live Before capture on `main`. The 3-plane system architecture blueprint and workspace specimen are inline theme-aware SVGs and structured UI rather than raster assets.)_
+
+| Asset Path                                                        | Purpose                                              | Format / Specs            | Status   |
+| ----------------------------------------------------------------- | ---------------------------------------------------- | ------------------------- | -------- |
+| `docs/design-review/case-study/renders/after-390-light.webp`      | Approved redesign v3 (mobile light)                  | 390 px, full page, light  | Approved |
+| `docs/design-review/case-study/renders/after-390-dark.webp`       | Approved redesign v3 (mobile dark)                   | 390 px, full page, dark   | Approved |
+| `docs/design-review/case-study/renders/after-768-light.webp`      | Approved redesign v3 (tablet light)                  | 768 px, full page, light  | Approved |
+| `docs/design-review/case-study/renders/after-768-dark.webp`       | Approved redesign v3 (tablet dark)                   | 768 px, full page, dark   | Approved |
+| `docs/design-review/case-study/renders/after-1440-light.webp`     | Approved redesign v3 (desktop light)                 | 1440 px, full page, light | Approved |
+| `docs/design-review/case-study/renders/after-1440-dark.webp`      | Approved redesign v3 (desktop dark)                  | 1440 px, full page, dark  | Approved |
+| `docs/design-review/case-study/renders/after-1440-atf-light.webp` | Approved redesign v3 (desktop above the fold, light) | 1440x900, light           | Approved |
+| `docs/design-review/case-study/renders/after-1440-atf-dark.webp`  | Approved redesign v3 (desktop above the fold, dark)  | 1440x900, dark            | Approved |

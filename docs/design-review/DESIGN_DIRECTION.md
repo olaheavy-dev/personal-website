@@ -41,7 +41,7 @@ Aligned with **#175 (Option 1)** and **#161**:
   - Station labels, dates, indices, metadata: **Geist Mono** (uppercase, wide tracking)
 - **Container & gutter math:**
   - Max content width: `max-w-wide` (`1200 px`)
-  - Responsive horizontal gutter: `px-(--gutter)` (`20 px` phone, `32 px` tablet, `48 px` desktop)
+  - Responsive horizontal gutter: `px-(--gutter)` (`--gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem)` in `src/styles/tokens.css`)
   - Never override horizontal container padding with shorthand `padding: top 0 bottom`; always use `padding-block`.
 - **Interactive targets:** Every button, link, and control maintains at least `44 px` height (`min-h-11` or `size-11`/`size-12`).
 - **Brand mark guardrail:** Production `SiteHeader` keeps the real `/images/sunkanmi-256.jpg` avatar pill, sliding lilac `PillNav`, `ThemeToggle`, and `EmailButton` untouched unless a page spec explicitly modifies the shell.

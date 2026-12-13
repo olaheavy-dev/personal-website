@@ -57,6 +57,8 @@ To prevent the site from feeling like repeated identical card grids, every conta
 3. **Architectural ledger / bridge bands** (full-width bordered band with crisp internal hairline dividers, no card shadows): reserved for **summary bridges and proof ledgers** (such as Home's Career Route bridge to `/work`), keeping copy professional and number-free while preserving sourced employer proof figures (`17M+`, `90+`, `1M+`).
 4. **Zero cross-section repetition:** Never repeat the company list below the Logo Rail, and never repeat the `Availability` block in the Footer boarding-pass stub when the Hero availability chip already displays it.
 5. **Inline link-icon discipline:** Always bind the last word and external-link arrow (`↗`) together with `white-space: nowrap` so an arrow never wraps onto a line by itself.
+6. **Structured Stack Directory (locked in Page 2: Work):** Grouped skill and tool reference lists (`Toolkit`) use a balanced 3x2 card grid on desktop (`2x3` tablet, stacked mobile) with tinted category icons, hairline header dividers, and uniform monospace tags (`--color-bg-secondary`), avoiding mixed-colour third-party logo clouds.
+7. **Bespoke editorial spot illustrations (locked in Page 2: Work):** Flat ink-line (`#141418`) editorial illustrations in the site's lilac (`#CDB8FF`), teal (`#1FA59A`), warm paper (`#FAF8F5`), and ochre palette, with zero embedded text, cut out cleanly to true-alpha transparent WebPs and floated directly on the header surface without inner boxes. Subject matter must match the page's job (software engineering and systems craft on `/work`; reserve the open route-notebook, folded paper plane, compass rose, and boarding-pass stub vignette for Page 6: Travel `/travel`).
 
 ---
 

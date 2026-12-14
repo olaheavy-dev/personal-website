@@ -19,7 +19,7 @@ The hosted project only got new content through snippets the owner pasted into t
 
 **B. Merging to `main` applies pending migrations before the image is built.**
 
-- `publish.yml` has a `migrate` job. The publish job `needs` it. The job runs `supabase link`, then `supabase db push --dry-run` (logged), then `supabase db push`, with no `--include-seed`. It uses the CLI pinned in `package.json`, through `pnpm exec`.
+- `publish.yml` has a `migrate` job. The publish job `needs` it. The job runs `supabase link`, then `supabase db push --remote --skip-vault --dry-run` (logged), then `supabase db push --remote --skip-vault --yes`, with no `--include-seed`. It uses the CLI pinned in `package.json`, through `pnpm exec`.
 - A failed migration stops the run, so nothing is built or pushed, and the site keeps serving the previous image.
 - The job has the same guard as the publish job: it checks out `main` and refuses to run unless `main` still points at the commit CI checked, so it never migrates a commit CI did not check.
 - The job uses the GitHub environment `supabase-production`, limited to `main`, and has `contents: read` only.

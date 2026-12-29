@@ -28,6 +28,9 @@ jobs:
     # Holds the Supabase access token, database password and project ref (docs/deploy.md, Owner
     # setup). The environment is limited to main, so no other branch can read them.
     environment: supabase-production
+    # Load production dotenv files if present.
+    env:
+      SUPABASE_ENV: production
     permissions:
       contents: read
     steps:
@@ -88,14 +91,14 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: pnpm exec supabase db push --dry-run
+        run: pnpm exec supabase db push --remote --skip-vault --dry-run
 
       # No --include-seed: the seed is for the first push and local resets only (docs/database.md).
       - name: Apply the pending migrations
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: pnpm exec supabase db push
+        run: pnpm exec supabase db push --remote --skip-vault --yes
 
   publish:
     name: Build, check and push

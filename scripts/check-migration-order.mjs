@@ -1,6 +1,6 @@
 // Fails when a branch adds a migration that is not newer than every migration on main.
 //
-// `supabase db push` (CLI 2.122.0) refuses to run when a local migration is older than the
+// `supabase db push` without `--include-all` refuses to run when a local migration is older than the
 // newest one already applied to the hosted project (it reports a missing remote migration),
 // and the publish workflow applies migrations before every build, so one out of order file
 // would block every publish (decision 0019). Catch it on the pull request instead.

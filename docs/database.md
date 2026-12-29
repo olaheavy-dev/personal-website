@@ -80,7 +80,7 @@ CI runs `make db-check` in the `database` job, with Postgres only.
 3. `make db-check`; commit the regenerated `database.types.ts`.
 4. Merge. The **Publish image** workflow applies the pending migration to the hosted project before it builds the image (below). Nothing to run by hand.
 
-**Migration timestamps must increase.** `supabase db push` (CLI 2.122.0) refuses to run when a local migration is older than the newest one already applied to the hosted project, which would block every publish. Create migrations with `migration new` on a branch that is up to date with `main`. The `database` job runs `make migration-order` (`scripts/check-migration-order.mjs`), which fetches the tip of `main` and fails when a file your branch adds is not newer than every migration on `main`. If two branches race and yours loses, rename your migration file to a newer timestamp (`git mv`): that is safe because the hosted history never recorded it, so only a migration that has already been applied must keep its name.
+**Migration timestamps must increase.** The publish workflow leaves out the CLI flag that would include older migrations. A local migration older than the newest hosted migration can block publishing. Create migrations with `migration new` on a branch that is up to date with `main`. The `database` job runs `make migration-order` (`scripts/check-migration-order.mjs`), which fetches the tip of `main` and fails when a file your branch adds is not newer than every migration on `main`. If two branches race and yours loses, rename your migration file to a newer timestamp (`git mv`): that is safe because the hosted history never recorded it, so only a migration that has already been applied must keep its name.
 
 **Keep each migration backwards compatible with the running image.** The old image keeps serving for the minutes between the migration and the deploy. Add a column, table or enum value before any code uses it; remove or rename something only in a later migration, after the code has stopped reading it.
 
@@ -88,7 +88,7 @@ CI runs `make db-check` in the `database` job, with Postgres only.
 
 Open the failed **Publish image** run: nothing was built or published, and the site is still on the previous image. Then:
 
-- **A migration failed partway, or the history disagrees with the files.** `pnpm exec supabase link --project-ref qixsdwyfuewbhxbcaufl`, then `pnpm exec supabase migration list` shows local and remote side by side. If a migration is recorded but should not be, `pnpm exec supabase migration repair --status reverted <version>`; if it was applied by hand and is missing from the history, `pnpm exec supabase migration repair --status applied <version>`. Fix the cause on a branch (a failed migration that was never recorded is fixed in place; one that was applied is fixed by a new migration), merge it, and the next run applies it.
+- **A migration failed partway, or the history disagrees with the files.** `pnpm exec supabase link --project-ref qixsdwyfuewbhxbcaufl`, then `pnpm exec supabase migration list --remote` shows local and remote side by side. If a migration is recorded but should not be, `pnpm exec supabase migration repair --remote --status reverted <version>`; if it was applied by hand and is missing from the history, `pnpm exec supabase migration repair --remote --status applied <version>`. Fix the cause on a branch (a failed migration that was never recorded is fixed in place; one that was applied is fixed by a new migration), merge it, and the next run applies it.
 - **The environment, a secret or the variable is missing or wrong.** Fix it in GitHub (`docs/deploy.md`, Owner setup), then re-run the failed **Publish image** run. It publishes only if `main` still points at the commit CI checked; if `main` has moved on, the run fails on purpose and the next merge publishes instead.
 - **Out of order** (`supabase db push` reports a remote migration missing locally, or a local migration older than the newest remote one). The CI check normally stops this. Rename the never applied file to a newer timestamp as above and merge.
 
@@ -106,23 +106,23 @@ When the admin (#26, #27) ships, content migrations stop: content is edited in t
 
 ## Pushing to the hosted project
 
-**Normally you do nothing.** When a change merges to `main` and CI passes, the `migrate` job in `.github/workflows/publish.yml` runs before the image is built: `supabase link`, then `supabase db push --dry-run` (the log lists what is pending), then `supabase db push` with no `--include-seed`. The image build waits for it, so the prerendered pages read the new data, and a failed migration stops the publish. It uses the `supabase-production` environment (`docs/deploy.md`, Owner setup).
+**Normally you do nothing.** When a change merges to `main` and CI passes, the `migrate` job in `.github/workflows/publish.yml` runs before the image is built: `supabase link`, then `supabase db push --remote --skip-vault --dry-run` (the log lists what is pending), then `supabase db push --remote --skip-vault --yes` with no `--include-seed`. The image build waits for it, so the prerendered pages read the new data, and a failed migration stops the publish. It uses the `supabase-production` environment (`docs/deploy.md`, Owner setup).
 
 The project is `qixsdwyfuewbhxbcaufl` (London, Free plan). The agent never has its keys or its database password.
 
-The first push of a brand new project, and any repair, is still done by the owner by hand:
+The first push of a brand new project, and any repair, is still done by the owner by hand. For the push, use a linked database password from `SUPABASE_DB_PASSWORD` or sign in so the CLI can create a temporary database role.
 
 ```sh
 pnpm install
 pnpm exec supabase login
-pnpm exec supabase link --project-ref qixsdwyfuewbhxbcaufl   # type the database password
-pnpm exec supabase db push --include-seed --dry-run          # shows what would run
-pnpm exec supabase db push --include-seed                    # applies the migrations, then the seed
+pnpm exec supabase link --project-ref qixsdwyfuewbhxbcaufl
+pnpm exec supabase db push --remote --include-seed --dry-run          # shows what would run
+pnpm exec supabase db push --remote --include-seed                    # applies the migrations, then the seed
 ```
 
 ### What the seed does
 
-`supabase/seed.sql` is for the **first push** and for a local `db reset`. With CLI 2.122.0, `db push --include-seed` runs the seed statements only the first time. If the file has changed since, the CLI only refreshes its stored hash and **skips the statements**, so editing the seed does not change the hosted data.
+`supabase/seed.sql` is for the **first push** and for a local `db reset`. The CLI runs each seed file only once. If the file has changed since, the CLI refreshes its stored hash and **skips the statements**, so editing the seed does not change the hosted data.
 
 What a run does to a database that already has data:
 

@@ -108,10 +108,10 @@ db-test: ## pgTAP tests in supabase/tests
 	pnpm exec supabase test db
 
 db-lint: ## Lint the local schema (warnings fail)
-	pnpm exec supabase db lint --local --fail-on warning
+	pnpm exec supabase db lint --fail-on warning
 
 db-types: ## Regenerate src/lib/db/database.types.ts from the local database
-	pnpm exec supabase gen types typescript --local > src/lib/db/database.types.ts
+	pnpm exec supabase gen types typescript > src/lib/db/database.types.ts
 	pnpm exec prettier --write src/lib/db/database.types.ts
 
 db-check: db-start db-reset db-test db-lint ## Database gate: reset, pgTAP tests, lint, and generated types up to date

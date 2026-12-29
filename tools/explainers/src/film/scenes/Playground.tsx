@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { PALETTE, paintLabel, slab } from "../art";
+import { paintLabel, slab } from "../art";
+import { PALETTE } from "../palette";
 import { SEND_CLICK, cueAt, takeTime, wordAt } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -10,7 +11,7 @@ import type { SceneProps } from "./types";
 const W = 7.68;
 const H = 4.8;
 const AT: Vec3 = [0, 3.05, 0];
-const FAST = paintLabel("Sped up", "#fff", 24, "body");
+const FAST = paintLabel("Sped up", PALETTE.white, 24, "body");
 /** A point of the 1600 by 1000 recording, on the screen in the 3D world. */
 const on = (x: number, y: number): Vec3 => [AT[0] + (x / 1600 - 0.5) * W, AT[1] - (y / 1000 - 0.5) * H, 0.2];
 
@@ -72,7 +73,7 @@ export function Playground({ t, length, scene, film, frames }: SceneProps) {
   return (
     <Stage
       sky={PALETTE.lilac}
-      floor="#c5aefb"
+      floor={PALETTE.floor}
       shot={{
         position: track3(t, [
           [0, [-0.75, 2.3, 6.7]],

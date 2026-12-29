@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { PALETTE, slab } from "./art";
+import { slab } from "./art";
+import { PALETTE } from "./palette";
 import type { Vec3 } from "./motion";
 
 export type PilotPose = {
@@ -48,7 +49,7 @@ export function Pilot({ pose }: { pose: PilotPose }) {
   );
   const cloth = <meshStandardMaterial color={PALETTE.lilac} roughness={0.85} />;
   const leather = <meshStandardMaterial color={PALETTE.lilacDeep} roughness={0.6} />;
-  const brass = <meshStandardMaterial color="#e8c27a" metalness={0.85} roughness={0.28} />;
+  const brass = <meshStandardMaterial color={PALETTE.brass} metalness={0.85} roughness={0.28} />;
   return (
     <group position={position} rotation={[pitch, yaw, roll, "YXZ"]}>
       <group scale={[wide, stretch, wide]}>

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { CODE_CARD, PALETTE, paintCode, paintLabel, paintResult } from "../art";
+import { CODE_CARD, paintCode, paintLabel, paintResult } from "../art";
+import { PALETTE } from "../palette";
 import { fitCode, printed, wordAt } from "../film";
 import { pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -7,7 +8,7 @@ import { Card, Stage, pose } from "../Stage";
 import type { SceneProps } from "./types";
 
 const STEPS = ["Plan", "Retrieve", "Write", "Run", "Fix"].map((s) => ({
-  off: paintLabel(s, "#b7abd9", 27),
+  off: paintLabel(s, PALETTE.pillText, 27),
   on: paintLabel(s, PALETTE.ink, 27),
 }));
 const FOCUS = 'if message["type"]';
@@ -48,8 +49,8 @@ export function AgentRun({ t, length, scene, film }: SceneProps) {
   const running = (t >= run && t < breaks) || (t >= again && t < done);
   return (
     <Stage
-      sky="#2b2450"
-      floor="#3b3170"
+      sky={PALETTE.dusk}
+      floor={PALETTE.duskFloor}
       dark={0.55}
       fog={[15, 42]}
       shot={{
@@ -67,8 +68,8 @@ export function AgentRun({ t, length, scene, film }: SceneProps) {
         ]),
       }}
     >
-      <ambientLight intensity={0.6} color="#d9ccff" />
-      <pointLight position={[1, 5, 5]} color="#fff1dc" intensity={30} distance={15} decay={1.7} />
+      <ambientLight intensity={0.6} color={PALETTE.lampDusk} />
+      <pointLight position={[1, 5, 5]} color={PALETTE.lampWarm} intensity={30} distance={15} decay={1.7} />
       {STEPS.map((s, i) => {
         const on = i === now;
         const p = pop(t, 0.05 + i * 0.07, 10, 8);
@@ -78,7 +79,7 @@ export function AgentRun({ t, length, scene, film }: SceneProps) {
             w={1.75}
             h={0.52}
             r={0.22}
-            colour={on ? (i === 4 ? PALETTE.lilac : PALETTE.tealBright) : "#4a3f82"}
+            colour={on ? (i === 4 ? PALETTE.lilac : PALETTE.tealBright) : PALETTE.pill}
             draw={on ? s.on : s.off}
             position={[-4.15 + (on ? 0.16 : 0), 4.6 - i * 0.63, 0.2]}
             rotation={[0, 0.16, 0]}
@@ -113,7 +114,7 @@ export function AgentRun({ t, length, scene, film }: SceneProps) {
         h={0.72}
         d={0.2}
         r={0.2}
-        colour="#12776e"
+        colour={PALETTE.passed}
         draw={art.passed}
         position={[1.4, 1.24, 0.5]}
         scale={pop(t, done, 12, 7)}

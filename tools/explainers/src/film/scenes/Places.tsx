@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { PALETTE, paintLabel, paintPlace } from "../art";
+import { paintLabel, paintPlace } from "../art";
+import { PALETTE } from "../palette";
 import { cueAt, landings } from "../film";
 import { type Vec3, noise, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -15,8 +16,8 @@ const AT: readonly Vec3[] = [
 ];
 const COLOUR = [PALETTE.lilacDeep, PALETTE.lilacDeep, PALETTE.teal];
 const PAGES = ANSWER_PARTS.map((p, i) => paintPlace(p.from, p.title, p.name, COLOUR[i]!));
-const PIECES = ANSWER_PARTS.map((p) => paintLabel(p.does, "#fff", 23));
-const WHERE = paintLabel("?", "#fff", 74);
+const PIECES = ANSWER_PARTS.map((p) => paintLabel(p.does, PALETTE.white, 23));
+const WHERE = paintLabel("?", PALETTE.white, 74);
 
 function Island({
   at,
@@ -40,7 +41,7 @@ function Island({
         <meshStandardMaterial color={PALETTE.page} roughness={0.9} />
       </mesh>
       <mesh geometry={rock} position={[0, -1.5, 0]} rotation={[Math.PI, seed, 0]} castShadow>
-        <meshStandardMaterial color="#8f78d6" roughness={0.9} flatShading />
+        <meshStandardMaterial color={PALETTE.rock} roughness={0.9} flatShading />
       </mesh>
       <Card
         w={2.5}
@@ -49,7 +50,7 @@ function Island({
         position={[0.35, 1.34, -0.35]}
         rotation={[0, -0.1, 0]}
         glow={lit * 0.8}
-        glowColour="#fff"
+        glowColour={PALETTE.white}
       />
     </group>
   );
@@ -84,7 +85,7 @@ export function Places({ t, length, scene }: SceneProps) {
   const wide = ramp(t, length - 1.2, length);
   return (
     <Stage
-      sky="#bfa8f7"
+      sky={PALETTE.sky}
       floor={null}
       focus={[position[0], 0, position[2]]}
       fog={[14, 48]}
@@ -112,7 +113,7 @@ export function Places({ t, length, scene }: SceneProps) {
         ]),
       }}
     >
-      <ambientLight intensity={0.5} color="#d9ccff" />
+      <ambientLight intensity={0.5} color={PALETTE.lampDusk} />
       {AT.map((at, i) => (
         <Island key={i} at={at} page={i} seed={i} t={t} lit={ramp(t, land[i]! - 0.1, land[i]! + 0.3)} />
       ))}
@@ -180,7 +181,7 @@ export function Places({ t, length, scene }: SceneProps) {
         position={[position[0], position[1] + 1, position[2] + 3]}
         intensity={track(t, [[0, 9]])}
         distance={8}
-        color="#fff1dc"
+        color={PALETTE.lampWarm}
       />
     </Stage>
   );

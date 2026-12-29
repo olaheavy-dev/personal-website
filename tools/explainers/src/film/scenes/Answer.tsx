@@ -1,4 +1,5 @@
-import { PALETTE, paintAnswer, paintPart, paintPassage, paintSources } from "../art";
+import { paintAnswer, paintPart, paintPassage, paintSources } from "../art";
+import { PALETTE } from "../palette";
 import { cueAt, wordAt } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -28,7 +29,7 @@ export function Answer({ t, length, scene }: SceneProps) {
   return (
     <Stage
       sky={PALETTE.night}
-      floor="#2b2450"
+      floor={PALETTE.dusk}
       dark={0.7}
       fog={[14, 40]}
       shot={{
@@ -43,8 +44,14 @@ export function Answer({ t, length, scene }: SceneProps) {
         ]),
       }}
     >
-      <ambientLight intensity={0.6} color="#c9bcff" />
-      <pointLight position={[0.8, 4.6, 5]} color="#fff1dc" intensity={34} distance={15} decay={1.7} />
+      <ambientLight intensity={0.6} color={PALETTE.lampLilac} />
+      <pointLight
+        position={[0.8, 4.6, 5]}
+        color={PALETTE.lampWarm}
+        intensity={34}
+        distance={15}
+        decay={1.7}
+      />
       {SOURCES.map((s, i) => {
         const cited = ANSWER_PARTS.findIndex((p) => p.n === s.n);
         const col = i % 5;

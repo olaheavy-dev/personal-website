@@ -1,11 +1,12 @@
-import { PALETTE, paintLabel, paintTab } from "../art";
+import { paintLabel, paintTab } from "../art";
+import { PALETTE } from "../palette";
 import { cueAt, questionTabs } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
 import { Card, Stage, pose } from "../Stage";
 import type { SceneProps } from "./types";
 
-const ASK = paintLabel("How do I handle large uploads?", "#fff", 38);
+const ASK = paintLabel("How do I handle large uploads?", PALETTE.white, 38);
 
 type Tab = { draw: ReturnType<typeof paintTab>; at: Vec3; turn: number; tilt: number };
 const tab = (title: string, source: string, at: Vec3, turn: number, tilt: number): Tab => ({
@@ -32,7 +33,7 @@ export function Question({ t, length, scene }: SceneProps) {
   return (
     <Stage
       sky={PALETTE.lilac}
-      floor="#c5aefb"
+      floor={PALETTE.floor}
       shot={{
         position: track3(t, [
           [0, [-1.9, 1.9, 7.4]],

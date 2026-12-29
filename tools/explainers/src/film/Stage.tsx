@@ -2,7 +2,8 @@ import { useThree } from "@react-three/fiber";
 import { type ReactNode, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { type Draw, PALETTE, paint, paintGlow, slab } from "./art";
+import { type Draw, paint, paintGlow, slab } from "./art";
+import { PALETTE } from "./palette";
 import { type Vec3, clamp01 } from "./motion";
 import type { PilotPose } from "./Pilot";
 
@@ -76,7 +77,7 @@ export function Stage({
         ref={sun}
         position={[focus[0] - 6, 12, focus[2] + 7]}
         intensity={2.4 - dark * 1.2}
-        color={dark > 0.5 ? "#d5caff" : "#fff4e6"}
+        color={dark > 0.5 ? PALETTE.sunNight : PALETTE.sunDay}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}

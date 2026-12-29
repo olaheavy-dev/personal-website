@@ -1,19 +1,7 @@
 // Shapes and painted textures for the film. Cards are drawn at 100 pixels for each unit of the 3D world.
 import * as THREE from "three";
 import { FONT } from "../ui";
-
-export const PALETTE = {
-  paper: "#fdfcfa",
-  page: "#f3efe8",
-  ink: "#141418",
-  inkSoft: "#24222b",
-  lilac: "#cdb8ff",
-  lilacDeep: "#6a4fc9",
-  teal: "#1fa59a",
-  tealBright: "#5fd3c7",
-  red: "#e5484d",
-  night: "#15122b",
-} as const;
+import { PALETTE } from "./palette";
 
 /** A slab with rounded corners and soft edges, centred on the origin, facing +z. */
 export function slab(w: number, h: number, d: number, corner: number, bevel = 0.04) {
@@ -77,16 +65,16 @@ export const bar = (
 
 /** The writing on an ordinary page in the library: abstract lines, never invented text. */
 export const paintLines: Draw = (c, w, h) => {
-  bar(c, 40, 50, w * 0.55, 26, "#6a4fc9");
+  bar(c, 40, 50, w * 0.55, 26, PALETTE.lilacDeep);
   for (let y = 120, i = 0; y < h - 60; y += 44, i += 1)
-    if (i % 6 !== 5) bar(c, 40, y, (w - 80) * [0.95, 0.8, 1, 0.65, 0.9, 0][i % 6]!, 14, "#b3afbd");
+    if (i % 6 !== 5) bar(c, 40, y, (w - 80) * [0.95, 0.8, 1, 0.65, 0.9, 0][i % 6]!, 14, PALETTE.line);
 };
 
 export const paintGlow: Draw = (c, w, h) => {
   const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-  g.addColorStop(0, "rgba(255,255,255,1)");
-  g.addColorStop(0.35, "rgba(255,255,255,0.35)");
-  g.addColorStop(1, "rgba(255,255,255,0)");
+  g.addColorStop(0, PALETTE.white);
+  g.addColorStop(0.35, `${PALETTE.white}59`);
+  g.addColorStop(1, `${PALETTE.white}00`);
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
 };
@@ -108,7 +96,7 @@ export function write(c: CanvasRenderingContext2D, text: string, x: number, y: n
   c.fillText(text, x, y, s.max);
 }
 
-const grey = "#cfc8da";
+const grey = PALETTE.tabLine;
 
 /** A browser tab with a page in it. */
 export const paintTab =
@@ -116,9 +104,9 @@ export const paintTab =
   (c, w, h) => {
     bar(c, 0, 0, w, 52, PALETTE.lilacDeep, 14);
     c.fillRect(0, 26, w, 26);
-    write(c, title, 18, 36, { size: 26, fill: "#fff", max: w - 56 });
-    write(c, "×", w - 32, 36, { size: 28, fill: "#fff", font: "body" });
-    write(c, source, 18, 86, { size: 19, fill: "#5b5470", font: "body" });
+    write(c, title, 18, 36, { size: 26, fill: PALETTE.white, max: w - 56 });
+    write(c, "×", w - 32, 36, { size: 28, fill: PALETTE.white, font: "body" });
+    write(c, source, 18, 86, { size: 19, fill: PALETTE.tabText, font: "body" });
     [0.9, 1, 0.7, 0.85].forEach((k, i) => {
       if (112 + i * 26 < h - 14) bar(c, 18, 104 + i * 26, (w - 36) * k, 11, grey);
     });
@@ -129,7 +117,7 @@ export const paintPlace =
   (source: string, title: readonly string[], name: string, colour: string): Draw =>
   (c, w) => {
     bar(c, 20, 20, source.length * 12 + 34, 36, colour, 18);
-    write(c, source, 37, 45, { size: 21, fill: "#fff", font: "body", weight: 500 });
+    write(c, source, 37, 45, { size: 21, fill: PALETTE.white, font: "body", weight: 500 });
     title.forEach((l, i) => write(c, l, 20, 98 + i * 36, { size: 35 }));
     const y = 98 + title.length * 36;
     bar(c, 20, y - 8, w - 40, 10, grey);
@@ -140,7 +128,7 @@ export const paintPlace =
 
 /** One or two words on a coloured plate. */
 export const paintLabel =
-  (text: string, fill: string = "#fff", size = 34, font: TextStyle["font"] = "display"): Draw =>
+  (text: string, fill: string = PALETTE.white, size = 34, font: TextStyle["font"] = "display"): Draw =>
   (c, w, h) =>
     write(c, text, w / 2, h / 2 + size * 0.35, { size, fill, font, align: "center", max: w - 16 });
 
@@ -149,13 +137,13 @@ export const paintPassage =
   (n: number, title: string, colour: string): Draw =>
   (c, w, h) => {
     bar(c, 10, 10, 56, h - 20, colour, 10);
-    write(c, `[${n}]`, 38, h / 2 + 8, { size: 22, fill: "#fff", font: "mono", align: "center" });
+    write(c, `[${n}]`, 38, h / 2 + 8, { size: 22, fill: PALETTE.white, font: "mono", align: "center" });
     write(c, title, 76, h / 2 + 7, { size: title.length > 14 ? 16 : 19, max: w - 84 });
   };
 
 export const paintAnswer: Draw = (c, w) => {
   write(c, "One answer", 30, 62, { size: 42 });
-  [0, 1, 2].forEach((i) => bar(c, 24, 88 + i * 62, w - 48, 54, "#ece6f7", 12));
+  [0, 1, 2].forEach((i) => bar(c, 24, 88 + i * 62, w - 48, 54, PALETTE.slot, 12));
 };
 
 /** One part of the answer, with the source it cites. */
@@ -165,26 +153,26 @@ export const paintPart =
     write(c, does, 20, h / 2 + 9, { size: 26 });
     write(c, name, 262, h / 2 + 8, { size: 22, fill: PALETTE.lilacDeep, font: "mono" });
     bar(c, w - 72, 9, 58, h - 18, colour, 10);
-    write(c, `[${n}]`, w - 43, h / 2 + 8, { size: 22, fill: "#fff", font: "mono", align: "center" });
+    write(c, `[${n}]`, w - 43, h / 2 + 8, { size: 22, fill: PALETTE.white, font: "mono", align: "center" });
   };
 
 export const paintSources =
   (items: readonly { n: number; title: string; colour: string }[], ticks: number): Draw =>
   (c, w, h) => {
-    write(c, "Sources", 24, h / 2 + 8, { size: 22, fill: "#fff" });
+    write(c, "Sources", 24, h / 2 + 8, { size: 22, fill: PALETTE.white });
     items.forEach((s, i) => {
       // The middle title is the longest, so it gets the most room.
       const x = [128, 298, 536][i]!;
       bar(c, x, 16, 44, h - 32, s.colour, 9);
       write(c, i < ticks ? "✓" : `[${s.n}]`, x + 22, h / 2 + 7, {
         size: 19,
-        fill: "#fff",
+        fill: PALETTE.white,
         font: "mono",
         align: "center",
       });
       write(c, s.title, x + 54, h / 2 + 7, {
         size: 19,
-        fill: "#fff",
+        fill: PALETTE.white,
         font: "body",
         max: [110, 180, w - 598][i],
       });
@@ -200,8 +188,8 @@ const KEYWORDS = /^(async|def|await|if|raise|return|nonlocal|for|in|class)$/;
 export const paintCode =
   (lines: readonly string[], mark?: { row: number; colour: string }): Draw =>
   (c, w) => {
-    [PALETTE.red, "#ffd48a", PALETTE.tealBright].forEach((f, i) => bar(c, 24 + i * 24, 20, 14, 14, f));
-    write(c, "main.py", w - 24, 34, { size: 17, fill: "#8e8999", font: "mono", align: "right" });
+    [PALETTE.red, PALETTE.string, PALETTE.tealBright].forEach((f, i) => bar(c, 24 + i * 24, 20, 14, 14, f));
+    write(c, "main.py", w - 24, 34, { size: 17, fill: PALETTE.inkFaint, font: "mono", align: "right" });
     lines.forEach((line, i) => {
       const y = 82 + i * 35;
       if (mark?.row === i) {
@@ -211,7 +199,11 @@ export const paintCode =
       }
       let x = 28;
       for (const part of line.split(/("[^"]*"|\w+)/)) {
-        const fill = part.startsWith('"') ? "#ffd48a" : KEYWORDS.test(part) ? PALETTE.lilac : "#edeaf2";
+        const fill = part.startsWith('"')
+          ? PALETTE.string
+          : KEYWORDS.test(part)
+            ? PALETTE.lilac
+            : PALETTE.codeText;
         write(c, part, x, y, { size: 22, fill, font: "mono" });
         x += c.measureText(part).width;
       }
@@ -222,6 +214,6 @@ export const paintCode =
 export const paintResult =
   (exit: number, text: string): Draw =>
   (c, w, h) => {
-    write(c, `exit ${exit}`, 26, h / 2 + 10, { size: 29, fill: "#fff", font: "mono", weight: 600 });
-    write(c, text, 160, h / 2 + 9, { size: 25, fill: "#fff", font: "mono", max: w - 184 });
+    write(c, `exit ${exit}`, 26, h / 2 + 10, { size: 29, fill: PALETTE.white, font: "mono", weight: 600 });
+    write(c, text, 160, h / 2 + 9, { size: 25, fill: PALETTE.white, font: "mono", max: w - 184 });
   };

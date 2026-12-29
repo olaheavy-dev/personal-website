@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { CODE_CARD, PALETTE, paintCode, paintLabel, paintResult } from "../art";
+import { CODE_CARD, paintCode, paintLabel, paintResult } from "../art";
+import { PALETTE } from "../palette";
 import { fitCode, printed, wordAt } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -66,7 +67,7 @@ export function Sealed({ t, length, scene, film }: SceneProps) {
   return (
     <Stage
       sky={PALETTE.night}
-      floor="#2b2450"
+      floor={PALETTE.dusk}
       dark={0.65}
       fog={[15, 42]}
       shot={{
@@ -77,7 +78,7 @@ export function Sealed({ t, length, scene, film }: SceneProps) {
         target: [0, 1.55, 0],
       }}
     >
-      <ambientLight intensity={0.6} color="#c9bcff" />
+      <ambientLight intensity={0.6} color={PALETTE.lampLilac} />
       <pointLight
         position={[AT[0], 4.2, 3.5]}
         color={PALETTE.tealBright}
@@ -100,7 +101,7 @@ export function Sealed({ t, length, scene, film }: SceneProps) {
         h={0.72}
         d={0.18}
         r={0.2}
-        colour="#12776e"
+        colour={PALETTE.passed}
         draw={art.result}
         position={[AT[0], 0.72, 0.35]}
         scale={0.7 * pop(t, 0.9, 11, 7) * (1 - gone)}
@@ -120,7 +121,7 @@ export function Sealed({ t, length, scene, film }: SceneProps) {
       )}
       <mesh geometry={art.box} position={AT}>
         <meshPhysicalMaterial
-          color="#bff3ec"
+          color={PALETTE.glass}
           transparent
           opacity={0.13 + knock * 0.16}
           roughness={0.04}

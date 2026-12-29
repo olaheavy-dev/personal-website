@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { PALETTE, paint, paintLabel, paintLines, slab } from "../art";
+import { paint, paintLabel, paintLines, slab } from "../art";
+import { PALETTE } from "../palette";
 import { wordAt } from "../film";
 import { type Vec3, noise, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -17,7 +18,7 @@ type Instances = {
 
 // 0 is the official docs, 1 the example code, 2 the GitHub threads.
 type Page = { x: number; z: number; h: number; lean: number; kind: 0 | 1 | 2 };
-const COLOUR = [PALETTE.lilac, "#fff0cf", "#a9e6de"] as const;
+const COLOUR = [PALETTE.lilac, PALETTE.exampleCode, PALETTE.github] as const;
 const PAGES: Page[] = [];
 for (let row = 0; row < 15; row += 1)
   for (let col = 0; col < 5; col += 1)
@@ -144,7 +145,7 @@ export function LibraryScene({ t, length, scene }: SceneProps) {
   return (
     <Stage
       sky={PALETTE.night}
-      floor="#2b2450"
+      floor={PALETTE.dusk}
       dark={0.75}
       fog={[27, 80]}
       focus={[0, 0, -3]}
@@ -163,7 +164,7 @@ export function LibraryScene({ t, length, scene }: SceneProps) {
         fov: 42,
       }}
     >
-      <ambientLight intensity={0.55} color="#b9a8ff" />
+      <ambientLight intensity={0.55} color={PALETTE.lampLibrary} />
       <Pages t={t} rise={rise} join={join} beams={beams} />
       {beams.map((b, i) => {
         const on = b.on;

@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Tokens } from "../tokens";
 import { Captions } from "./Captions";
-import { PALETTE } from "./art";
+import { PALETTE } from "./palette";
 import { type Film, LEAD, filmTimeline } from "./film";
 import { AgentRun } from "./scenes/AgentRun";
 import { Answer } from "./scenes/Answer";
@@ -91,7 +91,7 @@ export function FastPilotFilm({ film, tokens, music }: { film: Film; tokens: Tok
       </ThreeCanvas>
       <AbsoluteFill
         style={{
-          background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(20,20,24,0.3) 100%)",
+          background: `radial-gradient(ellipse at 50% 45%, transparent 60%, ${PALETTE.ink}4d 100%)`,
         }}
       />
       {now === slots.length - 1 && <Title t={t} scene={scene} tokens={tokens} />}

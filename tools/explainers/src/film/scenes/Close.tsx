@@ -1,7 +1,8 @@
 import { AbsoluteFill } from "remotion";
 import { type Tokens, px } from "../../tokens";
 import { FONT } from "../../ui";
-import { PALETTE, paintTab } from "../art";
+import { paintTab } from "../art";
+import { PALETTE } from "../palette";
 import { cueAt } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
@@ -20,7 +21,7 @@ export function Close({ t, length }: SceneProps) {
   return (
     <Stage
       sky={PALETTE.lilac}
-      floor="#c5aefb"
+      floor={PALETTE.floor}
       shot={{
         position: track3(t, [
           [0, [0.4, 2.5, 10.4]],

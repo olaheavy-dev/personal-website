@@ -103,9 +103,9 @@ export function Playground({ t, length, scene, film, frames }: SceneProps) {
         colour={PALETTE.lilacDeep}
         draw={FAST}
         position={
-          near < 0.5 ? [W / 2 - 0.75, AT[1] + H / 2 - 0.32, 0.2] : [on(1250, 0)[0], on(0, 200)[1], 0.2]
+          near < 0.5 ? [W / 2 - 0.75, AT[1] + H / 2 - 0.32, 0.2] : [on(1270, 0)[0], on(0, 170)[1], 0.2]
         }
-        scale={0.72 * (1 - ramp(t, marks.ran, marks.ran + 0.2))}
+        scale={(0.8 - 0.42 * near) * (1 - ramp(t, marks.ran, marks.ran + 0.2))}
       />
       <mesh
         geometry={art.cursor}

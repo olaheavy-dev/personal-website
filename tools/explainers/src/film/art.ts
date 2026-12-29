@@ -16,9 +16,11 @@ export const PALETTE = {
 } as const;
 
 /** A slab with rounded corners and soft edges, centred on the origin, facing +z. */
-export function slab(w: number, h: number, d: number, r: number, bevel = 0.04) {
+export function slab(w: number, h: number, d: number, corner: number, bevel = 0.04) {
   const x = w / 2 - bevel;
   const y = h / 2 - bevel;
+  // A corner bigger than half the card would fold the shape over itself.
+  const r = Math.min(corner, x, y);
   const s = new THREE.Shape();
   s.moveTo(-x + r, -y);
   s.lineTo(x - r, -y);

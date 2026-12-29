@@ -28,7 +28,7 @@
 3. **Product 2: Layover (`#layover`, alternating split):**
    - Left preview stage (`layover.olaheavy.dev`, `Routes · Stays · Itinerary`, `Open Layover ↗`) + Right copy (`Travel planning · UK`, summary, 3 product bullets, `Read case study →`, `Try it ↗`, `GitHub ↗`).
 4. **Product 3: FastPilot (`#fastpilot`):**
-   - Left copy (`FastAPI learning workspace`, summary, 3 product bullets, `Read case study →`, `Try it ↗`, `GitHub ↗`, AI-narration disclosure per #161) + Right preview stage (`fastpilot.olaheavy.dev`, `Understand · Watch · Practise`, `Watch 2 min demo ↗`, poster-first and reduced-motion safe).
+   - Left copy (`FastAPI learning workspace`, summary, 3 product bullets, `Read case study →`, `Try it ↗`, `GitHub ↗`, AI-narration disclosure per #161, for the 2 minute demo only: the owner chose no label for the 3D film, 29 Dec 2026) + Right preview stage (`fastpilot.olaheavy.dev`, `Understand · Watch · Practise`, `Watch 2 min demo ↗`, poster-first and reduced-motion safe).
 5. **Footer Parity:**
    - Inherits the approved Home v7 and Work v6 Footer boarding-pass stub (`Based in United Kingdom` + social icons, without the redundant `Availability` block).
 

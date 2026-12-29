@@ -19,7 +19,7 @@ const TABS = [
   tab("Issue 362", "GitHub", [4.1, 3.75, -2.0], -0.3, -0.05),
   tab("Request Body Limits", "Official docs", [4.1, 1.5, 0.1], -0.25, 0.04),
   tab("Discussion 8209", "GitHub", [1.1, 4.75, -2.6], 0.05, -0.04),
-  tab("Issue 2578", "GitHub", [-5.3, 1.7, -2.6], 0.3, 0.06),
+  tab("Issue 2578", "GitHub", [-5.0, 0.98, -2.2], 0.3, 0.06),
   tab("Discussion 16339", "GitHub", [-2.6, 4.9, -3.0], 0.2, -0.05),
 ];
 

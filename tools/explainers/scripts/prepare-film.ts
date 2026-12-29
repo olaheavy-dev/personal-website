@@ -18,9 +18,8 @@ if (!source) {
 const from = resolve(source);
 const to = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "film");
 const files = new Set([...readdirSync(from), ...readdirSync(join(from, "audio"))]);
-const film = loadFilm(JSON.parse(readFileSync(join(from, "film.json"), "utf8")), files, (text) =>
-  createHash("sha256").update(text).digest("hex").slice(0, 16),
-);
+const read = (...path: string[]) => JSON.parse(readFileSync(join(from, ...path), "utf8"));
+const film = loadFilm(read("film.json"), files, read("audio", "durations.json"));
 
 mkdirSync(join(to, "audio"), { recursive: true });
 cpSync(join(from, "film.json"), join(to, "film.json"));
@@ -32,7 +31,9 @@ execFileSync("ffmpeg", [
   ...["-v", "error", "-ss", String(send), "-i", join(from, video), "-t", String(end - send)],
   ...["-vf", "fps=30", "-q:v", "2", join(to, "take", "%04d.jpg")],
 ]);
-const mp3 = Buffer.from(await (await fetch(MUSIC.file)).arrayBuffer());
+const music = await fetch(MUSIC.file);
+if (!music.ok) throw new Error(`${MUSIC.title}: ${MUSIC.file} answered ${music.status}`);
+const mp3 = Buffer.from(await music.arrayBuffer());
 if (createHash("sha256").update(mp3).digest("hex") !== MUSIC.sha256)
   throw new Error(`${MUSIC.title}: the file at ${MUSIC.file} is not the one that was chosen`);
 const raw = join(to, "music-source.mp3");

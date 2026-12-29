@@ -26,14 +26,19 @@ A 58 second 3D film with voice, music and effects (issue #161). Its code is in `
 
 1. `pnpm --filter explainers prepare-assets`, as above.
 2. `pnpm --filter explainers prepare-film <fastpilot-film-dir>` checks FastPilot's `tools/demo/out/film` (the voice,
-   the Agent's real run and the Playground recording), copies it into `public/film/`, and downloads the music. It
-   stops if a voice line's words changed since it was recorded, or if the music file is not the chosen one.
+   the Agent's run and the Playground recording), copies it into `public/film/`, and downloads the music. It stops if
+   the voice files and `film.json` do not belong together, or if the music file is not the chosen one.
 3. `pnpm --filter explainers make-effects` makes the sound effects from plain waves and noise.
 4. `pnpm --filter explainers render:fastpilot-film` renders the film, sets its loudness, and writes all its files. It
    stops if the loudness, the peak or the MP4's size is outside the limits.
 
 The scenes take their timing from the voice: `film.ts` gives the time of each sentence, and an estimate for each word
-inside it. To change a word in the film, record that line again in FastPilot first.
+inside it. To change a word in the film, first record that line again in FastPilot
+(`narrate`, then `film_take write`).
+
+**The failed run in the Agent scene was made for the film.** The Agent's real run passed the first time. The error is
+real: it comes from the Agent's own code with one line taken out. So do not describe the scene as a recording of the
+Agent fixing its own mistake.
 
 ## Outputs (in `out/`)
 

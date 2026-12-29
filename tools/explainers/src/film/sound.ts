@@ -1,5 +1,5 @@
 // The film's sound: how loud the music plays, and when each effect is heard. All times are in film seconds.
-import { type Film, LEAD, cueAt, filmTimeline, landings, questionTabs, wordAt } from "./film.ts";
+import { type Film, LEAD, SEND_CLICK, cueAt, filmTimeline, landings, questionTabs, wordAt } from "./film.ts";
 
 type Span = { from: number; to: number };
 
@@ -74,7 +74,7 @@ export function effectCues(film: Pick<Film, "scenes">, fps: number): EffectCue[]
   add("05-agent", "success", 0.34, (s) => [wordAt(s.sentences, "again") + 0.1]);
   add("06-sealed", "click", 0.4, (s) => ["network", "keys"].map((w) => wordAt(s.sentences, w) + 0.05));
   add("06-sealed", "sweep", 0.3, (s) => [wordAt(s.sentences, "clean-up") + 0.05]);
-  add("07-playground", "click", 0.45, (s) => [0.55, cueAt(s.sentences, 1) + 1.35]);
+  add("07-playground", "click", 0.45, (s) => [SEND_CLICK, cueAt(s.sentences, 1) + 1.35]);
   add("07-playground", "success", 0.26, (s) => [wordAt(s.sentences, "see") + 0.25]);
   add("08-close", "pop", 0.25, () => [0.95, 1.17, 1.39]);
   return cues.sort((a, b) => a.at - b.at);

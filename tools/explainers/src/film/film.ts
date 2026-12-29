@@ -29,14 +29,21 @@ export const LEAD = 0.35;
 export const sceneGap = (name: string): number =>
   name === "07-playground" ? 2.6 : name === "08-close" ? 3 : 1.15;
 
-/** Checks the recorder's file against the files on disk. Refuses a voice line whose words changed. */
-export function loadFilm(json: unknown, files: ReadonlySet<string>, hash: (text: string) => string): Film {
+/** What the voice recorder wrote beside the WAV files (audio/durations.json). */
+export type Voice = Record<string, Pick<FilmScene, "seconds" | "sentences" | "text_sha"> | undefined>;
+
+/** Checks film.json against the files on disk and the voice that is really there. */
+export function loadFilm(json: unknown, files: ReadonlySet<string>, voice: Voice): Film {
   const film = json as Film;
   if (film?.version !== 1 || !Array.isArray(film.scenes)) throw new Error("film.json: not a version 1 film");
+  const key = (v: Voice[string]) =>
+    v && JSON.stringify([v.seconds, v.text_sha, v.sentences.map((s) => [s.text, s.from, s.to])]);
   for (const s of film.scenes) {
     if (!files.has(s.audio)) throw new Error(`scene ${s.name}: ${s.audio} is missing`);
-    if (hash(s.sentences.map((x) => x.text).join("\n\n")) !== s.text_sha)
-      throw new Error(`scene ${s.name}: its words changed since the voice was recorded`);
+    if (key(s) !== key(voice[s.name]))
+      throw new Error(
+        `scene ${s.name}: the voice changed since film.json was written. Run film_take write again`,
+      );
   }
   if (!files.has(film.take.video)) throw new Error(`the recording ${film.take.video} is missing`);
   return film;
@@ -65,6 +72,9 @@ export function wordAt(sentences: readonly Sentence[], word: string, lead = LEAD
   if (!found) throw new Error(`"${word}" is not spoken in this scene`);
   return found.from + lead;
 }
+
+/** When the pointer presses "Send to Playground" in scene 7. */
+export const SEND_CLICK = 1.15;
 
 /** When each of the six tabs opens in scene 1. */
 export function questionTabs(sentences: readonly Sentence[]): number[] {

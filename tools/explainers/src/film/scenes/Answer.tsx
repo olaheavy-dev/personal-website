@@ -63,7 +63,7 @@ export function Answer({ t, length, scene }: SceneProps) {
         return (
           <Card
             key={s.n}
-            w={2.0}
+            w={1.9}
             h={0.56}
             d={0.1}
             r={0.12}

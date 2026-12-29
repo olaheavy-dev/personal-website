@@ -19,22 +19,35 @@ const raw = () => ({
   agent: { code: "ok", stdout: "", exit_code: 0, failed: { code: "bad", exit_code: 1, stderr: "E" } },
   take,
 });
+const voice = () =>
+  Object.fromEntries(
+    raw().scenes.map(({ name, seconds, sentences, text_sha }) => [name, { seconds, sentences, text_sha }]),
+  );
 const files = new Set(["01-question.wav", "02-places.wav", "playground.webm"]);
 
 describe("loadFilm", () => {
   it("accepts the recorder's file", () => {
-    expect(loadFilm(raw(), files, hash).scenes).toHaveLength(2);
+    expect(loadFilm(raw(), files, voice()).scenes).toHaveLength(2);
+  });
+  it("refuses a voice that was recorded again after film.json was written", () => {
+    const again = structuredClone(voice());
+    again["02-places"]!.seconds = 3.4;
+    expect(() => loadFilm(raw(), files, again)).toThrow(/02-places.*film_take write/);
+    const words = structuredClone(voice());
+    words["01-question"]!.sentences[0]!.text = "Uno.";
+    expect(() => loadFilm(raw(), files, words)).toThrow(/01-question/);
+    expect(() => loadFilm(raw(), files, {})).toThrow(/01-question/);
   });
   it("refuses a voice line whose words changed", () => {
     const stale = raw();
     stale.scenes[1]!.sentences[0]!.text = "Uno.";
-    expect(() => loadFilm(stale, files, hash)).toThrow(/02-places.*changed/);
+    expect(() => loadFilm(stale, files, voice())).toThrow(/02-places.*changed/);
   });
   it("names a missing audio file", () => {
-    expect(() => loadFilm(raw(), new Set(["playground.webm"]), hash)).toThrow(/01-question\.wav/);
+    expect(() => loadFilm(raw(), new Set(["playground.webm"]), voice())).toThrow(/01-question\.wav/);
   });
   it("names a missing recording", () => {
-    expect(() => loadFilm(raw(), new Set(["01-question.wav", "02-places.wav"]), hash)).toThrow(
+    expect(() => loadFilm(raw(), new Set(["01-question.wav", "02-places.wav"]), voice())).toThrow(
       /playground\.webm/,
     );
   });

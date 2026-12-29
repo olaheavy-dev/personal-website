@@ -6,7 +6,7 @@ import { type Draw, PALETTE, paint, paintGlow, slab } from "./art";
 import { type Vec3, clamp01 } from "./motion";
 import type { PilotPose } from "./Pilot";
 
-// three has no approved types package, so these name the few members the film changes by hand.
+// three is untyped here (see three.d.ts), so these name the few members the film changes by hand.
 type Root = {
   gl: unknown;
   camera: {

@@ -171,9 +171,10 @@ export const paintPart =
 export const paintSources =
   (items: readonly { n: number; title: string; colour: string }[], ticks: number): Draw =>
   (c, w, h) => {
-    write(c, "Sources", 24, h / 2 + 8, { size: 24, fill: "#fff" });
+    write(c, "Sources", 24, h / 2 + 8, { size: 22, fill: "#fff" });
     items.forEach((s, i) => {
-      const x = 140 + i * ((w - 150) / items.length);
+      // The middle title is the longest, so it gets the most room.
+      const x = [128, 298, 536][i]!;
       bar(c, x, 16, 44, h - 32, s.colour, 9);
       write(c, i < ticks ? "✓" : `[${s.n}]`, x + 22, h / 2 + 7, {
         size: 19,
@@ -181,7 +182,12 @@ export const paintSources =
         font: "mono",
         align: "center",
       });
-      write(c, s.title, x + 54, h / 2 + 7, { size: 19, fill: "#fff", font: "body", max: (w - 150) / 3 - 62 });
+      write(c, s.title, x + 54, h / 2 + 7, {
+        size: 19,
+        fill: "#fff",
+        font: "body",
+        max: [110, 180, w - 598][i],
+      });
     });
   };
 
@@ -195,7 +201,7 @@ export const paintCode =
   (lines: readonly string[], mark?: { row: number; colour: string }): Draw =>
   (c, w) => {
     [PALETTE.red, "#ffd48a", PALETTE.tealBright].forEach((f, i) => bar(c, 24 + i * 24, 20, 14, 14, f));
-    write(c, "main.py", w - 24, 34, { size: 18, fill: "#8e8999", font: "mono", align: "right" });
+    write(c, "main.py", w - 24, 34, { size: 17, fill: "#8e8999", font: "mono", align: "right" });
     lines.forEach((line, i) => {
       const y = 82 + i * 35;
       if (mark?.row === i) {

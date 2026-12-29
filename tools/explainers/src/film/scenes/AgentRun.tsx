@@ -13,7 +13,8 @@ const STEPS = ["Plan", "Retrieve", "Write", "Run", "Fix"].map((s) => ({
 const FOCUS = 'if message["type"]';
 const COUNT = "received_bytes +=";
 
-/** Scene 5: the Agent's real code runs, stops with a real error, is fixed, and runs again. */
+/** Scene 5: the Agent writes, runs, fixes and runs again. The code is from a real run, which passed the first
+ * time. The error is a real one too, from the same code with one line taken out. */
 export function AgentRun({ t, length, scene, film }: SceneProps) {
   const at = (w: string) => wordAt(scene.sentences, w);
   const run = at("runs");

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import { PALETTE, paintLabel, slab } from "../art";
-import { cueAt, takeTime, wordAt } from "../film";
+import { SEND_CLICK, cueAt, takeTime, wordAt } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
 import { Card, Stage, pose } from "../Stage";
@@ -38,7 +38,12 @@ function cursorShape() {
 /** Scene 7: the real Playground, recorded on the live site, on a screen in the 3D world. */
 export function Playground({ t, length, scene, film, frames }: SceneProps) {
   const change = cueAt(scene.sentences, 1);
-  const marks = { send: 0.55, sent: 2.0, edited: change + 1.05, ran: wordAt(scene.sentences, "see") + 0.25 };
+  const marks = {
+    send: SEND_CLICK,
+    sent: 2.35,
+    edited: change + 1.05,
+    ran: wordAt(scene.sentences, "see") + 0.25,
+  };
   const at = takeTime(t, film.take, marks);
   const image = frames[Math.min(frames.length - 1, Math.round((at - film.take.send) * 30))]!;
   const map = useMemo(() => {
@@ -54,30 +59,34 @@ export function Playground({ t, length, scene, film, frames }: SceneProps) {
   );
   const near = ramp(t, marks.sent - 0.25, change + 0.15);
   const cursor = track3(t, [
-    [marks.sent + 0.1, [3.2, 0.9, 1.2]],
+    [0.25, on(1010, 890)],
+    [marks.send - 0.15, on(690, 795)],
+    [marks.sent, on(690, 795)],
     [change + 0.1, on(735, 392)],
     [marks.edited - 0.05, on(735, 392)],
     [marks.edited + 0.22, on(628, 690)],
     [marks.ran + 0.3, on(628, 690)],
     [marks.ran + 0.9, on(1230, 930)],
   ]);
-  const press = Math.exp(-((t - marks.edited - 0.3) ** 2) / 0.006);
+  const press = [marks.send, marks.edited + 0.3].reduce((a, x) => a + Math.exp(-((t - x) ** 2) / 0.006), 0);
   return (
     <Stage
       sky={PALETTE.lilac}
       floor="#c5aefb"
       shot={{
         position: track3(t, [
-          [0, [-1.4, 2.9, 12]],
-          [marks.sent - 0.25, [-0.7, 2.95, 11.4]],
+          [0, [-0.75, 2.3, 6.7]],
+          [marks.send + 0.15, [-0.75, 2.15, 6.0]],
+          [marks.sent - 0.25, [-0.35, 2.9, 7.6]],
           [change + 0.15, [on(945, 420)[0], on(945, 420)[1], 4.6]],
           [marks.ran - 0.35, [on(945, 500)[0], on(945, 500)[1], 4.7]],
           [marks.ran + 0.45, [on(945, 770)[0], on(945, 770)[1], 3.9]],
           [length, [on(945, 780)[0], on(945, 780)[1], 3.7]],
         ]),
         target: track3(t, [
-          [0, [-0.3, 2.35, 0]],
-          [marks.sent - 0.25, [-0.2, 2.4, 0]],
+          [0, [-0.75, 1.95, 0]],
+          [marks.send + 0.15, [-0.75, 1.9, 0]],
+          [marks.sent - 0.25, [-0.3, 2.85, 0]],
           [change + 0.15, [on(945, 440)[0], on(945, 440)[1], 0]],
           [marks.ran - 0.35, [on(945, 530)[0], on(945, 530)[1], 0]],
           [marks.ran + 0.45, [on(945, 800)[0], on(945, 800)[1], 0]],
@@ -103,14 +112,14 @@ export function Playground({ t, length, scene, film, frames }: SceneProps) {
         colour={PALETTE.lilacDeep}
         draw={FAST}
         position={
-          near < 0.5 ? [W / 2 - 0.75, AT[1] + H / 2 - 0.32, 0.2] : [on(1270, 0)[0], on(0, 170)[1], 0.2]
+          near < 0.5 ? [W / 2 - 0.75, AT[1] + H / 2 - 0.75, 0.2] : [on(1270, 0)[0], on(0, 170)[1], 0.2]
         }
         scale={(0.8 - 0.42 * near) * (1 - ramp(t, marks.ran, marks.ran + 0.2))}
       />
       <mesh
         geometry={art.cursor}
         position={[cursor[0], cursor[1], cursor[2] - press * 0.08]}
-        scale={0.5 * pop(t, marks.sent + 0.1, 10, 8) * (1 - press * 0.2)}
+        scale={0.5 * pop(t, 0.2, 10, 8) * (1 - press * 0.2)}
         castShadow
       >
         <meshStandardMaterial
@@ -123,10 +132,10 @@ export function Playground({ t, length, scene, film, frames }: SceneProps) {
       <Pilot
         pose={pose(t, {
           position: track3(t, [
-            [0, [-3.6, 0.72, 2.3]],
-            [0.55, [-3.5, 0.95, 2.1]],
-            [0.75, [-3.6, 0.72, 2.3]],
-            [marks.sent, [-4.6, 0.72, 2.4]],
+            [0, [-2.95, 0.72, 1.3]],
+            [marks.send, [-2.85, 0.95, 1.3]],
+            [marks.send + 0.2, [-2.95, 0.72, 1.3]],
+            [marks.sent + 0.2, [-5.4, 0.72, 1.6]],
           ]),
           yaw: track(t, [
             [0, 0.8],

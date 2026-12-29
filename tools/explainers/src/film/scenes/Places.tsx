@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import { PALETTE, paintLabel, paintPlace } from "../art";
-import { cueAt } from "../film";
+import { cueAt, landings } from "../film";
 import { type Vec3, noise, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
 import { ANSWER_PARTS } from "../sources";
@@ -57,13 +57,13 @@ function Island({
 
 /** Scene 2: the answer's three parts are far apart, and the pilot flies to each one. */
 export function Places({ t, length, scene }: SceneProps) {
-  const [a, b, search, c] = [0, 1, 2, 3].map((i) => cueAt(scene.sentences, i)) as [
+  const [, b, search, c] = [0, 1, 2, 3].map((i) => cueAt(scene.sentences, i)) as [
     number,
     number,
     number,
     number,
   ];
-  const land = [a + 0.5, b + 0.75, c + 0.7];
+  const land = landings(scene.sentences);
   const spot = AT.map(([x, y, z]): Vec3 => [x - 1.25, y + 0.72, z + 1.0]);
   const position = track3(t, [
     [0, [-14, 4.5, 4]],

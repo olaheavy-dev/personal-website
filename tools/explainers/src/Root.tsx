@@ -59,20 +59,20 @@ function Quality({ scene }: Props) {
   return tokens ? <QualityScene scene={scene} tokens={tokens} /> : null;
 }
 
-type FilmInput = { film: Film | null };
+type FilmInput = { film: Film | null; music: string };
 
-function FilmVideo({ film }: FilmInput) {
+function FilmVideo({ film, music }: FilmInput) {
   const tokens = useAssets();
-  return tokens && film ? <FastPilotFilm film={film} tokens={tokens} /> : null;
+  return tokens && film ? <FastPilotFilm film={film} tokens={tokens} music={music} /> : null;
 }
 
 /** Reads what `pnpm --filter explainers prepare-film` checked and copied into public/film. */
-async function filmMetadata() {
+async function filmMetadata({ props }: { props: FilmInput }) {
   const res = await fetch(staticFile("film/film.json"));
   if (!res.ok) throw new Error("film.json is missing: run pnpm --filter explainers prepare-film");
   const film = (await res.json()) as Film;
   const last = filmTimeline(film, FPS).at(-1)!;
-  return { durationInFrames: last.from + last.frames, props: { film } };
+  return { durationInFrames: last.from + last.frames, props: { ...props, film } };
 }
 
 export function Root() {
@@ -85,7 +85,7 @@ export function Root() {
         height={1080}
         fps={FPS}
         durationInFrames={1}
-        defaultProps={{ film: null } as FilmInput}
+        defaultProps={{ film: null, music: "music.mp3" } as FilmInput}
         calculateMetadata={filmMetadata}
       />
       <Composition

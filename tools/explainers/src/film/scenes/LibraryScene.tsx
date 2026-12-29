@@ -44,7 +44,13 @@ const LABEL_AT: readonly Vec3[] = [
 const MEANING = paintLabel("By meaning", PALETTE.ink, 38);
 const KEYWORD = paintLabel("By keyword", PALETTE.ink, 38);
 
-type Beam = { at: number; axis: "x" | "z"; colour: string };
+type Beam = {
+  /** 0 is off, 1 is fully lit. */
+  on: number;
+  at: number;
+  axis: "x" | "z";
+  colour: string;
+};
 
 function Pages({
   t,
@@ -82,7 +88,7 @@ function Pages({
       c.set(COLOUR[p.kind]);
       for (const beam of beams) {
         const d = (beam.axis === "x" ? x : z) - beam.at;
-        const hit = Math.exp(-(d * d) / 1.6);
+        const hit = beam.on * Math.exp(-(d * d) / 1.6);
         c.lerp(new THREE.Color(beam.colour), hit * 0.9);
         light += hit;
       }
@@ -130,9 +136,10 @@ export function LibraryScene({ t, length, scene }: SceneProps) {
     [keyword - 0.2, 1.5],
     [keyword + 1.05, -30],
   ]);
+  const shine = (from: number, to: number) => ramp(t, from, from + 0.2) * (1 - ramp(t, to - 0.25, to));
   const beams: Beam[] = [
-    { at: x, axis: "x", colour: PALETTE.lilacDeep },
-    { at: z, axis: "z", colour: PALETTE.teal },
+    { on: shine(meaning - 0.45, meaning + 0.75), at: x, axis: "x", colour: PALETTE.lilacDeep },
+    { on: shine(keyword - 0.2, keyword + 1.05), at: z, axis: "z", colour: PALETTE.teal },
   ];
   return (
     <Stage
@@ -159,9 +166,7 @@ export function LibraryScene({ t, length, scene }: SceneProps) {
       <ambientLight intensity={0.55} color="#b9a8ff" />
       <Pages t={t} rise={rise} join={join} beams={beams} />
       {beams.map((b, i) => {
-        const on = i
-          ? ramp(t, keyword - 0.2, keyword) * (1 - ramp(t, keyword + 0.8, keyword + 1.05))
-          : ramp(t, meaning - 0.45, meaning - 0.25) * (1 - ramp(t, meaning + 0.5, meaning + 0.75));
+        const on = b.on;
         if (on <= 0) return null;
         const bright = i ? PALETTE.tealBright : PALETTE.lilac;
         return (

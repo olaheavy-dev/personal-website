@@ -38,7 +38,7 @@ function cursorShape() {
 /** Scene 7: the real Playground, recorded on the live site, on a screen in the 3D world. */
 export function Playground({ t, length, scene, film, frames }: SceneProps) {
   const change = cueAt(scene.sentences, 1);
-  const marks = { send: 0.55, sent: 1.75, edited: change + 1.05, ran: wordAt(scene.sentences, "see") + 0.25 };
+  const marks = { send: 0.55, sent: 2.0, edited: change + 1.05, ran: wordAt(scene.sentences, "see") + 0.25 };
   const at = takeTime(t, film.take, marks);
   const image = frames[Math.min(frames.length - 1, Math.round((at - film.take.send) * 30))]!;
   const map = useMemo(() => {

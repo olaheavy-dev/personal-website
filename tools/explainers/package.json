@@ -10,6 +10,7 @@
     "prepare-assets": "node --experimental-strip-types scripts/prepare.ts",
     "prepare-footage": "node --experimental-strip-types scripts/prepare-footage.ts",
     "prepare-film": "node --experimental-strip-types scripts/prepare-film.ts",
+    "make-effects": "node --experimental-strip-types scripts/make-effects.ts",
     "write-film-vtt": "node --experimental-strip-types scripts/write-film-vtt.ts",
     "render:fastpilot-demo": "remotion render FastPilotDemo out/fastpilot-demo.mp4 --codec=h264 && node --experimental-strip-types scripts/write-vtt.ts",
     "render:fastpilot-cut": "remotion render FastPilotCut out/fastpilot-cut.mp4 --codec=h264 && remotion render FastPilotCut out/fastpilot-cut.webm --codec=vp9 && remotion still FastPilotCut out/fastpilot-cut-poster.jpg --frame=60 --image-format=jpeg",

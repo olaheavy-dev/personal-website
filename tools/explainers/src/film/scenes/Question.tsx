@@ -1,5 +1,5 @@
 import { PALETTE, paintLabel, paintTab } from "../art";
-import { cueAt } from "../film";
+import { cueAt, questionTabs } from "../film";
 import { type Vec3, pop, ramp, track, track3 } from "../motion";
 import { Pilot } from "../Pilot";
 import { Card, Stage, pose } from "../Stage";
@@ -25,9 +25,8 @@ const TABS = [
 
 /** Scene 1: one simple question, and tabs that pile up around the pilot. */
 export function Question({ t, length, scene }: SceneProps) {
-  const simple = cueAt(scene.sentences, 1);
   const scattered = cueAt(scene.sentences, 2);
-  const at = [1.9, 3.0, simple + 0.35, scattered, scattered + 0.16, scattered + 0.32];
+  const at = questionTabs(scene.sentences);
   const ask = pop(t, 0.5, 11, 7);
   const jolt = at.reduce((a, b) => a + (t > b ? Math.exp(-9 * (t - b)) : 0), 0);
   return (

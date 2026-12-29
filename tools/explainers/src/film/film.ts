@@ -66,6 +66,17 @@ export function wordAt(sentences: readonly Sentence[], word: string, lead = LEAD
   return found.from + lead;
 }
 
+/** When each of the six tabs opens in scene 1. */
+export function questionTabs(sentences: readonly Sentence[]): number[] {
+  const [simple, scattered] = [cueAt(sentences, 1), cueAt(sentences, 2)];
+  return [1.9, 3.0, simple + 0.35, scattered, scattered + 0.16, scattered + 0.32];
+}
+
+/** When the pilot lands at each of the three places in scene 2. */
+export function landings(sentences: readonly Sentence[]): number[] {
+  return [cueAt(sentences, 0) + 0.5, cueAt(sentences, 1) + 0.75, cueAt(sentences, 3) + 0.7];
+}
+
 /** The lines of real code around the one that holds `focus`, without comments and blank lines, cut to fit. */
 export function fitCode(code: string, focus: string, cols: number, rows: number): string[] {
   const lines = code.split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"));

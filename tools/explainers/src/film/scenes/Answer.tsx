@@ -111,7 +111,7 @@ export function Answer({ t, length, scene }: SceneProps) {
       />
       <Pilot
         pose={pose(t, {
-          position: [-3.75, 0.72 + Math.exp(-6 * Math.max(0, t - land[2]!)) * (t > land[2]! ? 0.25 : 0), 1.7],
+          position: [-3.45, 0.72 + Math.exp(-6 * Math.max(0, t - land[2]!)) * (t > land[2]! ? 0.25 : 0), 1.7],
           yaw: track(t, [
             [0, 0.1],
             [page, 0.15],

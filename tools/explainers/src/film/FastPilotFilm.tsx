@@ -14,6 +14,7 @@ import { Playground } from "./scenes/Playground";
 import { Question } from "./scenes/Question";
 import { Sealed } from "./scenes/Sealed";
 import type { SceneProps } from "./scenes/types";
+import { effectCues, filmSpeech, musicVolume } from "./sound";
 import { useTakeFrames } from "./take";
 
 const SCENES: Record<string, ComponentType<SceneProps>> = {
@@ -57,7 +58,7 @@ function Wipe({ x }: { x: number }) {
   );
 }
 
-export function FastPilotFilm({ film, tokens }: { film: Film; tokens: Tokens }) {
+export function FastPilotFilm({ film, tokens, music }: { film: Film; tokens: Tokens; music: string }) {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const frames = useTakeFrames();
@@ -70,6 +71,8 @@ export function FastPilotFilm({ film, tokens }: { film: Film; tokens: Tokens }) 
   const scene = film.scenes[now]!;
   const t = (frame - slot.from) / fps;
   const Scene = SCENES[scene.name];
+  const end = (slots.at(-1)!.from + slots.at(-1)!.frames) / fps;
+  const speech = filmSpeech(film, fps);
   const cut = slots.slice(1).find((s) => Math.abs(frame - s.from) / fps < WIPE / 2);
   if (!frames) return null;
   return (
@@ -100,6 +103,19 @@ export function FastPilotFilm({ film, tokens }: { film: Film; tokens: Tokens }) 
           <Audio src={staticFile(`film/audio/${s.audio}`)} />
         </Sequence>
       ))}
+      {effectCues(film, fps).map((c, i) => (
+        <Sequence key={i} from={Math.round(c.at * fps)} name={c.name}>
+          <Audio src={staticFile(`film/effects/${c.name}.wav`)} volume={c.volume} />
+        </Sequence>
+      ))}
+      {music && (
+        <Audio
+          src={staticFile(`film/${music}`)}
+          loop
+          loopVolumeCurveBehavior="extend"
+          volume={(f) => musicVolume(f / fps, speech, end)}
+        />
+      )}
     </AbsoluteFill>
   );
 }

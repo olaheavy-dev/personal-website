@@ -200,6 +200,7 @@ test.describe("without JavaScript", () => {
 type Hooks = { move: (top: number) => void; frame: number; measured: number; onFrame?: () => void };
 
 test.describe("the scroll story", () => {
+  onlyWhileShown();
   test.beforeEach(() => {
     test.skip(test.info().project.name !== "desktop-light", "it sets its own window sizes");
   });

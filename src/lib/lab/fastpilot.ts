@@ -159,6 +159,7 @@ export const fastpilotStudy = {
   },
 
   story: {
+    skip: "Skip the story",
     heading: "Follow one question through the system",
     intro: "What happens after someone asks how to handle a large file upload.",
     diagramLabel:

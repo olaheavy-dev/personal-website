@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { pageRegistry } from "@/lib/flags/registry";
+import { caseStudyRegistry, pageRegistry } from "@/lib/flags/registry";
 import { config, proxy } from "./proxy";
 
 const request = () => new NextRequest("https://example.test/_lab/route");
@@ -87,5 +87,12 @@ describe("proxy (unknown addresses)", () => {
 
   it("leaves every registered page alone, so the matcher stays in step with the registry", () => {
     for (const page of pageRegistry) expect(matches(page.href), page.href).toBe(false);
+  });
+
+  it("leaves every live case study alone, and nothing else below its section", () => {
+    for (const { base, slug, status } of caseStudyRegistry) {
+      expect(matches(`${base}/${slug}`), slug).toBe(status !== "live");
+    }
+    expect(matches("/lab/no-such-study")).toBe(true);
   });
 });

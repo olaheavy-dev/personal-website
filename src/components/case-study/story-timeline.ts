@@ -95,8 +95,9 @@ export function startStory(root: HTMLElement): () => void {
       });
       steps.forEach((step, i) => {
         if (i > 0) {
-          story.to(steps[i - 1]!, { opacity: 0, y: -16, duration: 0.15 }, i);
-          story.fromTo(step, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2 }, i + 0.13);
+          // The words are nearly blank for about 50 px of scrolling (the owner's choice).
+          story.to(steps[i - 1]!, { opacity: 0, y: -16, duration: 0.12 }, i);
+          story.fromTo(step, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.12 }, i + 0.08);
           story.to(
             inBoxes((n) => n === i, "rect, text"),
             { opacity: 1, duration: 0.25 },
@@ -126,7 +127,7 @@ export function startStory(root: HTMLElement): () => void {
     window.scrollBy({ top: root.getBoundingClientRect().bottom - before, behavior: "instant" });
   };
 
-  const stepNow = () => gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * LENGTH - 0.15));
+  const stepNow = () => gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * LENGTH - 0.1));
 
   // Notes the visitor's place when they scroll: their part of the story while it runs, and the step
   // they read while it is still. By the time a new window size is known, the steps have already moved to other places.

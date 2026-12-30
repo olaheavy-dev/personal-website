@@ -244,6 +244,18 @@ test.describe("the scroll story", () => {
     }
   });
 
+  test("leaves the words nearly blank for less than 60 px between two steps", async ({ page }) => {
+    await begin(page);
+    // 0.09 of a step is 58 px. At both ends of it, one step's words are at least half visible.
+    for (const [at, step] of [
+      [1.055, 0],
+      [1.145, 1],
+    ] as const) {
+      await goTo(page, at / 4.95);
+      await expect.poll(async () => (await opacities(page))[step], { message: `${at}` }).toBeGreaterThan(0.5);
+    }
+  });
+
   test("draws the diagram step by step, and its waiting words stay readable", async ({ page }) => {
     await begin(page);
     await goTo(page, middleOf(1));

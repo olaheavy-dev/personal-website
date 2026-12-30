@@ -26,6 +26,7 @@ flowchart LR
 - The page answers 404 unless both `page.lab` and `case.fastpilot` are visible. Call `gatePage` twice (metadata and body) and before any other read (`docs/flags.md`).
 - The film: `fastpilot-film.mp4`, 1080p, 9.6 MB, from FastPilot's `tools/demo/out/readme/`. MP4 only: H.264 plays in every current browser, and a second format would double the size in the image.
 - `gsap` 3.15.1 exactly. Not `@gsap/react`: it imports GSAP itself, so every visitor would download it. CSS `position: sticky` holds the stage, not ScrollTrigger's `pin`, which would move an element that React owns into a new wrapper. A plain `matchMedia` listener starts and stops the story, because the visitor's step must be kept at that moment (both changed while building, 2026-12-30).
+- The words change over faster than in `mockup.html`, so they are nearly blank for about 50 px of scrolling and not 100. The owner's choice on 2026-12-30: "Halve it (Recommended)".
 - Known limit: the steps share one place, so finding a later step's words with the browser's search stops the page at the story, not at that step.
 
 ## Review focus

@@ -32,6 +32,7 @@ Before using a package's API, read the official documentation for the **pinned**
 | server-only                                                                   | 0.0.1                                               | https://nextjs.org/docs/app/getting-started/server-and-client-components#preventing-environment-poisoning                                                                          |
 | Zod                                                                           | 4.6.7                                               | https://zod.dev/                                                                                                                                                                   |
 | Remotion (`remotion`, `@remotion/cli`; development only, `tools/explainers/`) | 4.0.547                                             | https://www.remotion.dev/docs/ · licence: https://www.remotion.dev/docs/license                                                                                                    |
+| Three.js, React Three Fiber, `@remotion/three` (same limits as Remotion)      | 0.187.0, 9.8.2, 4.0.547                             | https://threejs.org/docs/ · https://r3f.docs.pmnd.rs/ · https://www.remotion.dev/docs/three                                                                                        |
 
 ## GitHub Actions (pinned by commit SHA)
 

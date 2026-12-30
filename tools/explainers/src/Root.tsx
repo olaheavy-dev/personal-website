@@ -3,6 +3,8 @@ import cut from "../cuts/fastpilot.json";
 import { FastPilotCut } from "./compositions/FastPilotCut";
 import { FastPilotDemo, demoFrames } from "./compositions/FastPilotDemo";
 import { FPS as DEMO_FPS } from "./compositions/parts";
+import { FastPilotFilm } from "./film/FastPilotFilm";
+import { type Film, filmTimeline } from "./film/film";
 import { type Manifest, type Scene, loadManifest } from "./manifest";
 import { cutFrames } from "./timeline";
 import { previewCorpus, previewQuality, previewRetrieval, previewRunner } from "./previewScenes";
@@ -57,9 +59,35 @@ function Quality({ scene }: Props) {
   return tokens ? <QualityScene scene={scene} tokens={tokens} /> : null;
 }
 
+type FilmInput = { film: Film | null; music: string };
+
+function FilmVideo({ film, music }: FilmInput) {
+  const tokens = useAssets();
+  return tokens && film ? <FastPilotFilm film={film} tokens={tokens} music={music} /> : null;
+}
+
+/** Reads what `pnpm --filter explainers prepare-film` checked and copied into public/film. */
+async function filmMetadata({ props }: { props: FilmInput }) {
+  const res = await fetch(staticFile("film/film.json"));
+  if (!res.ok) throw new Error("film.json is missing: run pnpm --filter explainers prepare-film");
+  const film = (await res.json()) as Film;
+  const last = filmTimeline(film, FPS).at(-1)!;
+  return { durationInFrames: last.from + last.frames, props: { ...props, film } };
+}
+
 export function Root() {
   return (
     <>
+      <Composition
+        id="FastPilotFilm"
+        component={FilmVideo}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={1}
+        defaultProps={{ film: null, music: "music.mp3" } as FilmInput}
+        calculateMetadata={filmMetadata}
+      />
       <Composition
         id="FastPilotDemo"
         component={Demo}

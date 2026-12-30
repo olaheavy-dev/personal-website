@@ -27,6 +27,7 @@ next-env.d.ts
 
 # Showcase video: copied footage and rendered output (tools/explainers)
 /tools/explainers/public/footage/
+/tools/explainers/public/film/
 /tools/explainers/out/
 
 # Environment files: only the example is committed

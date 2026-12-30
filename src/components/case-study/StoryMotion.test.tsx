@@ -82,7 +82,7 @@ describe("StoryMotion", () => {
   it("asks for a wide and tall window and no wish for less motion", async () => {
     await show();
     expect(asked).toBe(
-      "(min-width: 53.8125rem) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 53.8125rem) and (min-height: 43.75rem) and (prefers-reduced-motion: no-preference)",
     );
   });
 
@@ -145,6 +145,39 @@ describe("StoryMotion", () => {
     const { container } = await show();
     await come(1500);
     expect(startStory).not.toHaveBeenCalled();
+    expect(container).toHaveTextContent("Story");
+  });
+
+  it("waits for a jump by keyboard to end, and then looks where the visitor is", async () => {
+    await show();
+    await act(async () => void window.dispatchEvent(new KeyboardEvent("keydown", { key: "End" })));
+    await come(1500);
+    expect(requested).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event("scrollend"));
+    await settle();
+    expect(startStory).toHaveBeenCalledOnce();
+  });
+
+  it("starts during a wheel scroll that follows a key", async () => {
+    await show();
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
+    window.dispatchEvent(new Event("wheel"));
+    await come(1500);
+    expect(startStory).toHaveBeenCalledOnce();
+  });
+
+  it("stays still, and reports it, when the story cannot start, also on return", async () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    startStory.mockImplementationOnce(() => {
+      throw new Error("no path length");
+    });
+    const { go, container } = await show();
+    await come(1500);
+    expect(report).toHaveBeenCalledOnce();
+    await go("hidden");
+    await go("visible");
+    expect(startStory).toHaveBeenCalledOnce();
     expect(container).toHaveTextContent("Story");
   });
 

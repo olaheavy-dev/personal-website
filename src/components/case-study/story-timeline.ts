@@ -34,18 +34,9 @@ export function startStory(root: HTMLElement): () => void {
     progress = part;
     scrolled = window.scrollY;
   };
-
-  let measuring = false;
   /** The visitor scrolled since `progress` was noted: their new place counts, not the old one. */
   let movedOn = false;
-  const measureStarts = () => {
-    measuring = true;
-    movedOn = Math.abs(window.scrollY - scrolled) > 1;
-  };
-  const measureEnds = () => {
-    measuring = false;
-    scrolled = window.scrollY;
-  };
+  const measureStarts = () => void (movedOn = Math.abs(window.scrollY - scrolled) > 1);
 
   const inBoxes = (belongs: (step: number) => boolean, what: string) =>
     boxes.filter((box) => belongs(Number(box.dataset.n))).flatMap((box) => all(box, what));
@@ -55,6 +46,10 @@ export function startStory(root: HTMLElement): () => void {
   /** It lets go when the track ends, so the track's extra height is the story's length. */
   const distance = () => track.offsetHeight - stage.offsetHeight;
 
+  /** The visitor's part of the story, read from the screen: ScrollTrigger's own number is wrong
+   * between a change of the page above and its next measurement. */
+  const partNow = () => gsap.utils.clamp(0, 1, (heldAt() - track.getBoundingClientRect().top) / distance());
+
   const goTo = (part: number) =>
     window.scrollBy({
       top: track.getBoundingClientRect().top - heldAt() + part * distance(),
@@ -63,7 +58,9 @@ export function startStory(root: HTMLElement): () => void {
 
   const build = () => {
     root.dataset.pinned = "";
-    context = gsap.context(() => {
+    context = gsap.context(() => {}, root);
+    // Added to a context that exists already, so clear() can undo it if it fails part way.
+    context.add(() => {
       wires.forEach((wire) => {
         const length = wire.getTotalLength();
         gsap.set(wire, { strokeDasharray: length, strokeDashoffset: length });
@@ -87,11 +84,8 @@ export function startStory(root: HTMLElement): () => void {
           start: () => `top ${heldAt()}px`,
           end: () => `+=${distance()}`,
           scrub: 0.6,
-          // Only the visitor's own scrolling counts. When a new window size wraps the page above,
-          // the same scroll position is another part of the story, so go back to the part they had.
-          onUpdate: (self) => {
-            if (media.matches && !measuring) note(self.progress);
-          },
+          // When a new window size wraps the page above, the same scroll position is another part
+          // of the story, so go back to the part the visitor had.
           onRefresh: (self) => {
             const inside = progress > 0 && progress < 1;
             if (inside && !movedOn && Math.abs(self.progress - progress) > 0.001) goTo(progress);
@@ -116,7 +110,7 @@ export function startStory(root: HTMLElement): () => void {
         );
         story.to(bars[i]!, { scaleX: 1, duration: LENGTH - 4 }, i);
       });
-    }, root);
+    });
   };
 
   const clear = () => {
@@ -134,10 +128,11 @@ export function startStory(root: HTMLElement): () => void {
 
   const stepNow = () => gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * LENGTH - 0.15));
 
-  // While the story is still, the step the visitor reads. It is taken when they scroll, because by
-  // the time a new window size is known, the steps have already moved to other places.
+  // Notes the visitor's place when they scroll: their part of the story while it runs, and the step
+  // they read while it is still. By the time a new window size is known, the steps have already moved to other places.
   let reading = 0;
   const onScroll = () => {
+    if (context && media.matches) note(partNow());
     if (context || media.matches) return;
     const middle = window.innerHeight / 2;
     const distances = steps.map((step) => {
@@ -153,12 +148,13 @@ export function startStory(root: HTMLElement): () => void {
     page.style.overflowAnchor = "none";
     if (media.matches && !context) {
       const { top, bottom } = track.getBoundingClientRect();
-      if (top >= window.innerHeight) {
-        progress = 0;
+      // Not reading it yet: the story grows below them, so nothing they see moves.
+      if (top > window.innerHeight / 2) {
+        note(0);
         build();
       } else if (bottom <= window.innerHeight / 2) {
-        progress = 1;
         keepingPlaceBelow(build);
+        note(1);
       } else {
         build();
         // Measured on the page: ScrollTrigger works out a new timeline's start a moment later.
@@ -178,9 +174,15 @@ export function startStory(root: HTMLElement): () => void {
     requestAnimationFrame(() => requestAnimationFrame(() => page.style.removeProperty("overflow-anchor")));
   };
 
+  if (media.matches) {
+    try {
+      build();
+    } catch (error) {
+      clear();
+      throw error;
+    }
+  }
   ScrollTrigger.addEventListener("refreshInit", measureStarts);
-  ScrollTrigger.addEventListener("refresh", measureEnds);
-  if (media.matches) build();
   media.addEventListener("change", onMedia);
   window.addEventListener("scroll", onScroll, { passive: true });
   // ScrollTrigger measures again when the window changes, but not when the page above it does.
@@ -193,6 +195,5 @@ export function startStory(root: HTMLElement): () => void {
     page.disconnect();
     clear();
     ScrollTrigger.removeEventListener("refreshInit", measureStarts);
-    ScrollTrigger.removeEventListener("refresh", measureEnds);
   };
 }

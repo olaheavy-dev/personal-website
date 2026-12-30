@@ -167,6 +167,9 @@ test.describe("without JavaScript", () => {
   });
 });
 
+/** What the test of the measuring frame adds to the page. */
+type Hooks = { move: (top: number) => void; frame: number; measured: number; onFrame?: () => void };
+
 test.describe("the scroll story", () => {
   test.beforeEach(() => {
     test.skip(test.info().project.name !== "desktop-light", "it sets its own window sizes");
@@ -201,6 +204,13 @@ test.describe("the scroll story", () => {
     }, part);
     await scrollTo(page, y);
   }
+  /** The part of the story the visitor is at, from what is on the screen. */
+  const partNow = (page: Page) =>
+    story(page).evaluate((track) => {
+      const held = track.querySelector<HTMLElement>("[data-stage]")!;
+      const gone = parseFloat(getComputedStyle(held).top) - track.getBoundingClientRect().top;
+      return gone / ((track as HTMLElement).offsetHeight - held.offsetHeight);
+    });
   const middleOf = (step: number) => (step + 0.6) / 4.95;
   const only = (step: number) => steps.map((_, i) => (i === step ? 1 : 0));
 
@@ -244,8 +254,11 @@ test.describe("the scroll story", () => {
     await expect.poll(() => opacity('[data-n="1"] :is(rect, text)')).toEqual(["1"]);
     expect(await opacity('[data-n="4"] rect')).toEqual(["0.22"]);
     expect(await opacity('[data-n="4"] text')).toEqual(["0.85"]);
-    const results = await new AxeBuilder({ page }).include("[data-stage]").analyze();
-    expect(results.violations).toEqual([]);
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      const results = await new AxeBuilder({ page }).include("[data-stage]").analyze();
+      expect(results.violations, colorScheme).toEqual([]);
+    }
   });
 
   test("downloads GSAP only when the story is near", async ({ page }) => {
@@ -293,28 +306,32 @@ test.describe("the scroll story", () => {
     // Just after a change of step, where a small drift shows.
     await goTo(page, 3.4 / 4.95);
     await expect.poll(() => opacities(page)).toEqual(only(3));
-    const part = () =>
-      story(page).evaluate((track) => {
-        const held = track.querySelector<HTMLElement>("[data-stage]")!;
-        const gone = parseFloat(getComputedStyle(held).top) - track.getBoundingClientRect().top;
-        return gone / ((track as HTMLElement).offsetHeight - held.offsetHeight);
-      });
     for (const width of [900, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(600);
-      expect(await part(), `${width}`).toBeCloseTo(3.4 / 4.95, 2);
+      await expect.poll(() => partNow(page), { message: `${width}` }).toBeCloseTo(3.4 / 4.95, 2);
       await expect.poll(() => opacities(page)).toEqual(only(3));
     }
   });
 
   test("never pulls the visitor back when it measures again while they scroll", async ({ page }) => {
     // The visitor must move in the very frame that measures, just before it. This loop starts before
-    // GSAP's own, so its callback runs first in every frame; the test then tries each frame around
-    // the 200 ms that ScrollTrigger waits after a window change.
+    // GSAP's own, so its callback runs first in every frame. GSAP measures from the top of the page,
+    // so its scroll to 0 shows when it does. The test aims its move earlier or later until enough
+    // moves land in that frame, however slow the machine is.
     await page.addInitScript(() => {
-      const hooks = window as unknown as { onFrame?: () => void };
+      const hooks = window as unknown as Hooks;
+      const scroll = window.scrollTo.bind(window) as (...to: unknown[]) => void;
+      hooks.move = (top) => scroll({ top, behavior: "instant" });
+      hooks.frame = 0;
+      hooks.measured = 0;
+      window.scrollTo = ((...to: unknown[]) => {
+        if (to[0] === 0 && to[1] === 0) hooks.measured = hooks.frame;
+        scroll(...to);
+      }) as typeof window.scrollTo;
       const loop = () => {
         requestAnimationFrame(loop);
+        hooks.frame += 1;
         hooks.onFrame?.();
       };
       requestAnimationFrame(loop);
@@ -322,30 +339,88 @@ test.describe("the scroll story", () => {
     await begin(page);
     await goTo(page, middleOf(1));
     await expect.poll(() => opacities(page)).toEqual(only(1));
-    const pulled = await page.evaluate(async () => {
-      const hooks = window as unknown as { onFrame?: () => void };
+    const { landed, pulled } = await page.evaluate(async () => {
+      const hooks = window as unknown as Hooks;
       const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-      const moves: number[] = [];
-      for (let frame = 8; frame <= 18; frame += 1) {
+      const pulled: number[] = [];
+      let aim = 200;
+      for (let go = 0; go < 40 && pulled.length < 3; go += 1) {
         await wait(400);
-        const to = scrollY + (frame % 2 ? -600 : 600);
-        let count = 0;
+        const to = scrollY + (go % 2 ? -600 : 600);
+        const asked = performance.now();
+        const before = hooks.frame;
         window.dispatchEvent(new Event("resize"));
-        await new Promise<void>((done) => {
+        const moved = await new Promise<number>((done) => {
           hooks.onFrame = () => {
-            count += 1;
-            if (count < frame) return;
+            if (performance.now() - asked < aim) return;
             hooks.onFrame = undefined;
-            window.scrollTo({ top: to, behavior: "instant" });
-            done();
+            hooks.move(to);
+            done(hooks.frame);
           };
         });
         await wait(300);
-        moves.push(Math.round(Math.abs(scrollY - to)));
+        if (hooks.measured === moved) pulled.push(Math.round(Math.abs(scrollY - to)));
+        // Measured before the move: aim earlier. Not yet at the move: aim later.
+        else aim += hooks.measured > before && hooks.measured < moved ? -7 : 5;
       }
-      return moves;
+      return { landed: pulled.length, pulled };
     });
+    expect(landed, "moves in the frame that measures").toBe(3);
     expect(Math.max(...pulled), pulled.join(" ")).toBeLessThan(2);
+  });
+
+  test("keeps the visitor's part of the story when the page above it grows", async ({ page }) => {
+    await begin(page);
+    for (const part of [0.3, 0.53, 0.8]) {
+      await goTo(page, part);
+      await expect.poll(() => partNow(page)).toBeCloseTo(part, 2);
+      // Once with the browser's own correction (scroll anchoring) and once without, as in Safari.
+      for (const anchor of ["auto", "none"]) {
+        await page.evaluate((value) => {
+          document.documentElement.style.overflowAnchor = value;
+          const added = document.createElement("div");
+          added.style.height = "300px";
+          document.querySelector("[data-track]")!.closest("section")!.before(added);
+        }, anchor);
+        await page.waitForTimeout(500); // past ScrollTrigger's 200 ms, so a wrong move would show
+        await expect.poll(() => partNow(page), { message: `${part} ${anchor}` }).toBeCloseTo(part, 2);
+      }
+    }
+  });
+
+  test("does not pull in a visitor who sees only the story's edge when the window grows", async ({
+    page,
+  }) => {
+    // A visitor who has been at the story and is now above it.
+    await begin(page, { width: 1440, height: 900 });
+    await page.setViewportSize({ width: 1440, height: 690 });
+    await expect(pinned(page)).toHaveCount(0);
+    for (const edge of [860, 600]) {
+      const y = await story(page).evaluate(
+        (track, at) => track.getBoundingClientRect().top + scrollY - at,
+        edge,
+      );
+      await scrollTo(page, y);
+      const before = await page.evaluate(() => scrollY);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await expect(pinned(page)).toHaveCount(1);
+      await page.waitForTimeout(400);
+      expect(Math.abs((await page.evaluate(() => scrollY)) - before), `${edge}`).toBeLessThan(2);
+      await page.setViewportSize({ width: 1440, height: 690 });
+      await expect(pinned(page)).toHaveCount(0);
+    }
+  });
+
+  test("lets the End key reach the end of the page", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path, { waitUntil: "networkidle" });
+    await page.evaluate(() => (document.documentElement.style.scrollBehavior = "smooth"));
+    await page.keyboard.press("End");
+    const left = () =>
+      page.evaluate(() => Math.round(document.documentElement.scrollHeight - innerHeight - scrollY));
+    await expect.poll(left).toBeLessThan(2);
+    await page.waitForTimeout(500);
+    expect(await left()).toBeLessThan(2);
   });
 
   test("does not move a visitor below the story when the window changes", async ({ page }) => {

@@ -40,7 +40,7 @@ The page needed the finished 58 second film. Checking v3 against FastPilot as it
 ## The page
 
 1. **Hero:** title, one sentence, "Try FastPilot" and "See the code", and three facts (role, built with, quality gate).
-2. **The film:** poster first; it loads only when the visitor presses play. Below it, the music credit (CC BY 4.0) and the film's words as text.
+2. **The film:** poster first; it loads only when the visitor presses play. Below it, the music credit (CC BY 4.0), and "Read the film": what it says and what it shows, as text.
 3. **What the tests say:** `7 → 9/10`, `0.900`, `0 × 5xx`.
 4. **A real run, start to finish:** the task, four steps, the part of the code that matters, and the real output.
 5. **Follow one question through the system:** the scroll story, five steps: You ask, It searches two ways, It answers with sources, The Agent runs the code, You change it.
@@ -56,7 +56,7 @@ The page needed the finished 58 second film. Checking v3 against FastPilot as it
 | Phone, up to 600 px                               | The five steps on the site's dotted route. No diagram: its text would be too small                                                                        |
 | Reduced motion, no JavaScript, or GSAP not loaded | The still version for that width                                                                                                                          |
 
-All five steps stay in the page for screen readers and for "find in page": only their opacity changes. A "Skip the story" link comes before the section, because the design brief says "no scroll-jacking". The owner chose this one exception (30 Dec 2026); the scroll itself keeps its normal speed and direction.
+All five steps stay in the page for screen readers: only their opacity changes. While the section is pinned, a "Skip the story" link comes first, because the design brief says "no scroll-jacking". The owner chose this one exception (30 Dec 2026); the scroll itself keeps its normal speed and direction.
 
 ## Corrections after the review (30 Dec 2026)
 
@@ -64,7 +64,7 @@ A fresh review compared the approved words with FastPilot's own documents. These
 
 | Was                                                       | Now                                                   | Why                                |
 | --------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------- |
-| "This answer used two docs pages and a GitHub discussion" | "Its three main parts came from ..."                  | The answer cites five sources      |
+| "This answer used two docs pages and a GitHub discussion" | "This answer's three main parts came from ..."        | The answer cites five sources      |
 | Routing "came close"                                      | "found exact files better, but scored lower overall"  | It did not come close on the score |
 | "The file system cannot be changed"                       | "Only a small temporary folder can be written to"     | `/tmp` can be written to           |
 | "asked ... before"                                        | "in the last day"                                     | Saved answers last 24 hours        |

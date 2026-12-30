@@ -56,7 +56,7 @@ flowchart LR
 - [ ] **Step 1:** Failing tests with a `live` test entry passed in: all four combinations of `page.lab` and `case.fastpilot`; only on and on gives `/lab/fastpilot`. Preview and missing give `null`. The other four entries keep `/work/...`. The real registry gives an empty list.
 - [ ] **Step 2:** Run `pnpm vitest run src/lib/flags src/app src/lib/home scripts`. Expect the new tests to fail.
 - [ ] **Step 3:** Add `{ slug: "fastpilot", flag: "case.fastpilot", stopSlug: null, base: "/lab", status: "planned" }` and the functions.
-- [ ] **Step 4:** `pnpm exec supabase migration new fastpilot_case_study`: insert `('case.fastpilot', 'off')` with `on conflict do nothing`; set FastPilot's `live_url` to `https://fastpilot.olaheavy.dev` and `links_checked_on` to the day it is checked. It must be safe to run twice. Put the same values in the seed and the fake content. Add the replay test that `docs/database.md` asks for. In `docs/flags.md`, add the flag, the `/lab/` address, and that a migration can add the hosted row.
+- [ ] **Step 4:** `pnpm exec supabase migration new fastpilot_case_study`: insert `('case.fastpilot', 'off')` with `on conflict do nothing`; set FastPilot's `live_url` to `https://fastpilot.olaheavy.dev` and `links_checked_on` to the day it is checked. It must be safe to run twice. Put the same values in the seed and the fake content. Add the replay test and the check in `scripts/check-seed.test.ts` that `docs/database.md` asks for. In `docs/flags.md`, add the flag, the `/lab/` address, and that a migration can add the hosted row.
 - [ ] **Step 5:** `make db-reset && make db-test && make migration-order`, then the tests of step 2. All pass. Commit.
 
 ## Task 2: the film
@@ -65,7 +65,7 @@ flowchart LR
 
 **Produces:** `<FilmPlayer src poster title />`.
 
-- [ ] **Step 1:** Failing tests: the first render has the poster and `<a href="/media/fastpilot/fastpilot-film.mp4">` named "Play the film, 58 seconds, with sound", and no `<video>` or `<source>` in the HTML. Without JavaScript the link opens the film. With it, a click shows a `<video controls playsInline>` that starts and has the focus.
+- [ ] **Step 1:** Failing tests: the first render has the poster and `<a href="/media/fastpilot/fastpilot-film.mp4">` named "Play the film, 58 seconds, with sound", and no `<video>` or `<source>` in the HTML. Without JavaScript the link opens the film. With it, a plain click shows a `<video controls playsInline>` that starts and has the focus; a click with Cmd, Ctrl or the middle button keeps the link's normal behaviour.
 - [ ] **Step 2:** Failing tests: if the film cannot load, the visitor reads "The film did not load." with a link to FastPilot's viewer notes. Hiding or leaving the page pauses the film (a `useLayoutEffect` clean up).
 - [ ] **Step 3:** Failing browser tests: a request with `Range: bytes=0-1` answers `206` and `video/mp4` (Safari needs this); the film is paused after the visitor follows a link to another page.
 - [ ] **Step 4:** Build it. If the browser refuses to start the film, the controls stay and nothing throws.
@@ -82,7 +82,7 @@ The film stays out of `<video>` in the HTML on purpose: `scripts/check-budget.mj
 **Produces:** `QuestionStory` renders `<div data-story>` holding five `[data-step]`, five `[data-bar]`, and an SVG whose parts carry `data-n` and lines `data-s` (0 to 4), as in the mockup.
 
 - [ ] **Step 1:** Failing test on the words file: every figure has a `source.url` that starts with `https://github.com/olaheavy-dev/fastpilot`; no text contains "Gemini", "GPT", "Claude", "pytest" or "passed in".
-- [ ] **Step 2:** Failing test on the page: one `h1`; the seven parts in the order of `REVIEW.md`; the music credit with both links; the film's words, and what the picture shows, inside `<details>`; "Try FastPilot" only when `liveUrl` is set; with a failed read, everything else still shows.
+- [ ] **Step 2:** Failing test on the page: one `h1`; the seven parts in the order of `REVIEW.md`; the music credit with both links; "Read the film" (what it says and shows) inside `<details>`, word for word as in the mockup; no "Skip the story" link in the still page; "Try FastPilot" only when `liveUrl` is set; with a failed read, everything else still shows.
 - [ ] **Step 3:** Build the words file, the sections and the page. The diagram has a text alternative and is hidden up to 600 px, where the steps sit on the dotted route.
 - [ ] **Step 4:** Change the registry entry to `live`. Failing first, then passing: the sitemap lists `/lab/fastpilot` only when both flags are on. Commit.
 
@@ -107,14 +107,15 @@ The film stays out of `<video>` in the HTML on purpose: `scripts/check-budget.mj
   - it loads nothing below 861 px wide, below 700 px high, or with reduced motion, and loads if the window later becomes large enough;
   - it loads once, when the story comes within 800 px;
   - before the import **and again after it**, it stops if the story's top is above the bottom of the window or the page has gone (focus 1; test with a slow import);
-  - a failed import changes nothing (focus 2); leaving the page calls the clean up, and coming back starts it again.
+  - a failed import changes nothing (focus 2); leaving the page calls the clean up. If the story was running, coming back starts it again in a layout effect from the module already loaded, without the position check, so the page has its full height before the scroll position returns.
 - [ ] **Step 3:** Failing browser tests:
   - at 1440, at each of five scroll positions, one step has opacity 1 and the others 0, forward and back, and all five headings stay in the accessibility tree;
   - opening the film's words does not move where the story stops (focus 3);
   - a resize from 1440 to 700 in the middle of step 3 leaves step 3 in the window (focus 4);
   - at 1280 by 720 nothing is cut off or under the header; at 1280 by 640, at 390, and with reduced motion, no request contains GSAP and all five steps show;
-  - "Skip the story" moves the focus to the next heading.
-- [ ] **Step 4:** Add `gsap` 3.15.1 and build both files. Port the timeline from `mockup.html` (3,200 px, `scrub: 0.6`) with these rules: change `opacity`, never `visibility`; start the pin below the header and take the header off the stage's height; call [`ScrollTrigger.refresh(true)`](<https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.refresh()/>) when a `ResizeObserver` sees the content above change; remember the current step and scroll to it after a revert. No other animation on the page.
+  - "Skip the story" shows only while the story is pinned, and moves the focus to the next heading;
+  - scroll past the story, follow a link, then go back: the same heading is in view.
+- [ ] **Step 4:** Add `gsap` 3.15.1 and build both files. Port the timeline from `mockup.html` (3,200 px, `scrub: 0.6`) with these rules: change `opacity`, never `visibility`; waiting boxes at 0.22 and their labels at 0.85 (4.5:1 needs it in light mode); start the pin below the header and take the header off the stage's height; call [`ScrollTrigger.refresh(true)`](<https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.refresh()/>) when a `ResizeObserver` sees the content above change; remember the current step and scroll to it after a revert. No other animation on the page.
 - [ ] **Step 5:** Record the package: decision 0012 (this page only; free, GSAP's own "no charge" licence), the licence exception `pkg:npm/gsap`, and the third party list.
 - [ ] **Step 6:** All commands of Task 4, step 3. GSAP is not in the page's first load. Fresh review, pull request, Codex. **The owner merges it** (new package and a workflow change).
 

@@ -46,7 +46,15 @@ test("@flags the fake serves today's flags, so every page is on", async ({ page,
   for (const path of ["/work", "/lab", "/writing", "/travel", "/about"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  expect(await sitemapPaths(request)).toEqual(["/", "/work", "/lab", "/writing", "/travel", "/about"]);
+  expect(await sitemapPaths(request)).toEqual([
+    "/",
+    "/work",
+    "/lab",
+    "/writing",
+    "/travel",
+    "/about",
+    "/lab/fastpilot",
+  ]);
   await page.goto("/");
   if (!(await page.getByRole("button", { name: "Menu" }).isVisible())) {
     expect(await navLabels(page)).toEqual(["Work", "Lab", "Writing", "Travel", "About"]);
@@ -148,6 +156,27 @@ test("@flags a switched on page comes back after one revalidation", async ({ pag
   const response = await page.goto("/travel");
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/^Travel \|/);
+});
+
+test("@flags FastPilot's case study needs both the Lab and its own flag, and comes back after a revalidation", async ({
+  page,
+  request,
+}) => {
+  const study = "/lab/fastpilot";
+  for (const off of ["case.fastpilot", "page.lab"]) {
+    await applyFlags(request, flagsWithout(off), "203.0.113.31");
+    const hidden = await request.get(study);
+    expect(hidden.status(), off).toBe(404);
+    const html = await hidden.text();
+    expect(html, off).not.toContain("FastPilot case study");
+    expect(html, off).toMatch(/<meta name="robots" content="[^"]*noindex/);
+    expect(await sitemapPaths(request), off).not.toContain(study);
+  }
+  await applyFlags(request, defaultFlags, "203.0.113.31");
+  const response = await page.goto(study);
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle(/^FastPilot case study \|/);
+  expect(await sitemapPaths(request)).toContain(study);
 });
 
 test("@flags Preview is treated as Off until Auth: no page, no link, no sitemap entry", async ({
@@ -286,7 +315,15 @@ test("@flags a failed read during a revalidation keeps the last good pages, with
   for (const path of ["/", "/work", "/lab", "/writing", "/travel", "/about"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  expect(await sitemapPaths(request)).toEqual(["/", "/work", "/lab", "/writing", "/travel", "/about"]);
+  expect(await sitemapPaths(request)).toEqual([
+    "/",
+    "/work",
+    "/lab",
+    "/writing",
+    "/travel",
+    "/about",
+    "/lab/fastpilot",
+  ]);
   await page.goto("/work");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 

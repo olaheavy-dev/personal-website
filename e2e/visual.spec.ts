@@ -12,6 +12,7 @@ const routes = [
   { name: "home", path: "/" },
   { name: "work", path: "/work" },
   { name: "lab", path: "/lab" },
+  { name: "fastpilot", path: "/lab/fastpilot" },
   { name: "wrong-turn", path: "/this-page-does-not-exist" },
 ];
 

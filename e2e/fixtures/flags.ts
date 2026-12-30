@@ -83,6 +83,8 @@ export async function applyFlags(
   for (const [key, path] of Object.entries(paths)) {
     await expectStatus(request, path, flags[key] === "on" ? 200 : 404);
   }
+  const study = flags["page.lab"] === "on" && flags["case.fastpilot"] === "on";
+  await expectStatus(request, "/lab/fastpilot", study ? 200 : 404);
   // The sitemap and the home page's navigation are rebuilt pages too, with the same exposure.
   const shown = Object.entries(paths)
     .filter(([key]) => flags[key] === "on")

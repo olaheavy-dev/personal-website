@@ -35,10 +35,18 @@ function onlyWhileShown() {
 
 test("a live site lists the page in its site map only while it shows it", async ({ request }) => {
   test.skip(!remote, "e2e/flags.spec.ts tests both cases locally");
-  const status = (await request.get(path)).status();
-  expect([200, 404]).toContain(status);
-  const listed = (await (await request.get("/sitemap.xml")).text()).includes(`${path}</loc>`);
-  expect(listed).toBe(status === 200);
+  // The two are cached apart, so just after a flag changes they can disagree for a few seconds.
+  await expect
+    .poll(
+      async () => {
+        const page = (await request.get(path)).status();
+        const map = await request.get("/sitemap.xml");
+        const listed = (await map.text()).includes(`${path}</loc>`);
+        return `page ${page}, site map ${map.status()}, ${listed ? "listed" : "not listed"}`;
+      },
+      { timeout: 15_000 },
+    )
+    .toMatch(/^(page 200, site map 200, listed|page 404, site map 200, not listed)$/);
 });
 
 test.describe("case study page", () => {

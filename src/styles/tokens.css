@@ -395,6 +395,9 @@
   --font-size-2xl: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); /* 36→56 h2 */
   --font-size-3xl: clamp(2.75rem, 2rem + 3.5vw, 4.75rem); /* 44→76 page titles */
   --font-size-4xl: clamp(3.25rem, 2.2rem + 5vw, 6.5rem); /* 52→104 hero */
+  /* Text inside a diagram's picture: px are its drawing units, so the words scale with their boxes. */
+  --font-size-diagram-title: 17px;
+  --font-size-diagram-detail: 14px;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -598,6 +601,8 @@
   --text-base: var(--font-size-base);
   --text-md: var(--font-size-md);
   --text-lg: var(--font-size-lg);
+  --text-diagram-title: var(--font-size-diagram-title);
+  --text-diagram-detail: var(--font-size-diagram-detail);
   --text-display-sm: var(--font-size-xl);
   --text-display-md: var(--font-size-2xl);
   --text-display-lg: var(--font-size-3xl);

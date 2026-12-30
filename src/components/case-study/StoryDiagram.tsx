@@ -66,7 +66,7 @@ const wires: readonly { step: number; path: string; teal?: boolean }[] = [
   { step: 4, path: "M120 398C120 260 180 138 290 138", teal: true },
 ];
 
-const detail = "fill-text-secondary";
+const detail = "text-diagram-detail fill-text-secondary";
 
 function BoxText({ box }: { box: Box }) {
   const x = box.x + 18;
@@ -74,16 +74,16 @@ function BoxText({ box }: { box: Box }) {
   const firstLine = top + (box.code ? 54 : 23);
   return (
     <>
-      <text x={x} y={top} fontSize={17} className="fill-text-primary font-semibold">
+      <text x={x} y={top} className="fill-text-primary text-diagram-title font-semibold">
         {box.title}
       </text>
       {box.code ? (
-        <text x={x} y={top + 28} fontSize={14} className="fill-text-primary font-mono">
+        <text x={x} y={top + 28} className="fill-text-primary font-mono text-diagram-detail">
           {box.code}
         </text>
       ) : null}
       {box.lines.map((text, index) => (
-        <text key={text} x={x} y={firstLine + index * 19} fontSize={14} className={detail}>
+        <text key={text} x={x} y={firstLine + index * 19} className={detail}>
           {text}
         </text>
       ))}
@@ -127,7 +127,7 @@ export function StoryDiagram() {
                 strokeDasharray="7 6"
                 className="stroke-teal"
               />
-              <text x={473} y={521} fontSize={14} className={detail}>
+              <text x={473} y={521} className={detail}>
                 No network, no keys
               </text>
             </>

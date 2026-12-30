@@ -25,6 +25,16 @@ describe("FastPilotCaseStudy", () => {
     expect(film.compareDocumentPosition(headings[0]!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
+  it("takes the diagram's text sizes from the tokens", () => {
+    const { container } = show();
+    const words = [...container.querySelectorAll("svg[role='img'] text")];
+    expect(words.length).toBeGreaterThan(10);
+    for (const text of words) {
+      expect(text).not.toHaveAttribute("font-size");
+      expect(text.getAttribute("class")).toMatch(/\btext-diagram-(title|detail)\b/);
+    }
+  });
+
   it("links to the live product only while it has an address", () => {
     const { unmount } = show();
     expect(screen.getByRole("link", { name: "Try FastPilot" })).toHaveAttribute("href", live);

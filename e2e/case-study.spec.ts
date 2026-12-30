@@ -286,6 +286,23 @@ test.describe("the scroll story", () => {
     }
   });
 
+  test("moves the words by the design token's distance, which grows with the text size", async ({ page }) => {
+    await page.addInitScript(() =>
+      document.addEventListener("DOMContentLoaded", () =>
+        document.documentElement.style.setProperty("--story-step-travel", "3rem"),
+      ),
+    );
+    await begin(page);
+    // A third of the way through the first step's fade: a third of 48 px, upwards.
+    await goTo(page, 1.04 / 4.95);
+    const moved = () =>
+      page
+        .locator("[data-step]")
+        .first()
+        .evaluate((step) => new DOMMatrix(getComputedStyle(step).transform).m42);
+    await expect.poll(moved).toBeCloseTo(-16, 0);
+  });
+
   test("draws the diagram step by step, and its waiting words stay readable", async ({ page }) => {
     await begin(page);
     await goTo(page, middleOf(1));

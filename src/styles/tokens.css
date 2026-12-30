@@ -464,6 +464,7 @@
 
   /* Case study story: the dots on the phone's dotted route, centred on its 3px line */
   --story-pin-size: 1.125rem;
+  --story-step-travel: 1rem; /* how far a step's words move as they fade in or out */
   --story-scroll: 3200px; /* how far the visitor scrolls through a scroll story */
   --story-pin-offset: 2.40625rem;
 

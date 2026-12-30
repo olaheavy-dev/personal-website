@@ -57,6 +57,7 @@ export function startStory(root: HTMLElement): () => void {
     });
 
   const build = () => {
+    const travel = getComputedStyle(root).getPropertyValue("--story-step-travel").trim();
     root.dataset.pinned = "";
     context = gsap.context(() => {}, root);
     // Added to a context that exists already, so clear() can undo it if it fails part way.
@@ -96,8 +97,8 @@ export function startStory(root: HTMLElement): () => void {
       steps.forEach((step, i) => {
         if (i > 0) {
           // The words are nearly blank for about 50 px of scrolling (the owner's choice).
-          story.to(steps[i - 1]!, { opacity: 0, y: -16, duration: 0.12 }, i);
-          story.fromTo(step, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.12 }, i + 0.08);
+          story.to(steps[i - 1]!, { opacity: 0, y: `-${travel}`, duration: 0.12 }, i);
+          story.fromTo(step, { opacity: 0, y: travel }, { opacity: 1, y: 0, duration: 0.12 }, i + 0.08);
           story.to(
             inBoxes((n) => n === i, "rect, text"),
             { opacity: 1, duration: 0.25 },

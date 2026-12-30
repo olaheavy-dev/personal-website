@@ -17,7 +17,8 @@ Every public page sits behind a feature flag (see *Feature flags & discoverabili
     `/work#mukuru` · `/work#ulesson` · `/work#stanbic-ibtc` · `/work#galooli`
 - Lab `/lab` [`page.lab`]
   - Project anchors `/lab#foresight` · `/lab#fastpilot` · `/lab#homescout` · `/lab#sabitutor`
-  - (Foresight's card links to `/work/foresight`; others link out to repo/demo)
+  - Case study: FastPilot `/lab/fastpilot` [`case.fastpilot`, and `page.lab`] (design: `docs/design-review/case-study/`)
+  - (Foresight's card links to `/work/foresight`; FastPilot's to its case study once live; others link out to repo/demo)
 - Writing `/writing` [`page.writing`]
   - Post `/writing/[slug]` (Hashnode slug, canonical to olaheavy.dev)
   - Tag `/writing/tag/[tag]` (only when ≥ 3 posts share a tag)
@@ -84,10 +85,12 @@ Every public page sits behind a feature flag (see *Feature flags & discoverabili
 4. Next stop (next case study) + contact band.
 *HBK variant: architecture shown as a non-confidential conceptual diagram (sources → ingestion → retrieval → LLM → cited answer → evals/monitoring); no internals.*
 
+_FastPilot's page (`/lab/fastpilot`) has its own order and no table of contents: see `docs/design-review/case-study/`._
+
 ### Lab `/lab`
 1. Title + framing ("Things I build to learn. Most of them shipped.").
 2. Foresight (feature card, GIF, evidence links: GitHub, case study; "Try it" because a live URL is set).
-3. FastPilot (screenshots/Loom, eval stats from repo, GitHub link; no "Try it" until a live URL is set).
+3. FastPilot (screenshots and film, eval stats from repo, GitHub link, "Try it", case study once live).
 4. HomeScout (small "In progress" tag, decision-records angle; AI concept images captioned).
 5. SabiTutor (small "In progress" tag, teaser only, no links yet).
 

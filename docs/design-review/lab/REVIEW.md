@@ -60,4 +60,4 @@ All renders use the real compiled self-hosted fonts (Bricolage Grotesque, Geist,
   - Every new interactive control meets `>= 44 px` height.
 - **Invariants to keep green:**
   - Feature-flagged behind `page.lab` (returns 404 when off); `Read case study` links to `/lab/[slug]` when its case-study flag is enabled; `Try it` renders only while `live_url` is set.
-  - Live product screenshots and FastPilot's 20.5 s inline cut lazy-load with zero CLS and respect `prefers-reduced-motion: reduce`.
+  - Live product screenshots and FastPilot's film (it replaces the 20.5 s inline cut: owner, 29 Dec 2026) lazy-load with zero CLS and respect `prefers-reduced-motion: reduce`.

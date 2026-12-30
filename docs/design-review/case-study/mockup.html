@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>FastPilot case study mockup</title>
+    <meta
+      name="claude:search"
+      content="A scrollable mockup of the FastPilot case study page for a personal website: the film at the top, measured results, a real Agent run, a scroll story that follows one question through the system, the sealed runner, and two engineering decisions. Light and dark."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf8f5;
+        --bg2: #f3efe8;
+        --bg3: #eae4da;
+        --up: #fdfcfa;
+        --ink: #141418;
+        --t2: #4a4752;
+        --t3: #66626f;
+        --line: #ddd5c8;
+        --strong: #141418;
+        --lil: #cdb8ff;
+        --lils: #e9e0ff;
+        --lilt: #5b3fb8;
+        --teal: #1fa59a;
+        --teals: #e8f7f5;
+        --tealt: #0b6a62;
+        --cta: #141418;
+        --ctat: #faf8f5;
+        --shade: #141418;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #131217;
+          --bg2: #1c1b22;
+          --bg3: #24222b;
+          --up: #1f1d26;
+          --ink: #edeaf2;
+          --t2: #b3afbd;
+          --t3: #8e8999;
+          --line: #2f2c37;
+          --strong: #b3afbd;
+          --lils: #2b2638;
+          --lilt: #cdb8ff;
+          --teal: #3cc4b7;
+          --teals: #17302f;
+          --tealt: #5fd3c7;
+          --cta: #cdb8ff;
+          --ctat: #131217;
+          --shade: #4d4570;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #131217;
+        --bg2: #1c1b22;
+        --bg3: #24222b;
+        --up: #1f1d26;
+        --ink: #edeaf2;
+        --t2: #b3afbd;
+        --t3: #8e8999;
+        --line: #2f2c37;
+        --strong: #b3afbd;
+        --lils: #2b2638;
+        --lilt: #cdb8ff;
+        --teal: #3cc4b7;
+        --teals: #17302f;
+        --tealt: #5fd3c7;
+        --cta: #cdb8ff;
+        --ctat: #131217;
+        --shade: #4d4570;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.6 Geist,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .w {
+        max-width: 1168px;
+        margin: auto;
+        padding: 0 16px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(36px, 5.6vw, 60px);
+        font-weight: 750;
+      }
+      h2 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        font-weight: 700;
+      }
+      h3 {
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 12px 0 0;
+        color: var(--t2);
+        max-width: 66ch;
+        text-wrap: pretty;
+      }
+      small,
+      .s {
+        font-size: 14px;
+        color: var(--t3);
+      }
+      a {
+        color: var(--lilt);
+      }
+      code,
+      pre,
+      .m {
+        font-family: "Geist Mono", ui-monospace, monospace;
+      }
+      section {
+        padding: 72px 0 0;
+      }
+      .src {
+        white-space: nowrap;
+      }
+      .skip {
+        display: none;
+      }
+      .pinned .skip {
+        display: inline-block;
+        padding: 12px 0;
+      }
+      .words {
+        max-width: 68ch;
+      }
+      .words summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-weight: 600;
+      }
+      .words li + li {
+        margin-top: 16px;
+      }
+      .words p {
+        margin: 0 0 4px;
+      }
+      .note {
+        background: var(--lils);
+        color: var(--ink);
+        font-size: 14px;
+        padding: 10px 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+        gap: 48px;
+        align-items: end;
+        padding-top: 48px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 99px;
+        border: 1px solid var(--strong);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 550;
+        font-size: 16px;
+        margin: 20px 8px 0 0;
+      }
+      .btn.p {
+        background: var(--cta);
+        color: var(--ctat);
+        border-color: var(--cta);
+      }
+      dl {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--up);
+        padding: 6px 20px;
+      }
+      dl div {
+        padding: 12px 0;
+      }
+      dl div + div {
+        border-top: 1px solid var(--line);
+      }
+      dt {
+        font-size: 14px;
+        color: var(--t3);
+      }
+      dd {
+        margin: 0;
+        font-weight: 550;
+        font-size: 16px;
+      }
+      .film {
+        margin-top: 40px;
+        border: 1px solid var(--strong);
+        border-radius: 22px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 4px 4px 0 var(--shade);
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+      }
+      .nums {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--strong);
+        border-bottom: 1px solid var(--line);
+        margin-top: 28px;
+      }
+      .nums div {
+        padding: 20px 24px 24px 0;
+      }
+      .nums div + div {
+        border-left: 1px solid var(--line);
+        padding-left: 24px;
+      }
+      .nums b {
+        display: block;
+        font: 750 clamp(34px, 5vw, 54px)/1.1 "Bricolage Grotesque";
+        letter-spacing: -0.03em;
+      }
+      .nums p {
+        font-size: 15px;
+        margin-top: 6px;
+      }
+      .run {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        overflow: hidden;
+        margin-top: 28px;
+        background: var(--up);
+      }
+      .run .l {
+        padding: 24px;
+      }
+      .run ol {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+      .run li {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 15px;
+      }
+      .run li:last-child {
+        background: var(--teals);
+        border-color: var(--teal);
+      }
+      .code {
+        background: #141418;
+        color: #edeaf2;
+        padding: 20px 22px;
+        font-size: 13.5px;
+        line-height: 1.65;
+      }
+      pre {
+        margin: 0;
+        overflow-x: auto;
+      }
+      .k {
+        color: #cdb8ff;
+      }
+      .c {
+        color: #8e8999;
+      }
+      .str {
+        color: #ffd58a;
+      }
+      .hl {
+        background: #1fa59a33;
+        display: block;
+      }
+      .out {
+        border-top: 1px solid #2f2c37;
+        margin-top: 16px;
+        padding-top: 14px;
+        color: #5fd3c7;
+      }
+      /* scroll story */
+      .story:not(.pinned) .step + .step {
+        margin-top: 28px;
+      }
+      .pinned .step h3 {
+        font-size: 32px;
+      }
+      .pinned .step p {
+        font-size: 18px;
+      }
+      .story {
+        margin-top: 28px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        gap: 40px;
+        align-items: center;
+        min-height: 100vh;
+        padding: 24px 0;
+      }
+      .steps {
+        position: relative;
+      }
+      .step {
+        padding: 0;
+      }
+      .step h3 {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+      }
+      .step .q {
+        display: inline-block;
+        margin-top: 14px;
+        background: var(--lils);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .map {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background:
+          radial-gradient(var(--line) 1px, transparent 1.2px) 0 0/18px 18px,
+          var(--bg2);
+        padding: 10px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      svg text {
+        font-family: Geist, sans-serif;
+        fill: var(--ink);
+      }
+      .box {
+        fill: var(--up);
+        stroke: var(--line);
+        stroke-width: 1.5;
+      }
+      .t {
+        font-size: 17px;
+        font-weight: 650;
+      }
+      .d {
+        font-size: 14px;
+        fill: var(--t2) !important;
+      }
+      .wire {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 2.5;
+      }
+      .live {
+        fill: none;
+        stroke: var(--lilt);
+        stroke-width: 4;
+      }
+      .live.g {
+        stroke: var(--teal);
+      }
+      .seal {
+        fill: none;
+        stroke: var(--teal);
+        stroke-width: 2;
+        stroke-dasharray: 7 6;
+      }
+      .pinned .step {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        opacity: 0;
+      }
+      .pinned .steps {
+        min-height: 360px;
+      }
+      .pinned .bar {
+        display: flex;
+      }
+      .bar {
+        display: none;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .bar i {
+        height: 4px;
+        flex: 1;
+        border-radius: 4px;
+        background: var(--bg3);
+        overflow: hidden;
+      }
+      .bar i::after {
+        content: "";
+        display: block;
+        height: 100%;
+        width: calc(var(--f, 0) * 100%);
+        background: var(--lilt);
+      }
+      .gates {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        border: 2px dashed var(--teal);
+        border-radius: 22px;
+        margin-top: 28px;
+      }
+      .gates div {
+        padding: 22px;
+      }
+      .gates div + div {
+        border-left: 1px solid var(--line);
+      }
+      .gates p {
+        font-size: 15px;
+        margin-top: 8px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 28px;
+      }
+      .b {
+        display: grid;
+        gap: 4px;
+        margin-top: 16px;
+        font-size: 15px;
+      }
+      .b span {
+        display: flex;
+        justify-content: space-between;
+      }
+      .b i {
+        display: block;
+        height: 22px;
+        border-radius: 6px;
+        background: var(--bg3);
+      }
+      .b i.on {
+        background: var(--teal);
+      }
+      .b i.w2 {
+        background: var(--t3);
+      }
+      footer {
+        margin-top: 80px;
+        padding: 28px 0 60px;
+        border-top: 1px solid var(--line);
+      }
+      :focus-visible {
+        outline: 3px solid var(--lilt);
+        outline-offset: 3px;
+      }
+      @media (max-width: 860px) {
+        .hero,
+        .run,
+        .two,
+        .stage {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero {
+          gap: 28px;
+        }
+        .stage {
+          min-height: 0;
+          gap: 20px;
+        }
+        .nums {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .nums div + div {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          padding-left: 0;
+        }
+        .gates {
+          grid-template-columns: 1fr 1fr;
+        }
+        .gates div + div {
+          border-left: 0;
+        }
+        section {
+          padding-top: 56px;
+        }
+      }
+      @media (max-width: 600px) {
+        .gates {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .map {
+          display: none;
+        }
+        .steps {
+          border-left: 3px dotted var(--lilt);
+          margin-left: 9px;
+          padding-left: 26px;
+        }
+        .step {
+          position: relative;
+        }
+        .step::before {
+          content: "";
+          position: absolute;
+          left: -36px;
+          top: 4px;
+          width: 17px;
+          height: 17px;
+          border-radius: 50%;
+          background: var(--teal);
+          border: 2px solid var(--ink);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      <div class="w">
+        Mockup for approval. The site's own header and footer are left out. Everything shown as a result is
+        real.
+      </div>
+    </div>
+    <main class="w">
+      <div class="hero">
+        <div>
+          <h1>FastPilot: from reading the docs to running the code</h1>
+          <p>
+            A learning companion for FastAPI. Ask a question and get an answer with its sources, watch an
+            agent write and run an example, then change it yourself.
+          </p>
+          <a class="btn p" href="https://fastpilot.olaheavy.dev">Try FastPilot</a
+          ><a class="btn" href="https://github.com/olaheavy-dev/fastpilot">See the code</a>
+        </div>
+        <dl>
+          <div>
+            <dt>Role</dt>
+            <dd>Product design, architecture and engineering</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>FastAPI, Streamlit, Qdrant, Voyage AI, Redis, Docker</dd>
+          </div>
+          <div>
+            <dt>Quality gate</dt>
+            <dd>At least 90% test coverage on every change</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="film">
+        <video
+          controls
+          preload="none"
+          poster="poster.jpg"
+          playsinline
+          aria-label="The FastPilot film, 58 seconds"
+        >
+          <source src="film.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="s">
+        58 seconds, with sound; the words also appear in the picture. Music: "Easy Lemon" by Kevin MacLeod (<a
+          href="https://incompetech.com/music/royalty-free/"
+          >incompetech.com</a
+        >), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed with
+        speech.
+      </p>
+      <details class="words">
+        <summary>Read the film: what it says and shows</summary>
+        <ol>
+          <li>
+            <p>"Your app needs to accept large file uploads. Simple question. Scattered answer."</p>
+            <p>
+              <b>On screen:</b> A small robot pilot asks "How do I handle large uploads?" Browser tabs pile up
+              around it: two official docs pages and several GitHub threads.
+            </p>
+          </li>
+          <li>
+            <p>
+              "One docs page shows how to receive the file. Another shows how to limit its size. And saving it
+              piece by piece? That's in a GitHub discussion."
+            </p>
+            <p>
+              <b>On screen:</b> The pilot flies between three floating islands and takes one piece from each:
+              <code>UploadFile</code> from the page Request Files, <code>max_body_size</code> from Request
+              Body Limits, and <code>copyfileobj</code> from GitHub discussion 8209.
+            </p>
+          </li>
+          <li>
+            <p>
+              "FastPilot puts the docs, example code and GitHub threads into one library, and searches it two
+              ways: by meaning and by keyword."
+            </p>
+            <p>
+              <b>On screen:</b> Rows of pages stand in three groups: official docs, example code and GitHub
+              threads. Two signs light up: "By meaning" and "By keyword".
+            </p>
+          </li>
+          <li>
+            <p>
+              "Ask once, and one answer brings the pieces together. The sources sit underneath, so you can
+              check it."
+            </p>
+            <p>
+              <b>On screen:</b> A page called "One answer" fills with the three pieces, marked [1], [2] and
+              [5]. Their sources appear below it.
+            </p>
+          </li>
+          <li>
+            <p>
+              "Agent mode writes an example and runs it. If something breaks, it reads the error and tries
+              again."
+            </p>
+            <p>
+              <b>On screen:</b> The steps Plan, Retrieve, Write, Run and Fix light up beside the code. The
+              first run ends with <code>exit 1</code> and <code>UnboundLocalError</code>. The line
+              <code>nonlocal received_bytes</code> is added, and the next run ends with <code>exit 0</code>,
+              Valid: 200 and Oversized: 413.
+            </p>
+          </li>
+          <li>
+            <p>"That code runs sealed in: no network, no keys, and a clean-up after every run."</p>
+            <p>
+              <b>On screen:</b> The code sits in a glass box. Signs that say "Network" and "Keys" stay
+              outside, and the box is swept clean.
+            </p>
+          </li>
+          <li>
+            <p>"One click sends it to the Playground. Change it, run it, and see what happens."</p>
+            <p>
+              <b>On screen:</b> A recording of the real Playground, partly sped up. The limit is changed to 10
+              bytes. The new run shows Valid: 200, then Oversized: 413 with "Maximum upload size is 10 bytes".
+            </p>
+          </li>
+          <li>
+            <p>"FastPilot. Learn FastAPI, fast."</p>
+            <p>
+              <b>On screen:</b> The tabs stack into one pile beside the name FastPilot and the address
+              fastpilot.olaheavy.dev.
+            </p>
+          </li>
+        </ol>
+        <p>Music plays under the voice.</p>
+      </details>
+
+      <section>
+        <h2>What the tests say</h2>
+        <div class="nums">
+          <div>
+            <b>7 → 9/10</b>
+            <p>
+              Agent tasks solved, first try against after fixing its own errors. 5 December 2026, with the
+              model used then.
+              <a class="src" href="https://github.com/olaheavy-dev/fastpilot#results">See the results</a>
+            </p>
+          </div>
+          <div>
+            <b>0.900</b>
+            <p>
+              Share of claims backed by a source (1 is all of them). 28 December 2026, the model live since
+              that day, 12 questions asked three times each.
+              <a class="src" href="https://github.com/olaheavy-dev/fastpilot#results">See the comparison</a>
+            </p>
+          </div>
+          <div>
+            <b>0 × 5xx</b>
+            <p>
+              No server errors with 8 visitors, 2 agent runs and 24 answers being written at once. June 2026.
+              <a class="src" href="https://github.com/olaheavy-dev/fastpilot#results">See the load test</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>A real run, start to finish</h2>
+        <p>
+          The Agent wrote and ran this on the live site on 29 December 2026. It worked the first time. The
+          film shows a failed run first: for that, one line was removed.
+          <a
+            class="src"
+            href="https://github.com/olaheavy-dev/fastpilot/blob/main/docs/assets/film/README.md#what-is-real"
+            >What is real in the film</a
+          >
+        </p>
+        <div class="run">
+          <div class="l">
+            <h3>The task</h3>
+            <p id="task">
+              Write an upload endpoint that counts the bytes as they arrive and returns 413 over a limit, with
+              a test that calls it.
+            </p>
+            <ol>
+              <li>Planned the example</li>
+              <li>Found passages in the FastAPI docs and GitHub</li>
+              <li>Wrote the code, with its sources in the comments</li>
+              <li><b>Ran it in the sealed runner: exit 0</b></li>
+            </ol>
+          </div>
+          <div class="code">
+            <pre><span class="k">async def</span> counting_receive():
+    <span class="k">nonlocal</span> received_bytes
+    message = <span class="k">await</span> receive()
+    <span class="k">if</span> message[<span class="str">"type"</span>] == <span class="str">"http.request"</span>:
+        <span class="c"># [3] describes enforcing a body limit by counting</span>
+        <span class="c"># bytes read, including when a request body</span>
+        <span class="c"># arrives in multiple chunks.</span>
+<span class="hl">        received_bytes += len(message.get(<span class="str">"body"</span>, <span class="str">b""</span>))
+        <span class="k">if</span> received_bytes > self.max_bytes:
+            <span class="k">raise</span> UploadTooLarge</span>    <span class="k">return</span> message</pre>
+            <pre class="out">
+Valid: 200 {'received_bytes': 64}
+Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Follow one question through the system</h2>
+
+        <p>What happens after someone asks how to handle a large file upload.</p>
+        <div class="story">
+          <a class="skip" href="#contained">Skip the story</a>
+          <div class="stage">
+            <div class="steps">
+              <div class="bar"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="step">
+                <h3>You ask</h3>
+                <p>
+                  The question goes from the page to the backend. If someone asked nearly the same thing in
+                  the last day, the saved answer comes back at once.
+                </p>
+                <span class="q"
+                  >How do I handle large file uploads in FastAPI without running out of memory?</span
+                >
+              </div>
+              <div class="step">
+                <h3>It searches two ways</h3>
+                <p>
+                  Once by meaning and once by keyword. The two lists are joined, and a second model puts the
+                  ten best passages first.
+                </p>
+              </div>
+              <div class="step">
+                <h3>It answers with sources</h3>
+                <p>
+                  The model writes from those ten passages. This answer's three main parts came from two docs
+                  pages and a GitHub discussion, marked [1], [2] and [5]. If the model fails before its first
+                  word, another company's model takes over.
+                </p>
+              </div>
+              <div class="step">
+                <h3>The Agent runs the code</h3>
+                <p>
+                  Generated code runs in a separate container with no network and no keys. If it breaks, the
+                  Agent reads the error and tries again, up to twice.
+                </p>
+              </div>
+              <div class="step">
+                <h3>You change it</h3>
+                <p>
+                  The code opens in the Playground. You edit it and run it in the same sealed container, away
+                  from the keys and the data.
+                </p>
+              </div>
+            </div>
+            <div class="map">
+              <svg
+                viewBox="0 0 720 560"
+                role="img"
+                aria-label="FastPilot's parts: your browser, the backend, a saved-answer store, the search index, the language model and the sealed runner"
+              >
+                <g fill="none">
+                  <path class="wire" d="M190 92H290" />
+                  <path class="wire" d="M385 155V235" />
+                  <path class="wire" d="M480 95H530" />
+                  <path class="wire" d="M480 130C520 130 505 280 530 280" />
+                  <path class="wire" d="M310 155C310 205 268 205 268 262V370C268 430 300 440 480 440" />
+                  <path class="wire" d="M120 398C120 260 180 138 290 138" />
+                </g>
+                <path class="live" data-s="0" d="M190 92H290" />
+                <path class="live" data-s="0" d="M385 155V235" />
+                <path class="live" data-s="1" d="M480 95H530" />
+                <path class="live" data-s="2" d="M480 130C520 130 505 280 530 280" />
+                <path
+                  class="live g"
+                  data-s="3"
+                  d="M310 155C310 205 268 205 268 262V370C268 430 300 440 480 440"
+                />
+                <path class="live g" data-s="4" d="M120 398C120 260 180 138 290 138" />
+                <g data-n="0">
+                  <rect class="box" x="20" y="50" width="170" height="80" rx="14" />
+                  <text class="t" x="38" y="85">Your browser</text>
+                  <text class="d" x="38" y="109">Streamlit page</text>
+                </g>
+                <g data-n="0">
+                  <rect class="box" x="290" y="65" width="190" height="90" rx="14" />
+                  <text class="t" x="308" y="103">Backend</text>
+                  <text class="d" x="308" y="127">FastAPI</text>
+                </g>
+                <g data-n="0">
+                  <rect class="box" x="290" y="235" width="190" height="80" rx="14" />
+                  <text class="t" x="308" y="270">Saved answers</text>
+                  <text class="d" x="308" y="294">Redis</text>
+                </g>
+                <g data-n="1">
+                  <rect class="box" x="530" y="50" width="170" height="92" rx="14" />
+                  <text class="t" x="548" y="86">Search</text>
+                  <text class="d" x="548" y="108">Qdrant, then</text>
+                  <text class="d" x="548" y="127">Voyage reranks</text>
+                </g>
+                <g data-n="2">
+                  <rect class="box" x="530" y="235" width="170" height="92" rx="14" />
+                  <text class="t" x="548" y="271">Model</text>
+                  <text class="d" x="548" y="293">Writes the answer;</text>
+                  <text class="d" x="548" y="312">a backup waits</text>
+                </g>
+                <g data-n="3">
+                  <rect class="seal" x="455" y="375" width="245" height="160" rx="20" />
+                  <text class="d" x="473" y="521">No network, no keys</text>
+                  <rect class="box" x="480" y="398" width="196" height="88" rx="14" />
+                  <text class="t" x="498" y="435">Sealed runner</text>
+                  <text class="d" x="498" y="459">Runs, then cleans up</text>
+                </g>
+                <g data-n="4">
+                  <rect class="box" x="20" y="398" width="230" height="110" rx="14" />
+                  <text class="t" x="38" y="433">Playground</text>
+                  <text class="m" x="38" y="461" font-size="14">MAX_UPLOAD_BYTES = 10</text>
+                  <text class="d" x="38" y="487">Edit, run, see the result</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="contained" tabindex="-1">How strangers' code is kept contained</h2>
+        <p>A filter on imports can be got round, so it is not the protection. The container is.</p>
+        <div class="gates">
+          <div>
+            <h3>No network</h3>
+            <p>The container has no network at all. The backend reaches it through a local socket.</p>
+          </div>
+          <div>
+            <h3>No keys</h3>
+            <p>The keys for the models and the database stay in the backend.</p>
+          </div>
+          <div>
+            <h3>Read-only</h3>
+            <p>Only a small temporary folder can be written to, and each run's files are removed.</p>
+          </div>
+          <div>
+            <h3>Hard limits</h3>
+            <p>Each run has its own user and limits on processor, memory, processes and time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Two decisions the numbers made</h2>
+        <div class="two">
+          <div>
+            <h3>Change the embedding model</h3>
+            <p>
+              The first model read only the start of long passages, so part of the library was silently lost.
+              Measured in May 2026.
+              <a
+                class="src"
+                href="https://github.com/olaheavy-dev/fastpilot/blob/main/docs/chunking-strategy.md"
+                >See the measurements</a
+              >
+            </p>
+            <div class="b">
+              <span>First model (BGE)<b>27.9% cut short</b></span
+              ><i class="w2" style="width: 27.9%"></i>
+            </div>
+            <div class="b">
+              <span>Voyage-4-lite<b>None</b></span
+              ><i style="width: 4px"></i>
+            </div>
+          </div>
+          <div>
+            <h3>Add a second look at the results</h3>
+            <p>
+              Reranking nearly doubled the score in our own comparison of 12 questions, in May 2026. Routing
+              each question through another model found exact files better, but scored lower overall and took
+              about 34 seconds, so it was left out.
+              <a
+                class="src"
+                href="https://github.com/olaheavy-dev/fastpilot/blob/main/docs/retrieval-strategy.md"
+                >See the comparison</a
+              >
+            </p>
+            <div class="b">
+              <span>Search only<b>22 points</b></span
+              ><i class="w2" style="width: 51%"></i>
+            </div>
+            <div class="b">
+              <span>Search, then rerank<b>43 points</b></span
+              ><i class="on" style="width: 100%"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <p style="margin: 0">
+          Links to the Vestagraph and Layover case studies appear here when those pages exist.
+        </p>
+      </footer>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+    <script>
+      {
+        const live = [...document.querySelectorAll(".live")],
+          steps = [...document.querySelectorAll(".step")],
+          bars = [...document.querySelectorAll(".bar i")],
+          nodes = [...document.querySelectorAll("[data-n]")],
+          story = document.querySelector(".story"),
+          dim = (groups, what) => groups.flatMap((g) => [...g.querySelectorAll(what)]);
+        if (window.gsap) {
+          gsap.registerPlugin(ScrollTrigger);
+          const mm = gsap.matchMedia();
+          mm.add(
+            "(min-width:861px) and (min-height:700px) and (prefers-reduced-motion:no-preference)",
+            () => {
+              story.classList.add("pinned");
+              live.forEach((p) => {
+                const n = p.getTotalLength();
+                gsap.set(p, { strokeDasharray: n, strokeDashoffset: n });
+              });
+              gsap.set(
+                dim(
+                  nodes.filter((n) => n.dataset.n > 0),
+                  "rect",
+                ),
+                { opacity: 0.22 },
+              );
+              gsap.set(
+                dim(
+                  nodes.filter((n) => n.dataset.n > 0),
+                  "text",
+                ),
+                { opacity: 0.85 },
+              );
+              gsap.set(steps, { yPercent: -50 });
+              gsap.set(steps[0], { opacity: 1 });
+              const tl = gsap.timeline({
+                defaults: { ease: "none" },
+                scrollTrigger: { trigger: ".stage", start: "top top", end: "+=3200", pin: true, scrub: 0.6 },
+              });
+              steps.forEach((s, i) => {
+                if (i) {
+                  tl.to(steps[i - 1], { opacity: 0, y: -16, duration: 0.15 }, i).fromTo(
+                    s,
+                    { opacity: 0, y: 16 },
+                    { opacity: 1, y: 0, duration: 0.2 },
+                    i + 0.13,
+                  );
+                  tl.to(
+                    dim(
+                      nodes.filter((n) => n.dataset.n == i),
+                      "rect,text",
+                    ),
+                    { opacity: 1, duration: 0.25 },
+                    i + 0.1,
+                  );
+                }
+                tl.to(
+                  live.filter((p) => p.dataset.s == i),
+                  { strokeDashoffset: 0, duration: 0.5, stagger: 0.2 },
+                  i + 0.15,
+                );
+                tl.fromTo(bars[i], { "--f": 0 }, { "--f": 1, duration: 0.95 }, i);
+              });
+              return () => {
+                story.classList.remove("pinned");
+              };
+            },
+          );
+          document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+      }
+    </script>
+  </body>
+</html>

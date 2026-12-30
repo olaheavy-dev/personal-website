@@ -40,6 +40,17 @@ export const STATIC_SOURCES = [
     kind: "claim",
     owner: { type: "home", name: "Home page, HBK ticket" },
   },
+  // The owner's own pages, so a status check only.
+  ...[
+    ["https://github.com/olaheavy-dev/fastpilot/blob/main/docs/assets/film/README.md", "Viewer notes"],
+    ["https://github.com/olaheavy-dev/fastpilot/blob/main/docs/chunking-strategy.md", "Chunking strategy"],
+    ["https://github.com/olaheavy-dev/fastpilot/blob/main/docs/retrieval-strategy.md", "Retrieval strategy"],
+  ].map(([url, label]) => ({
+    url,
+    label,
+    kind: "own",
+    owner: { type: "case study", name: "FastPilot case study (src/lib/lab/fastpilot.ts)" },
+  })),
 ];
 
 // ---------------------------------------------------------------- collecting

@@ -125,7 +125,8 @@ select results_eq(
   'lab projects and their in progress tag'
 );
 select is((select live_url from public.lab_projects where slug = 'foresight'), 'https://foresight.olaheavy.dev', 'Foresight has its live URL');
-select is((select count(*) from public.lab_projects where slug = 'fastpilot' and live_url is null and demo_url is null), 1::bigint, 'FastPilot has no demo link');
+select is((select live_url from public.lab_projects where slug = 'fastpilot'), 'https://fastpilot.olaheavy.dev', 'FastPilot has its live URL');
+select is((select state::text from public.feature_flags where key = 'case.fastpilot'), 'off', 'the FastPilot case study starts off');
 select is(
   (select count(*) from public.lab_projects where slug = 'sabitutor'
    and repo_url is null and live_url is null and demo_url is null and video_url is null and writeup_url is null),

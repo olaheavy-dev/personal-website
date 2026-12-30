@@ -29,6 +29,16 @@ describe("sitemap", () => {
     expect(await urls()).toEqual(["https://olaheavy.dev", "https://olaheavy.dev/work"]);
   });
 
+  it("lists the FastPilot case study only while the Lab and its own flag are both on", async () => {
+    const study = "https://olaheavy.dev/lab/fastpilot";
+    vi.mocked(getFlags).mockResolvedValue({ "page.lab": "on", "case.fastpilot": "on" });
+    expect(await urls()).toEqual(["https://olaheavy.dev", "https://olaheavy.dev/lab", study]);
+    vi.mocked(getFlags).mockResolvedValue({ "page.lab": "off", "case.fastpilot": "on" });
+    expect(await urls()).not.toContain(study);
+    vi.mocked(getFlags).mockResolvedValue({ "page.lab": "on", "case.fastpilot": "off" });
+    expect(await urls()).not.toContain(study);
+  });
+
   it("lists only Home when every page is off", async () => {
     vi.mocked(getFlags).mockResolvedValue({});
     expect(await urls()).toEqual(["https://olaheavy.dev"]);

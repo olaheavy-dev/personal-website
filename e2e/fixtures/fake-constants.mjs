@@ -6,7 +6,7 @@ export const fakePort = 54329;
 export const fakeUrl = `http://127.0.0.1:${fakePort}`;
 export const fakePublishableKey = "sb_publishable_e2e_fake_key_for_tests";
 
-/** Today's flags: the home page and the five section pages are on. */
+/** The home page, the five section pages and every case study that has shipped are on. */
 export const defaultFlags = Object.freeze({
   "page.home": "on",
   "page.work": "on",
@@ -14,4 +14,5 @@ export const defaultFlags = Object.freeze({
   "page.writing": "on",
   "page.travel": "on",
   "page.about": "on",
+  "case.fastpilot": "on",
 });

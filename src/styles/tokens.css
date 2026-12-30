@@ -135,6 +135,17 @@
   --color-status-info: var(--lilac-600);
   --color-status-live: var(--teal-500);
 
+  /* Code panels: a dark editor in both themes, so there is no dark override */
+  --color-code-bg: var(--ink-900);
+  --color-code-text: var(--ink-100);
+  --color-code-comment: var(--ink-300);
+  --color-code-keyword: var(--lilac-200);
+  --color-code-string: #ffd58a;
+  --color-code-output: var(--teal-300);
+  --color-code-highlight: rgb(31 165 154 / 0.2);
+  --color-code-border: var(--ink-600);
+  --shadow-focus-code: inset 0 0 0 2px var(--color-code-keyword);
+
   /* Overlays */
   --color-surface-overlay: rgb(20 20 24 / 0.45);
   --color-selection-bg: var(--lilac-200);
@@ -384,6 +395,9 @@
   --font-size-2xl: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); /* 36→56 h2 */
   --font-size-3xl: clamp(2.75rem, 2rem + 3.5vw, 4.75rem); /* 44→76 page titles */
   --font-size-4xl: clamp(3.25rem, 2.2rem + 5vw, 6.5rem); /* 52→104 hero */
+  /* Text inside a diagram's picture: px are its drawing units, so the words scale with their boxes. */
+  --font-size-diagram-title: 17px;
+  --font-size-diagram-detail: 14px;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -447,6 +461,10 @@
   --vehicle-bus-width: 5.5rem; /* the London bus's side view, from md */
   --z-route-vehicle: 11; /* a parked vehicle sits just above the route pins (z-10) */
   --vehicle-pin-size: 2rem; /* the round vehicle pins on phones (danfo and bus) */
+
+  /* Case study story: the dots on the phone's dotted route, centred on its 3px line */
+  --story-pin-size: 1.125rem;
+  --story-pin-offset: 2.40625rem;
 
   /* Hero background grid */
   --hero-grid-dot-radius: 1.25px;
@@ -565,6 +583,14 @@
   --color-info: var(--color-status-info);
   --color-live: var(--color-status-live);
   --color-overlay: var(--color-surface-overlay);
+  --color-code-bg: var(--color-code-bg);
+  --color-code-text: var(--color-code-text);
+  --color-code-comment: var(--color-code-comment);
+  --color-code-keyword: var(--color-code-keyword);
+  --color-code-string: var(--color-code-string);
+  --color-code-output: var(--color-code-output);
+  --color-code-highlight: var(--color-code-highlight);
+  --color-code-border: var(--color-code-border);
 
   --font-display: var(--font-family-display);
   --font-sans: var(--font-family-body);
@@ -575,6 +601,8 @@
   --text-base: var(--font-size-base);
   --text-md: var(--font-size-md);
   --text-lg: var(--font-size-lg);
+  --text-diagram-title: var(--font-size-diagram-title);
+  --text-diagram-detail: var(--font-size-diagram-detail);
   --text-display-sm: var(--font-size-xl);
   --text-display-md: var(--font-size-2xl);
   --text-display-lg: var(--font-size-3xl);
@@ -607,7 +635,9 @@
   --container-wide: var(--max-width-wide);
   --container-page: var(--max-width-page);
 
+  --breakpoint-steps: 37.5625rem; /* 601: a case study's diagram has room; below it, the steps stand alone */
   --breakpoint-md: 48rem;
+  --breakpoint-stage: 53.8125rem; /* 861: a case study's sections stand side by side */
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem;

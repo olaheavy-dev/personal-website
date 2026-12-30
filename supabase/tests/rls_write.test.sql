@@ -42,7 +42,7 @@ select lives_ok(
 select is((select count(*) from public.stops), 7::bigint, 'the secret key role reads all stops');
 select is(
   (select count(*) from public.feature_flags),
-  14::bigint,
+  15::bigint,
   'the secret key role reads flags in every state'
 );
 

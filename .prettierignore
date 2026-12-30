@@ -8,6 +8,8 @@ supporting-documents/
 # Design-flow outputs are hand-authored documents; keep their formatting as written.
 .design/
 .artifacts/
+# Agents' scratch notes for a plan (git ignores them through their own .gitignore).
+.superpowers/
 # Supabase CLI local state (git ignores it through supabase/.gitignore, which Prettier does not read).
 supabase/.temp/
 supabase/.branches/

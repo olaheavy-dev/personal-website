@@ -13,7 +13,7 @@ const wrongTurn = "Wrong turn | Sunkanmi Olawuwo";
 
 test.skip(Boolean(process.env.E2E_BASE_URL), "the cold start journey needs its own Off build");
 
-for (const path of ["/work", "/lab", "/writing", "/travel", "/about"]) {
+for (const path of ["/work", "/lab", "/writing", "/travel", "/about", "/lab/fastpilot"]) {
   test(`@cold ${path} is Off at build time: a real 404 with noindex and the Wrong turn page`, async ({
     page,
     request,

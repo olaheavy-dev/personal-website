@@ -16,6 +16,7 @@ const allowedLinks = new Set([
   "https://github.com/olaheavy-dev/fastpilot",
   "https://github.com/olaheavy-dev/homescout-platform",
   "https://foresight.olaheavy.dev",
+  "https://fastpilot.olaheavy.dev",
   "https://www.loom.com/share/a1d6bf3ee7c54e5c93de4ac8c280992f",
   "https://play.google.com/store/apps/details?id=com.accessbankplc.quickbucks",
   "https://triple-a.io/newsroom/optty-partners-with-triple-a-to-expand-payment-architectures-into-digital-currencies",
@@ -173,6 +174,19 @@ describe("supabase/seed.sql", () => {
       expect(migration, `${slug} in the migration`).toContain(statement);
     }
     expect([...migration.matchAll(/^update public\.stops set role = /gm)]).toHaveLength(7);
+  });
+
+  it("holds FastPilot's live address and its case study flag, and the migration matches", () => {
+    const migrationFile = "supabase/migrations/20261230124739_fastpilot_case_study.sql";
+    expect(existsSync(migrationFile), `${migrationFile} must exist (renamed? update this path)`).toBe(true);
+    const migration = readFileSync(migrationFile, "utf8");
+    expect(seed).toContain("('case.fastpilot', 'off')");
+    expect(migration).toContain("('case.fastpilot', 'off')");
+    const row = seed.match(
+      /\('fastpilot', 'FastPilot', false, '[^']+', '([^']+)', '[^']+',\s+null, date '([\d-]+)'/,
+    );
+    expect(row?.slice(1)).toEqual(["https://fastpilot.olaheavy.dev", "2026-12-30"]);
+    expect(migration).toContain(`live_url = '${row![1]}', links_checked_on = date '${row![2]}'`);
   });
 
   it("holds the 27 Oct Work copy word for word, and the Work copy migration matches", () => {

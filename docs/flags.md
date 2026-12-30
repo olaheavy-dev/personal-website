@@ -34,29 +34,30 @@ How the journeys cope: they wait for the new status by condition (up to 15 secon
 
 Two follow ons depend on this rule:
 
-- **Case studies (#6 and the case study tasks).** A page such as `/work/[slug]` must list every slug in `generateStaticParams`, gate in `generateMetadata` and at the top of the page, and be tested Off, back On after a revalidation, and with an unknown slug. In the #88 spike a dynamic route rebuilt at request time failed with `CLIENT_HOOK_DYNAMIC` (the navigation's `usePathname()` outside Suspense), so do not rely on request time rendering.
+- **Case studies (#6 and the case study tasks).** FastPilot's page is a fixed route, `/lab/fastpilot`, so the rest of this point is for a route with a slug. A page such as `/work/[slug]` must list every slug in `generateStaticParams`, gate in `generateMetadata` and at the top of the page, and be tested Off, back On after a revalidation, and with an unknown slug. In the #88 spike a dynamic route rebuilt at request time failed with `CLIENT_HOOK_DYNAMIC` (the navigation's `usePathname()` outside Suspense), so do not rely on request time rendering.
 - **Owner Preview (#23).** Reading a session cookie in the gate would make every flagged page dynamic and turn every Off page into a 200. Keep the public pages static and serve the owner's Preview from a separate dynamic route (for example `/preview/work`), which the proxy rewrites to only when a session cookie is present, without reading data. The fallback, a proxy that reads the flags with a tagged `fetch` (measured at about 1 ms warm), contradicts "the proxy reads no data" in decision 0018 and would need a new decision record.
 
 ## Every flag
 
 State as set on the hosted project, 25 Oct 2026. Staging and production share one Supabase project, so they share one set of flags.
 
-| Flag                | Controls                                            | State | In effect now?                                                                                                                       |
-| ------------------- | --------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `page.home`         | The home page `/`                                   | `on`  | Locked on: the database refuses any other state or a delete                                                                          |
-| `page.work`         | `/work` and its nav item                            | `on`  | Yes: Work is a real page now (#10), left On while only staging (not indexed) is live, so each Work pull request can be checked there |
-| `page.lab`          | `/lab` and its nav item                             | `on`  | Yes                                                                                                                                  |
-| `page.writing`      | `/writing` and its nav item                         | `on`  | Yes                                                                                                                                  |
-| `page.travel`       | `/travel` and its nav item                          | `on`  | Yes                                                                                                                                  |
-| `page.about`        | `/about` and its nav item                           | `on`  | Yes                                                                                                                                  |
-| `case.hbk-aiana`    | The HBK Aiana case study                            | `off` | No: the case study page does not exist yet (#11)                                                                                     |
-| `case.optty`        | The Optty case study                                | `off` | No: not built yet (#12)                                                                                                              |
-| `case.access-bank`  | The Access Bank case study                          | `off` | No: not built yet (#12)                                                                                                              |
-| `case.foresight`    | The Foresight case study                            | `off` | No: not built yet (#12)                                                                                                              |
-| `feature.assistant` | The Ask Sunkanmi launcher and panel                 | `off` | No: not built yet (#18, #19)                                                                                                         |
-| `feature.passport`  | Passport stamps and the footer indicator            | `off` | No: not built yet (#21)                                                                                                              |
-| `feature.cmdk`      | The ⌘K palette and its hint on the 404              | `off` | No: not built yet (#20)                                                                                                              |
-| `feature.globe3d`   | The 3D travel globe (off: the 2D map and list only) | `off` | No: not built yet (#17)                                                                                                              |
+| Flag                | Controls                                                           | State | In effect now?                                                                                                                       |
+| ------------------- | ------------------------------------------------------------------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `page.home`         | The home page `/`                                                  | `on`  | Locked on: the database refuses any other state or a delete                                                                          |
+| `page.work`         | `/work` and its nav item                                           | `on`  | Yes: Work is a real page now (#10), left On while only staging (not indexed) is live, so each Work pull request can be checked there |
+| `page.lab`          | `/lab` and its nav item                                            | `on`  | Yes                                                                                                                                  |
+| `page.writing`      | `/writing` and its nav item                                        | `on`  | Yes                                                                                                                                  |
+| `page.travel`       | `/travel` and its nav item                                         | `on`  | Yes                                                                                                                                  |
+| `page.about`        | `/about` and its nav item                                          | `on`  | Yes                                                                                                                                  |
+| `case.hbk-aiana`    | The HBK Aiana case study                                           | `off` | No: the case study page does not exist yet (#11)                                                                                     |
+| `case.optty`        | The Optty case study                                               | `off` | No: not built yet (#12)                                                                                                              |
+| `case.access-bank`  | The Access Bank case study                                         | `off` | No: not built yet (#12)                                                                                                              |
+| `case.foresight`    | The Foresight case study                                           | `off` | No: not built yet (#12)                                                                                                              |
+| `case.fastpilot`    | The FastPilot case study, `/lab/fastpilot` (also needs `page.lab`) | `off` | Yes: the page exists (#161). Turn it on only after the film has its described version                                                |
+| `feature.assistant` | The Ask Sunkanmi launcher and panel                                | `off` | No: not built yet (#18, #19)                                                                                                         |
+| `feature.passport`  | Passport stamps and the footer indicator                           | `off` | No: not built yet (#21)                                                                                                              |
+| `feature.cmdk`      | The ⌘K palette and its hint on the 404                             | `off` | No: not built yet (#20)                                                                                                              |
+| `feature.globe3d`   | The 3D travel globe (off: the 2D map and list only)                | `off` | No: not built yet (#17)                                                                                                              |
 
 Lab, Writing, Travel and About are `on` so staging looks complete while they show their "Coming soon" screens. Work is a real page and stays `on` while it is built across several pull requests (#10): only staging is live, and its `robots.txt` disallows indexing (owner decision, 27 Oct 2026). Decide at production launch which stay visible.
 
@@ -82,7 +83,7 @@ If the webhook call is ever lost, the site catches up within an hour by itself. 
 
 ## Adding a flag
 
-A new page or feature gets its flag in the same pull request: a row in `supabase/seed.sql` (seeded `off`), a line in this table, and, for a page, an entry in `src/lib/flags/registry.ts` with `gatePage()` in the page. On the hosted project, add the row once in the Table Editor (the seed only runs on the first push).
+A new page or feature gets its flag in the same pull request: a row in `supabase/seed.sql` (seeded `off`), a line in this table, and, for a page, an entry in `src/lib/flags/registry.ts` with `gatePage()` in the page. The seed only runs on the first push, so for the hosted project add the row in a migration with `on conflict (key) do nothing` (as `fastpilot_case_study` does), or once in the Table Editor.
 
 ## Later: the admin panel
 

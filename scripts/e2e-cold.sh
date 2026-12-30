@@ -18,7 +18,7 @@ for port in 54329 3210; do
   fi
 done
 
-flags=page.work,page.lab,page.writing,page.travel,page.about
+flags=page.work,page.lab,page.writing,page.travel,page.about,case.fastpilot
 rm -rf .next
 FAKE_FLAGS_OFF=$flags node e2e/fixtures/with-fake-supabase.mjs pnpm build || { status=$?; rm -rf .next; exit "$status"; }
 FAKE_FLAGS_OFF=$flags pnpm test:e2e --grep @cold --workers=1 --project=desktop-light --project=small-phone

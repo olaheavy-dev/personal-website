@@ -49,8 +49,8 @@ const all = [access, optty, hbk, mukuru];
 const pagesLive: PageEntry[] = [{ flag: "page.work", href: "/work", label: "Work", status: "live" }];
 const pagesSoon: PageEntry[] = [{ flag: "page.work", href: "/work", label: "Work", status: "coming-soon" }];
 const caseLive: CaseStudyEntry[] = [
-  { slug: "mukuru-case", flag: "case.mukuru-case", stopSlug: "mukuru", status: "live" },
-  { slug: "optty", flag: "case.optty", stopSlug: "optty", status: "planned" },
+  { slug: "mukuru-case", base: "/work", flag: "case.mukuru-case", stopSlug: "mukuru", status: "live" },
+  { slug: "optty", base: "/work", flag: "case.optty", stopSlug: "optty", status: "planned" },
 ];
 const on = (...keys: string[]): FeatureFlags => Object.fromEntries(keys.map((key) => [key, "on" as const]));
 

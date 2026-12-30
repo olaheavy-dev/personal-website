@@ -684,23 +684,21 @@
           <div>
             <b>7 → 9/10</b>
             <p>
-              Agent tasks solved, first try against after fixing its own errors. 5 December 2026, with the
-              model used then.
+              Agent tasks solved, before and after it fixes its own errors. December 2026.
               <a class="src" href="https://github.com/olaheavy-dev/fastpilot#results">See the results</a>
             </p>
           </div>
           <div>
             <b>0.900</b>
             <p>
-              Share of claims backed by a source (1 is all of them). 28 December 2026, the model live since
-              that day, 12 questions asked three times each.
+              Share of claims backed by a source, scored by an AI judge. December 2026.
               <a class="src" href="https://github.com/olaheavy-dev/fastpilot#results">See the comparison</a>
             </p>
           </div>
           <div>
             <b>0 × 5xx</b>
             <p>
-              No server errors with 8 visitors, 2 agent runs and 24 answers being written at once. June 2026.
+              No server errors with 8 simulated visitors at once. June 2026.
               <a class="src" href="https://github.com/olaheavy-dev/fastpilot#results">See the load test</a>
             </p>
           </div>
@@ -883,7 +881,7 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
           </div>
           <div>
             <h3>Read-only</h3>
-            <p>Only a small temporary folder can be written to, and each run's files are removed.</p>
+            <p>Only small temporary folders can be written to, and each run's files are removed.</p>
           </div>
           <div>
             <h3>Hard limits</h3>
@@ -898,8 +896,7 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
           <div>
             <h3>Change the embedding model</h3>
             <p>
-              The first model read only the start of long passages, so part of the library was silently lost.
-              Measured in May 2026.
+              The first model cut off long passages, so some content would be lost. May 2026 library.
               <a
                 class="src"
                 href="https://github.com/olaheavy-dev/fastpilot/blob/main/docs/chunking-strategy.md"
@@ -907,8 +904,8 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
               >
             </p>
             <div class="b">
-              <span>First model (BGE)<b>27.9% cut short</b></span
-              ><i class="w2" style="width: 27.9%"></i>
+              <span>First model (BGE)<b>9.3% cut short</b></span
+              ><i class="w2" style="width: 9.3%"></i>
             </div>
             <div class="b">
               <span>Voyage-4-lite<b>None</b></span
@@ -918,9 +915,7 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
           <div>
             <h3>Add a second look at the results</h3>
             <p>
-              Reranking nearly doubled the score in our own comparison of 12 questions, in May 2026. Routing
-              each question through another model found exact files better, but scored lower overall and took
-              about 34 seconds, so it was left out.
+              A second model reorders the results. It nearly doubled our AI judge's score. May 2026.
               <a
                 class="src"
                 href="https://github.com/olaheavy-dev/fastpilot/blob/main/docs/retrieval-strategy.md"

@@ -15,12 +15,13 @@ const KB = 1024;
 const budgets = [
   { route: "/", file: ".next/server/app/index.html", maxBytes: 600 * KB },
   { route: "/work", file: ".next/server/app/work.html", maxBytes: 600 * KB },
+  { route: "/lab/fastpilot", file: ".next/server/app/lab/fastpilot.html", maxBytes: 600 * KB },
   { route: "/_not-found", file: ".next/server/app/_not-found.html", maxBytes: 600 * KB },
 ];
 
 // Public pages must stay prerendered: the static security policy (decision 0017) and
 // edge caching both depend on it. A page that is removed, renamed or loses its static shell has no .html file here.
-const prerendered = ["/", "/work", "/lab", "/writing", "/travel", "/about"];
+const prerendered = ["/", "/work", "/lab", "/writing", "/travel", "/about", "/lab/fastpilot"];
 
 const gz = (buffer) => gzipSync(buffer, { level: 9 }).length;
 let failed = false;
@@ -29,6 +30,16 @@ for (const route of prerendered) {
   const file = `.next/server/app/${route === "/" ? "index" : route.slice(1)}.html`;
   if (!existsSync(file)) {
     console.error(`budget FAIL ${route}: ${file} is missing, so the page is no longer prerendered.`);
+    failed = true;
+    continue;
+  }
+  // A page whose flag was off during the build is prerendered as the 404. Measuring that says
+  // nothing about the page. Usual cause locally: an old flag answer in .next/cache/fetch-cache.
+  const { status } = JSON.parse(readFileSync(file.replace(/\.html$/, ".meta"), "utf8"));
+  if (status === 404) {
+    console.error(
+      `budget FAIL ${route}: built as the 404 page (flag off). Remove .next/cache/fetch-cache and rebuild.`,
+    );
     failed = true;
   }
 }

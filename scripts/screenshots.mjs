@@ -12,7 +12,7 @@ import { startFakeSupabase } from "../e2e/fixtures/fake-supabase.mjs";
 
 const routes = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["/", "/work", "/lab", "/writing", "/travel", "/about", "/this-page-does-not-exist"];
+  : ["/", "/work", "/lab", "/writing", "/travel", "/about", "/lab/fastpilot", "/this-page-does-not-exist"];
 const widths = [
   { name: "360", width: 360, height: 740 },
   { name: "768", width: 768, height: 1024 },

@@ -67,6 +67,7 @@ test.describe("lab strip", () => {
     ]);
     expect(await hrefs("FastPilot")).toEqual([
       ["GitHub (FastPilot, opens in a new tab)", "https://github.com/olaheavy-dev/fastpilot"],
+      ["Try it (FastPilot, opens in a new tab)", "https://fastpilot.olaheavy.dev"],
       [
         "Demo video (FastPilot, opens in a new tab)",
         "https://www.loom.com/share/a1d6bf3ee7c54e5c93de4ac8c280992f",
@@ -163,6 +164,7 @@ test.describe("lab strip", () => {
     for (const expected of [
       ...order,
       "https://github.com/olaheavy-dev/fastpilot",
+      "https://fastpilot.olaheavy.dev",
       "https://www.loom.com/share/a1d6bf3ee7c54e5c93de4ac8c280992f",
       "https://github.com/olaheavy-dev/fastpilot",
       "https://github.com/olaheavy-dev/homescout-platform",
@@ -249,9 +251,9 @@ test.describe("lab strip without JavaScript", () => {
       "HomeScout",
     ]);
     await expect(strip(page).getByText("In progress")).toHaveCount(1);
-    await expect(strip(page).getByRole("link", { name: /Try it/ })).toHaveAttribute(
-      "href",
-      "https://foresight.olaheavy.dev",
-    );
+    const tryIt = strip(page).getByRole("link", { name: /Try it/ });
+    await expect(tryIt).toHaveCount(2);
+    await expect(tryIt.nth(0)).toHaveAttribute("href", "https://foresight.olaheavy.dev");
+    await expect(tryIt.nth(1)).toHaveAttribute("href", "https://fastpilot.olaheavy.dev");
   });
 });

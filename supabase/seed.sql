@@ -35,6 +35,7 @@ insert into public.feature_flags (key, state) values
   ('case.optty', 'off'),
   ('case.access-bank', 'off'),
   ('case.foresight', 'off'),
+  ('case.fastpilot', 'off'),
   ('feature.assistant', 'off'),
   ('feature.passport', 'off'),
   ('feature.cmdk', 'off'),
@@ -102,14 +103,14 @@ cross join (values
 where c.slug in ('hbk-aiana', 'optty', 'access-bank', 'foresight')
 on conflict (case_study_id, anchor) do update set position = excluded.position, title = excluded.title;
 
--- Lab: Foresight (live URL), FastPilot (no live demo link), HomeScout and SabiTutor (in progress).
+-- Lab: Foresight and FastPilot (live URLs), HomeScout and SabiTutor (in progress).
 insert into public.lab_projects
   (slug, name, in_progress, repo_url, live_url, video_url, case_study_id, links_checked_on, position, status)
 values
   ('foresight', 'Foresight', false, 'https://github.com/olaheavy-dev/Foresight', 'https://foresight.olaheavy.dev', null,
     (select id from public.case_studies where slug = 'foresight'), date '2026-10-25', 1, 'published'),
-  ('fastpilot', 'FastPilot', false, 'https://github.com/olaheavy-dev/fastpilot', null, 'https://www.loom.com/share/a1d6bf3ee7c54e5c93de4ac8c280992f',
-    null, date '2026-10-25', 2, 'published'),
+  ('fastpilot', 'FastPilot', false, 'https://github.com/olaheavy-dev/fastpilot', 'https://fastpilot.olaheavy.dev', 'https://www.loom.com/share/a1d6bf3ee7c54e5c93de4ac8c280992f',
+    null, date '2026-12-30', 2, 'published'),
   ('homescout', 'HomeScout', true, 'https://github.com/olaheavy-dev/homescout-platform', null, null,
     null, date '2026-10-25', 3, 'published'),
   ('sabitutor', 'SabiTutor', true, null, null, null,

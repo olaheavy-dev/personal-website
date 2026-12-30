@@ -1,4 +1,13 @@
-import { pageRegistry, visiblePageHref, visiblePages } from "./registry";
+import type { FeatureFlags } from "@/lib/db/types";
+import {
+  caseStudyHref,
+  caseStudyRegistry,
+  pageRegistry,
+  visibleCaseStudies,
+  visiblePageHref,
+  visiblePages,
+  type CaseStudyEntry,
+} from "./registry";
 import { getViewer, isFlagVisible, isVisible } from "./visibility";
 
 describe("isVisible", () => {
@@ -94,5 +103,59 @@ describe("visiblePageHref", () => {
     expect(pageRegistry.every((page) => page.status === "coming-soon" || page.status === "live")).toBe(true);
     expect(visiblePageHref("/work", { "page.work": "on" }, "public")).toBe("/work");
     expect(visiblePageHref("/lab", { "page.lab": "on" }, "public", [])).toBeNull();
+  });
+});
+
+describe("case studies", () => {
+  const lab: CaseStudyEntry = {
+    slug: "fastpilot",
+    flag: "case.fastpilot",
+    stopSlug: null,
+    base: "/lab",
+    status: "live",
+  };
+  const work: CaseStudyEntry = {
+    slug: "optty",
+    flag: "case.optty",
+    stopSlug: "optty",
+    base: "/work",
+    status: "live",
+  };
+
+  it("links a Lab case study only while both the Lab and its own flag are on", () => {
+    const href = (flags: FeatureFlags) => caseStudyHref(lab, flags, "public");
+    expect(href({ "page.lab": "on", "case.fastpilot": "on" })).toBe("/lab/fastpilot");
+    expect(href({ "page.lab": "off", "case.fastpilot": "on" })).toBeNull();
+    expect(href({ "page.lab": "on", "case.fastpilot": "off" })).toBeNull();
+    expect(href({ "page.lab": "off", "case.fastpilot": "off" })).toBeNull();
+    expect(href({ "page.lab": "on", "case.fastpilot": "preview" })).toBeNull();
+    expect(href({ "page.lab": "on" })).toBeNull();
+  });
+
+  it("keeps a Work case study on its own flag alone", () => {
+    expect(caseStudyHref(work, { "case.optty": "on" }, "public")).toBe("/work/optty");
+  });
+
+  it("never links a planned case study", () => {
+    const flags = { "page.lab": "on", "case.fastpilot": "on" } as const;
+    expect(caseStudyHref({ ...lab, status: "planned" }, flags, "public")).toBeNull();
+  });
+
+  it("lists the addresses a viewer can open, in registry order", () => {
+    const flags = { "page.lab": "on", "case.fastpilot": "on", "case.optty": "on" } as const;
+    expect(visibleCaseStudies(flags, "public", [work, lab])).toEqual(["/work/optty", "/lab/fastpilot"]);
+    expect(visibleCaseStudies({ ...flags, "page.lab": "off" }, "public", [work, lab])).toEqual([
+      "/work/optty",
+    ]);
+  });
+
+  it("registers FastPilot in the Lab, with every other case study still under Work", () => {
+    expect(caseStudyRegistry.map((entry) => `${entry.base}/${entry.slug}`)).toEqual([
+      "/work/hbk-aiana",
+      "/work/optty",
+      "/work/access-bank",
+      "/work/foresight",
+      "/lab/fastpilot",
+    ]);
   });
 });

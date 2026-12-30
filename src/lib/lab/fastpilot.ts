@@ -111,12 +111,12 @@ export const fastpilotStudy = {
     },
     {
       value: "0.900",
-      text: "Share of claims backed by a source (1 is all of them). 28 December 2026, the model live since that day, 12 questions asked three times each.",
+      text: "Share of claims backed by a source, as scored by an AI judge (1 is all of them). 28 December 2026, the model live since that day, 12 questions asked three times each.",
       source: { label: "See the comparison", url: `${repo}#results`, page: readme },
     },
     {
       value: "0 × 5xx",
-      text: "No server errors with 8 visitors, 2 agent runs and 24 answers being written at once. June 2026.",
+      text: "No server errors with 8 simulated visitors at once, each asking 3 questions, beside 2 agent runs. June 2026.",
       source: { label: "See the load test", url: `${repo}#results`, page: readme },
     },
   ],
@@ -199,7 +199,7 @@ export const fastpilotStudy = {
       { title: "No keys", text: "The keys for the models and the database stay in the backend." },
       {
         title: "Read-only",
-        text: "Only a small temporary folder can be written to, and each run's files are removed.",
+        text: "Only small temporary folders can be written to, and each run's files are removed.",
       },
       {
         title: "Hard limits",
@@ -212,20 +212,20 @@ export const fastpilotStudy = {
   decisions: [
     {
       title: "Change the embedding model",
-      text: "The first model read only the start of long passages, so part of the library was silently lost. Measured in May 2026.",
+      text: "The first model read only the start of long passages, so part of the library would be silently lost. Both models compared on the same passages, May 2026.",
       source: {
         label: "See the measurements",
         url: doc("docs/chunking-strategy.md"),
         page: "FastPilot chunking strategy",
       },
       bars: [
-        { label: "First model (BGE)", value: "27.9% cut short", share: 27.9, chosen: false },
+        { label: "First model (BGE)", value: "9.3% cut short", share: 9.3, chosen: false },
         { label: "Voyage-4-lite", value: "None", share: 0, chosen: true },
       ],
     },
     {
       title: "Add a second look at the results",
-      text: "Reranking nearly doubled the score in our own comparison of 12 questions, in May 2026. Routing each question through another model found exact files better, but scored lower overall and took about 34 seconds, so it was left out.",
+      text: "Reranking nearly doubled the score an AI judge gave in our own comparison of 12 questions, in May 2026. Routing each question through another model found exact files better, but scored lower overall and took about 34 seconds, so it was left out.",
       source: {
         label: "See the comparison",
         url: doc("docs/retrieval-strategy.md"),

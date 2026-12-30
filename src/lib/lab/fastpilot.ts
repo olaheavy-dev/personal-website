@@ -106,17 +106,17 @@ export const fastpilotStudy = {
   figures: [
     {
       value: "7 → 9/10",
-      text: "Agent tasks solved, first try against after fixing its own errors. 5 December 2026, with the model used then.",
+      text: "Agent tasks solved, before and after it fixes its own errors. December 2026.",
       source: { label: "See the results", url: `${repo}#results`, page: readme },
     },
     {
       value: "0.900",
-      text: "Share of claims backed by a source, as scored by an AI judge (1 is all of them). 28 December 2026, the model live since that day, 12 questions asked three times each.",
+      text: "Share of claims backed by a source, scored by an AI judge. December 2026.",
       source: { label: "See the comparison", url: `${repo}#results`, page: readme },
     },
     {
       value: "0 × 5xx",
-      text: "No server errors with 8 simulated visitors at once, each asking 3 questions, beside 2 agent runs. June 2026.",
+      text: "No server errors with 8 simulated visitors at once. June 2026.",
       source: { label: "See the load test", url: `${repo}#results`, page: readme },
     },
   ],
@@ -212,7 +212,7 @@ export const fastpilotStudy = {
   decisions: [
     {
       title: "Change the embedding model",
-      text: "The first model read only the start of long passages, so part of the library would be silently lost. Both models compared on the same passages, May 2026.",
+      text: "The first model cut off long passages, so some content would be lost. May 2026 library.",
       source: {
         label: "See the measurements",
         url: doc("docs/chunking-strategy.md"),
@@ -225,7 +225,7 @@ export const fastpilotStudy = {
     },
     {
       title: "Add a second look at the results",
-      text: "Reranking nearly doubled the score an AI judge gave in our own comparison of 12 questions, in May 2026. Routing each question through another model found exact files better, but scored lower overall and took about 34 seconds, so it was left out.",
+      text: "A second model reorders the results. It nearly doubled our AI judge's score. May 2026.",
       source: {
         label: "See the comparison",
         url: doc("docs/retrieval-strategy.md"),

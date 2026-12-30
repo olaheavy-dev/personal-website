@@ -22,13 +22,18 @@ describe("the FastPilot case study's words", () => {
   // here is a decision: check it against the source first, then change both.
   it("keeps the approved words beside each figure", () => {
     expect(study.figures.map(({ value, text }) => `${value}: ${text}`)).toEqual([
-      "7 → 9/10: Agent tasks solved, first try against after fixing its own errors. 5 December 2026, with the model used then.",
-      "0.900: Share of claims backed by a source, as scored by an AI judge (1 is all of them). 28 December 2026, the model live since that day, 12 questions asked three times each.",
-      "0 × 5xx: No server errors with 8 simulated visitors at once, each asking 3 questions, beside 2 agent runs. June 2026.",
+      "7 → 9/10: Agent tasks solved, before and after it fixes its own errors. December 2026.",
+      "0.900: Share of claims backed by a source, scored by an AI judge. December 2026.",
+      "0 × 5xx: No server errors with 8 simulated visitors at once. June 2026.",
     ]);
-    expect(
-      study.decisions.flatMap(({ bars }) => bars.map(({ label, value }) => `${label}: ${value}`)),
-    ).toEqual([
+    expect(study.decisions.map(({ text }) => text)).toEqual([
+      "The first model cut off long passages, so some content would be lost. May 2026 library.",
+      "A second model reorders the results. It nearly doubled our AI judge's score. May 2026.",
+    ]);
+    const bars = study.decisions.flatMap((decision) =>
+      decision.bars.map((bar) => `${bar.label}: ${bar.value}`),
+    );
+    expect(bars).toEqual([
       "First model (BGE): 9.3% cut short",
       "Voyage-4-lite: None",
       "Search only: 22 points",

@@ -19,16 +19,16 @@
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
-    "@remotion/cli": "4.0.547",
-    "@remotion/three": "4.0.547",
+    "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.547",
-    "three": "0.187.0"
+    "remotion": "4.0.551",
+    "three": "0.188.0"
   },
   "devDependencies": {
-    "@types/node": "24.19.4",
-    "@types/react": "19.3.3",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }

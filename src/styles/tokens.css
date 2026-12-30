@@ -144,6 +144,7 @@
   --color-code-output: var(--teal-300);
   --color-code-highlight: rgb(31 165 154 / 0.2);
   --color-code-border: var(--ink-600);
+  --shadow-focus-code: inset 0 0 0 2px var(--color-code-keyword);
 
   /* Overlays */
   --color-surface-overlay: rgb(20 20 24 / 0.45);

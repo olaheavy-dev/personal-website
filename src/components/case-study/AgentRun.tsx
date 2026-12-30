@@ -34,12 +34,13 @@ export function AgentRun() {
             <li className={`${stepClass} border-teal bg-teal-soft font-semibold`}>{run.result}</li>
           </ol>
         </div>
-        {/* The code can be wider than the box, so the keyboard must be able to scroll it. */}
+        {/* The code can be wider than the box, so the keyboard must be able to scroll it.
+            Its focus ring is drawn inside, because the rounded frame would cut it off. */}
         <div
           role="region"
           aria-label={run.codeLabel}
           tabIndex={0}
-          className="min-w-0 overflow-x-auto bg-code-bg p-5 font-mono text-sm leading-relaxed text-code-text"
+          className="min-w-0 overflow-x-auto bg-code-bg p-5 font-mono text-sm leading-relaxed text-code-text [--shadow-focus:var(--shadow-focus-code)]"
         >
           <pre className="w-max min-w-full">
             <code>

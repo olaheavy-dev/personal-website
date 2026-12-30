@@ -96,9 +96,10 @@ test.describe("case study page", () => {
   });
 
   test("plays the film in place, and stops its sound when the visitor follows a link", async ({ page }) => {
-    await page.goto(path);
     const requested: string[] = [];
     page.on("request", (request) => requested.push(new URL(request.url()).pathname));
+    await page.goto(path, { waitUntil: "networkidle" });
+    expect(requested).toContain("/media/fastpilot/poster.jpg");
     expect(requested).not.toContain(film);
     await page.getByRole("link", { name: playName }).click();
     const video = page.locator("video");
@@ -113,6 +114,29 @@ test.describe("case study page", () => {
       .click();
     await expect(page).toHaveURL(/\/$/);
     expect(await handle!.evaluate((el) => (el as HTMLVideoElement).paused)).toBe(true);
+  });
+
+  test("does not move a visitor who reads on when the film breaks", async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole("link", { name: playName }).click();
+    await page
+      .getByRole("heading", { level: 2, name: "Two decisions the numbers made" })
+      .scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => window.scrollY);
+    expect(before).toBeGreaterThan(1000);
+    // The film still has the focus here: scrolling does not move it.
+    await page.locator("video").dispatchEvent("error");
+    await expect(page.getByRole("main").getByRole("alert")).toBeAttached();
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
+  });
+
+  test("draws the code's focus ring inside its box, where the rounded frame cannot cut it off", async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const code = page.getByRole("region", { name: "The Agent's code and its output" });
+    await code.focus();
+    await expect(code).toHaveCSS("box-shadow", /inset/);
   });
 
   test("says so when the film cannot load", async ({ page }) => {

@@ -37,8 +37,10 @@ export function FilmPlayer({ src, poster, title, notesHref }: FilmPlayerProps) {
   };
 
   const fail = () => {
+    // The focus moves only if the film had it, and never scrolls: the visitor may be reading on.
+    const hadFocus = document.activeElement === video.current;
     flushSync(() => setState("failed"));
-    link.current?.focus();
+    if (hadFocus) link.current?.focus({ preventScroll: true });
   };
 
   if (state === "playing") {

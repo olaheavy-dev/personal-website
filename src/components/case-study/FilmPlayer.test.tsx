@@ -82,6 +82,20 @@ describe("FilmPlayer", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("leaves a visitor who has moved on where they are when the film breaks", async () => {
+    render(
+      <>
+        <FilmPlayer {...props} />
+        <button>Elsewhere</button>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("link", { name: playName }));
+    screen.getByRole("button", { name: "Elsewhere" }).focus();
+    fireEvent.error(film()!);
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Elsewhere" })).toHaveFocus();
+  });
+
   it("pauses when its page is hidden, and does not start by itself when the page returns", async () => {
     const page = (mode: "visible" | "hidden") => (
       <Activity mode={mode}>

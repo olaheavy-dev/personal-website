@@ -873,17 +873,15 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
             },
           );
           mm.add("(prefers-reduced-motion:no-preference)", () => {
-            gsap.utils
-              .toArray("section>h2,.run,.gates,.two>div")
-              .forEach((e) =>
-                gsap.from(e, {
-                  autoAlpha: 0,
-                  y: 18,
-                  duration: 0.5,
-                  ease: "power2.out",
-                  scrollTrigger: { trigger: e, start: "top 88%" },
-                }),
-              );
+            gsap.utils.toArray("section>h2,.run,.gates,.two>div").forEach((e) =>
+              gsap.from(e, {
+                autoAlpha: 0,
+                y: 18,
+                duration: 0.5,
+                ease: "power2.out",
+                scrollTrigger: { trigger: e, start: "top 88%" },
+              }),
+            );
           });
           document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
         }

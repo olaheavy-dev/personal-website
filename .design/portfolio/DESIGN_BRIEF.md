@@ -48,7 +48,7 @@ Every number on the site carries a source (public link, repo link, or "own measu
 
 1. **Proof over polish.** Every claim is backed by something a visitor can inspect: a sourced metric, a diagram, a live link, a citation. When a section has to choose between another animation and another piece of evidence, evidence wins.
 2. **Warm, not cute.** Personality through a real person (illustrated self, voice, journey, travel) and a few crafted moments, never through clutter. Three delights, each excellent; nothing blocks reading or navigation.
-3. **Fast is the first impression.** The site is itself a production artefact. No intro loaders, no scroll-jacking, content in under a second, heavy experiences (globe, assistant) loaded only on intent.
+3. **Fast is the first impression.** The site is itself a production artefact. No intro loaders, no scroll-jacking (one exception, the owner's choice on 30 Dec 2026: the pinned scroll story on `/lab/fastpilot`), content in under a second, heavy experiences (globe, assistant) loaded only on intent.
 
 ## Aesthetic Direction
 
@@ -67,7 +67,7 @@ Greenfield: the repository contains only `README.md` and `supporting-documents/`
 - **Framework:** Next.js (App Router, TypeScript), Docker image deployed via SoloForge (GitHub Actions → GHCR → Watchtower → Caddy behind Cloudflare) at **olaheavy.dev**.
 - **Data/Auth/Storage:** hosted Supabase (Postgres + pgvector, Auth, Storage with image transforms).
 - **Infra conventions to respect:** `.env.example` only in repo; immutable `sha-<commit>` image tags + `main`; no public host ports; health endpoint for the App Registry; secrets server-side (`/home/apps/<app>/.env`).
-- **Assets available:** company logos (`supporting-documents/logo/`: HBK, Deimos, Optty, Mukuru, uLesson, Stanbic, Access, Galooli), two portrait photos (studio, grey background), Foresight GIF + 9 screenshots, FastPilot 4 screenshots + Loom, HomeScout concept images (AI-generated, so they must be captioned).
+- **Assets available:** company logos (`supporting-documents/logo/`: HBK, Deimos, Optty, Mukuru, uLesson, Stanbic, Access, Galooli), two portrait photos (studio, grey background), Foresight GIF + 9 screenshots, FastPilot 4 screenshots + the 58 second film, HomeScout concept images (AI-generated, so they must be captioned).
 
 ## Information Scope (pages)
 
@@ -169,5 +169,5 @@ Each page is wrapped in a feature flag (on / off / owner-preview). Detailed stru
 
 - Travel photos and trip stories: supplied via admin after launch of the Travel page (seeded countries: Nigeria (home), United Kingdom, Albania; the owner moved to the UK in 2024 with HBK).
 - Illustrated avatar production (illustrator or image model) from `Andela_Profile.jpeg` and `GeneralProfilepic.jpeg`; poses: wave (hero), thinking (assistant loading), pointing (CTA), travelling (globe), lost (404).
-- FastPilot demo is down (Railway 404). Redeploy via SoloForge or link the Loom until then.
+- FastPilot is live at https://fastpilot.olaheavy.dev (checked 30 Dec 2026).
 - Hashnode publication host/handle needed for the integration.

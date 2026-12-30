@@ -10,6 +10,9 @@ const NOT_SOURCES = new Set([
   "https://github.com/olaheavy-dev/fastpilot",
   "https://github.com/olaheavy-dev/Foresight",
   "https://hashnode.com/",
+  // The film's music credit: its page and its licence, not claims.
+  "https://incompetech.com/music/royalty-free/",
+  "https://creativecommons.org/licenses/by/4.0/",
   "https://www.linkedin.com/",
   "https://x.com/",
   "https://caddyserver.com/docs/caddyfile/directives/reverse_proxy",

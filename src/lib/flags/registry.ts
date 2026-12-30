@@ -58,7 +58,7 @@ export type CaseStudyEntry = {
 
 /**
  * The site's case studies (information architecture, "Case study" pages). Like `pageRegistry`,
- * one list for every place that links to a case study. None has shipped, so all are planned.
+ * one list for every place that links to a case study. Only FastPilot's has shipped.
  */
 export const caseStudyRegistry: readonly CaseStudyEntry[] = [
   { slug: "hbk-aiana", base: "/work", flag: "case.hbk-aiana", stopSlug: "hbk", status: "planned" },
@@ -71,7 +71,7 @@ export const caseStudyRegistry: readonly CaseStudyEntry[] = [
     status: "planned",
   },
   { slug: "foresight", base: "/work", flag: "case.foresight", stopSlug: null, status: "planned" },
-  { slug: "fastpilot", base: "/lab", flag: "case.fastpilot", stopSlug: null, status: "planned" },
+  { slug: "fastpilot", base: "/lab", flag: "case.fastpilot", stopSlug: null, status: "live" },
 ];
 
 /**

@@ -7,7 +7,7 @@ const live: CaseStudyEntry[] = caseStudyRegistry.map((entry) => ({ ...entry, sta
 const everythingOn = Object.fromEntries(caseStudyRegistry.map((entry) => [entry.flag, "on" as const]));
 
 describe("caseStudyRegistry", () => {
-  it("lists the five case studies, all planned, each with a case.* flag", () => {
+  it("lists the five case studies, only FastPilot's live, each with a case.* flag", () => {
     expect(caseStudyRegistry.map((entry) => entry.slug)).toEqual([
       "hbk-aiana",
       "optty",
@@ -15,7 +15,9 @@ describe("caseStudyRegistry", () => {
       "foresight",
       "fastpilot",
     ]);
-    expect(caseStudyRegistry.every((entry) => entry.status === "planned")).toBe(true);
+    expect(caseStudyRegistry.filter((entry) => entry.status === "live").map((entry) => entry.slug)).toEqual([
+      "fastpilot",
+    ]);
     expect(caseStudyRegistry.every((entry) => entry.flag === `case.${entry.slug}`)).toBe(true);
   });
 });

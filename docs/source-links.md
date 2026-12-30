@@ -6,7 +6,7 @@ Every external source the site shows must stay valid (claims policy, decision 00
 
 `.github/workflows/source-links.yml` runs `scripts/check-source-links.mjs` on Mondays at 07:23 UTC, and on demand (Actions tab, "Source links", Run workflow).
 
-1. Reads the published sources from the hosted database with the publishable key, as the site does: outcome links, each stop's detail sources, and Lab project links. The HBK release notes link, which lives in code, comes from `STATIC_SOURCES` in the script. A test fails if a new hard-coded source URL appears in `src` without being listed there.
+1. Reads the published sources from the hosted database with the publishable key, as the site does: outcome links, each stop's detail sources, and Lab project links. The links that live in code (the HBK release notes, and the documents that FastPilot's case study cites) come from `STATIC_SOURCES` in the script. A test fails if a new hard-coded source URL appears in `src` without being listed there.
 2. Requests each URL: one at a time, at least 2 seconds between requests to one host, three attempts (2 s then 8 s backoff, `Retry-After` honoured up to 30 s), with an honest user agent that names this repository.
 3. Looks for the stored phrase of each claim source that has one (see below).
 4. Saves claim sources (not Lab links) to the Internet Archive when no archive copy is stored and no snapshot newer than 180 days exists. Saves are 25 seconds apart, at most 10 a run. A failed save is listed, never counted as broken.

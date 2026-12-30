@@ -25,6 +25,12 @@
 
 @layer components {
   /* Hero dot-grid atmosphere: architectural transit texture built with CSS only (zero image bytes). */
+  /* The dotted paper behind a case study's diagram. */
+  .story-map {
+    background-image: radial-gradient(var(--color-border-primary) 1px, transparent 1.25px);
+    background-size: var(--hero-grid-spacing) var(--hero-grid-spacing);
+  }
+
   .hero-atmosphere {
     position: relative;
     isolation: isolate;

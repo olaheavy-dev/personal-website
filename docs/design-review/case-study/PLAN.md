@@ -12,7 +12,7 @@
 
 ```mermaid
 flowchart LR
-  A["PR 1: the page, still<br/>Tasks 1 to 4"] --> B["PR 2: the scroll story<br/>Task 5, GSAP"] --> C["Owner turns on<br/>case.fastpilot"]
+  A["PR 1: the page, still<br/>Tasks 1 to 4"] --> B["PR 2: the scroll story<br/>Task 5, GSAP"] --> F["Described version<br/>of the film"] --> C["Owner turns on<br/>case.fastpilot"]
   A -. "agent merges" .-> A
   B -. "owner merges: new package" .-> B
 ```
@@ -120,5 +120,6 @@ The film stays out of `<video>` in the HTML on purpose: `scripts/check-budget.mj
 
 ## After both
 
+- **Before the flag is turned on:** a described version of the film (WCAG 2.2 AA, 1.2.5), with the same voice, that pauses the picture to say what it shows. The page then offers both versions. It needs its own short plan.
 - The owner turns on `page.lab` and `case.fastpilot` when the website launches.
 - **Noticed, not in this plan:** Home shows FastPilot's June figure, 0.992, and "~210 tests"; both are out of date. Foresight's case study still has a `/work/` address, although #175 moves case studies to Lab.

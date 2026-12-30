@@ -18,13 +18,16 @@ The page needed the finished 58 second film. Checking v3 against FastPilot as it
 
 ## The owner's decisions (30 Dec 2026)
 
-| Decision | Answer                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------- |
-| Film     | "Top, plus a real run (Recommended)" (over "Top, film only" and "Own section lower down") |
-| Motion   | "GSAP scroll story" (over "Gentle fades, no GSAP (Recommended)")                          |
-| Page     | "Approve it (Recommended)" (over "Approve, add the menu" and "Change something first")    |
-| Package  | "Approve for this page (Recommended)" (over "Scroll story without GSAP")                  |
-| Label    | No AI label on the film (29 Dec 2026)                                                     |
+| Decision         | Answer                                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Film             | "Top, plus a real run (Recommended)" (over "Top, film only" and "Own section lower down")                                                                                                                                                               |
+| Motion           | "GSAP scroll story" (over "Gentle fades, no GSAP (Recommended)")                                                                                                                                                                                        |
+| Page             | "Approve it (Recommended)" (over "Approve, add the menu" and "Change something first")                                                                                                                                                                  |
+| Package          | "Approve for this page (Recommended)" (over "Scroll story without GSAP")                                                                                                                                                                                |
+| Label            | No AI label on the film (29 Dec 2026)                                                                                                                                                                                                                   |
+| Wording and plan | "Approve both (Recommended)", after the corrections below                                                                                                                                                                                               |
+| Described film   | "Before it goes public (Recommended)" (over "Before any building" and "Written description only"): the page is built with a full written description; a described version of the film is made before `case.fastpilot` is turned on (WCAG 2.2 AA, 1.2.5) |
+| Building         | "I build, one review (Recommended)" (over "A new agent per task")                                                                                                                                                                                       |
 
 ## Goals
 

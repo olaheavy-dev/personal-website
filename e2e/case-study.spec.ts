@@ -23,7 +23,27 @@ const steps = [
 ];
 const playName = "Play the film, 58 seconds, with sound";
 
+const remote = Boolean(process.env.E2E_BASE_URL);
+
+/** The flags of a live site decide whether the page shows. Hidden, it answers 404: nothing to test. */
+function onlyWhileShown() {
+  test.beforeEach(async ({ request }) => {
+    if (!remote) return;
+    test.skip((await request.get(path)).status() === 404, "the live site hides this page");
+  });
+}
+
+test("a live site lists the page in its site map only while it shows it", async ({ request }) => {
+  test.skip(!remote, "e2e/flags.spec.ts tests both cases locally");
+  const status = (await request.get(path)).status();
+  expect([200, 404]).toContain(status);
+  const listed = (await (await request.get("/sitemap.xml")).text()).includes(`${path}</loc>`);
+  expect(listed).toBe(status === 200);
+});
+
 test.describe("case study page", () => {
+  onlyWhileShown();
+
   test("answers 200 with its title, description, canonical link and one h1", async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
@@ -149,6 +169,7 @@ test.describe("case study page", () => {
 });
 
 test.describe("without JavaScript", () => {
+  onlyWhileShown();
   test.use({ javaScriptEnabled: false });
 
   test("the whole page can be read and the film can be reached", async ({ page }) => {

@@ -141,6 +141,27 @@
       .src {
         white-space: nowrap;
       }
+      .skip {
+        display: none;
+      }
+      .pinned .skip {
+        display: inline-block;
+        padding: 12px 0;
+      }
+      .words {
+        max-width: 68ch;
+      }
+      .words summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-weight: 600;
+      }
+      .words li + li {
+        margin-top: 16px;
+      }
+      .words p {
+        margin: 0 0 4px;
+      }
       .note {
         background: var(--lils);
         color: var(--ink);
@@ -579,6 +600,83 @@
         >), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed with
         speech.
       </p>
+      <details class="words">
+        <summary>Read the film: what it says and shows</summary>
+        <ol>
+          <li>
+            <p>"Your app needs to accept large file uploads. Simple question. Scattered answer."</p>
+            <p>
+              <b>On screen:</b> A small robot pilot asks "How do I handle large uploads?" Browser tabs pile up
+              around it: two official docs pages and several GitHub threads.
+            </p>
+          </li>
+          <li>
+            <p>
+              "One docs page shows how to receive the file. Another shows how to limit its size. And saving it
+              piece by piece? That's in a GitHub discussion."
+            </p>
+            <p>
+              <b>On screen:</b> The pilot flies between three floating islands and takes one piece from each:
+              <code>UploadFile</code> from the page Request Files, <code>max_body_size</code> from Request
+              Body Limits, and <code>copyfileobj</code> from GitHub discussion 8209.
+            </p>
+          </li>
+          <li>
+            <p>
+              "FastPilot puts the docs, example code and GitHub threads into one library, and searches it two
+              ways: by meaning and by keyword."
+            </p>
+            <p>
+              <b>On screen:</b> Rows of pages stand in three groups: official docs, example code and GitHub
+              threads. Two signs light up: "By meaning" and "By keyword".
+            </p>
+          </li>
+          <li>
+            <p>
+              "Ask once, and one answer brings the pieces together. The sources sit underneath, so you can
+              check it."
+            </p>
+            <p>
+              <b>On screen:</b> A page called "One answer" fills with the three pieces, marked [1], [2] and
+              [5]. Their sources appear below it.
+            </p>
+          </li>
+          <li>
+            <p>
+              "Agent mode writes an example and runs it. If something breaks, it reads the error and tries
+              again."
+            </p>
+            <p>
+              <b>On screen:</b> The steps Plan, Retrieve, Write, Run and Fix light up beside the code. The
+              first run ends with <code>exit 1</code> and <code>UnboundLocalError</code>. The line
+              <code>nonlocal received_bytes</code> is added, and the next run ends with <code>exit 0</code>,
+              Valid: 200 and Oversized: 413.
+            </p>
+          </li>
+          <li>
+            <p>"That code runs sealed in: no network, no keys, and a clean-up after every run."</p>
+            <p>
+              <b>On screen:</b> The code sits in a glass box. Signs that say "Network" and "Keys" stay
+              outside, and the box is swept clean.
+            </p>
+          </li>
+          <li>
+            <p>"One click sends it to the Playground. Change it, run it, and see what happens."</p>
+            <p>
+              <b>On screen:</b> A recording of the real Playground, partly sped up. The limit is changed to 10
+              bytes. The new run shows Valid: 200, then Oversized: 413 with "Maximum upload size is 10 bytes".
+            </p>
+          </li>
+          <li>
+            <p>"FastPilot. Learn FastAPI, fast."</p>
+            <p>
+              <b>On screen:</b> The tabs stack into one pile beside the name FastPilot and the address
+              fastpilot.olaheavy.dev.
+            </p>
+          </li>
+        </ol>
+        <p>Music plays under the voice.</p>
+      </details>
 
       <section>
         <h2>What the tests say</h2>
@@ -654,9 +752,10 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
 
       <section>
         <h2>Follow one question through the system</h2>
-        <a class="src" href="#contained">Skip the story</a>
-        <p>Scroll to see what happens after someone asks how to handle a large file upload.</p>
+
+        <p>What happens after someone asks how to handle a large file upload.</p>
         <div class="story">
+          <a class="skip" href="#contained">Skip the story</a>
           <div class="stage">
             <div class="steps">
               <div class="bar"><i></i><i></i><i></i><i></i><i></i></div>
@@ -680,9 +779,9 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
               <div class="step">
                 <h3>It answers with sources</h3>
                 <p>
-                  The model writes from those ten passages. Its three main parts came from two docs pages and
-                  a GitHub discussion, marked [1], [2] and [5]. If the model fails before its first word,
-                  another company's model takes over.
+                  The model writes from those ten passages. This answer's three main parts came from two docs
+                  pages and a GitHub discussion, marked [1], [2] and [5]. If the model fails before its first
+                  word, another company's model takes over.
                 </p>
               </div>
               <div class="step">
@@ -878,7 +977,7 @@ Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}</pre>
                   nodes.filter((n) => n.dataset.n > 0),
                   "text",
                 ),
-                { opacity: 0.75 },
+                { opacity: 0.85 },
               );
               gsap.set(steps, { yPercent: -50 });
               gsap.set(steps[0], { opacity: 1 });

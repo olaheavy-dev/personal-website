@@ -54,8 +54,14 @@ const all = [galooli, mukuru, hbk, optty, accessBank, ulesson, stanbic];
 
 const on = (...keys: string[]): FeatureFlags => Object.fromEntries(keys.map((key) => [key, "on" as const]));
 const caseLive: CaseStudyEntry[] = [
-  { slug: "optty", flag: "case.optty", stopSlug: "optty", status: "live" },
-  { slug: "access-bank", flag: "case.access-bank", stopSlug: "access-bank", status: "planned" },
+  { slug: "optty", base: "/work", flag: "case.optty", stopSlug: "optty", status: "live" },
+  {
+    slug: "access-bank",
+    base: "/work",
+    flag: "case.access-bank",
+    stopSlug: "access-bank",
+    status: "planned",
+  },
 ];
 
 function route(...args: Parameters<typeof buildWorkRoute>) {

@@ -67,6 +67,7 @@ test.describe("lab strip", () => {
     ]);
     expect(await hrefs("FastPilot")).toEqual([
       ["GitHub (FastPilot, opens in a new tab)", "https://github.com/olaheavy-dev/fastpilot"],
+      ["Try it (FastPilot, opens in a new tab)", "https://fastpilot.olaheavy.dev"],
       [
         "Demo video (FastPilot, opens in a new tab)",
         "https://www.loom.com/share/a1d6bf3ee7c54e5c93de4ac8c280992f",

@@ -45,8 +45,10 @@ export function visiblePages(flags: FeatureFlags, viewer: Viewer): PageEntry[] {
 }
 
 export type CaseStudyEntry = {
-  /** The case study's own slug, which is its URL: `/work/<slug>`. */
+  /** The case study's own slug, the last part of its address. */
   slug: string;
+  /** The section it lives under: an employer's under Work, a product's under Lab (issue #175). */
+  base: "/work" | "/lab";
   flag: `case.${string}`;
   /** The stop it belongs to, when it belongs to one (Foresight is a Lab project). */
   stopSlug: string | null;
@@ -59,18 +61,38 @@ export type CaseStudyEntry = {
  * one list for every place that links to a case study. None has shipped, so all are planned.
  */
 export const caseStudyRegistry: readonly CaseStudyEntry[] = [
-  { slug: "hbk-aiana", flag: "case.hbk-aiana", stopSlug: "hbk", status: "planned" },
-  { slug: "optty", flag: "case.optty", stopSlug: "optty", status: "planned" },
-  { slug: "access-bank", flag: "case.access-bank", stopSlug: "access-bank", status: "planned" },
-  { slug: "foresight", flag: "case.foresight", stopSlug: null, status: "planned" },
+  { slug: "hbk-aiana", base: "/work", flag: "case.hbk-aiana", stopSlug: "hbk", status: "planned" },
+  { slug: "optty", base: "/work", flag: "case.optty", stopSlug: "optty", status: "planned" },
+  {
+    slug: "access-bank",
+    base: "/work",
+    flag: "case.access-bank",
+    stopSlug: "access-bank",
+    status: "planned",
+  },
+  { slug: "foresight", base: "/work", flag: "case.foresight", stopSlug: null, status: "planned" },
+  { slug: "fastpilot", base: "/lab", flag: "case.fastpilot", stopSlug: null, status: "planned" },
 ];
 
-/** The URL of a case study this viewer can open: live, and its flag is visible. Otherwise null. */
+/**
+ * The URL of a case study this viewer can open: live, and its flag is visible. One in the Lab
+ * also needs the Lab page's flag, because its page is gated by both. Otherwise null.
+ */
 export function caseStudyHref(
   entry: CaseStudyEntry | undefined,
   flags: FeatureFlags,
   viewer: Viewer,
-): `/work/${string}` | null {
+): `${CaseStudyEntry["base"]}/${string}` | null {
   if (!entry || entry.status !== "live" || !isFlagVisible(flags, entry.flag, viewer)) return null;
-  return `/work/${entry.slug}`;
+  if (entry.base === "/lab" && !isFlagVisible(flags, "page.lab", viewer)) return null;
+  return `${entry.base}/${entry.slug}`;
+}
+
+/** The addresses of the case studies this viewer can open, in registry order. */
+export function visibleCaseStudies(
+  flags: FeatureFlags,
+  viewer: Viewer,
+  registry: readonly CaseStudyEntry[] = caseStudyRegistry,
+): string[] {
+  return registry.flatMap((entry) => caseStudyHref(entry, flags, viewer) ?? []);
 }

@@ -41,7 +41,7 @@ export type WorkTicketModel = {
   /** The stop's areas as the words shown beside "Read more", in the order stored on the stop. */
   areas: string[];
   /** The case study when it is live and visible, else null (no link). */
-  href: `/work/${string}` | null;
+  href: ReturnType<typeof caseStudyHref>;
   era: WorkEra;
   /** True while the stop is current (no end year). */
   current: boolean;

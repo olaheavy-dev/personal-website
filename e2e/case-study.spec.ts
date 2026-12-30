@@ -23,7 +23,35 @@ const steps = [
 ];
 const playName = "Play the film, 58 seconds, with sound";
 
+const remote = Boolean(process.env.E2E_BASE_URL);
+
+/** The flags of a live site decide whether the page shows. Hidden, it answers 404: nothing to test. */
+function onlyWhileShown() {
+  test.beforeEach(async ({ request }) => {
+    if (!remote) return;
+    test.skip((await request.get(path)).status() === 404, "the live site hides this page");
+  });
+}
+
+test("a live site lists the page in its site map only while it shows it", async ({ request }) => {
+  test.skip(!remote, "e2e/flags.spec.ts tests both cases locally");
+  // The two are cached apart, so just after a flag changes they can disagree for a few seconds.
+  await expect
+    .poll(
+      async () => {
+        const page = (await request.get(path)).status();
+        const map = await request.get("/sitemap.xml");
+        const listed = (await map.text()).includes(`${path}</loc>`);
+        return `page ${page}, site map ${map.status()}, ${listed ? "listed" : "not listed"}`;
+      },
+      { timeout: 15_000 },
+    )
+    .toMatch(/^(page 200, site map 200, listed|page 404, site map 200, not listed)$/);
+});
+
 test.describe("case study page", () => {
+  onlyWhileShown();
+
   test("answers 200 with its title, description, canonical link and one h1", async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
@@ -149,6 +177,7 @@ test.describe("case study page", () => {
 });
 
 test.describe("without JavaScript", () => {
+  onlyWhileShown();
   test.use({ javaScriptEnabled: false });
 
   test("the whole page can be read and the film can be reached", async ({ page }) => {

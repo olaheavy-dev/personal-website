@@ -33,6 +33,7 @@ Before using a package's API, read the official documentation for the **pinned**
 | Zod                                                                           | 4.6.7                                               | https://zod.dev/                                                                                                                                                                   |
 | Remotion (`remotion`, `@remotion/cli`; development only, `tools/explainers/`) | 4.0.547                                             | https://www.remotion.dev/docs/ · licence: https://www.remotion.dev/docs/license                                                                                                    |
 | Three.js, React Three Fiber, `@remotion/three` (same limits as Remotion)      | 0.187.0, 9.8.2, 4.0.547                             | https://threejs.org/docs/ · https://r3f.docs.pmnd.rs/ · https://www.remotion.dev/docs/three                                                                                        |
+| GSAP with ScrollTrigger (`gsap`; FastPilot's case study only)                 | 3.15.1                                              | https://gsap.com/docs/v3/Plugins/ScrollTrigger/ · licence: https://gsap.com/standard-license                                                                                       |
 
 ## GitHub Actions (pinned by commit SHA)
 

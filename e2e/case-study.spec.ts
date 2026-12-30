@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 // FastPilot's case study (/lab/fastpilot, issue #161).
 
@@ -164,5 +164,295 @@ test.describe("without JavaScript", () => {
     ]);
     for (const name of steps) await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
     await expect(page.getByRole("link", { name: playName })).toHaveAttribute("href", film);
+  });
+});
+
+test.describe("the scroll story", () => {
+  test.beforeEach(() => {
+    test.skip(test.info().project.name !== "desktop-light", "it sets its own window sizes");
+  });
+
+  const story = (page: Page) => page.locator("[data-track]");
+  const stage = (page: Page) => page.locator("[data-stage]");
+  const pinned = (page: Page) => page.locator("[data-pinned]");
+  const skip = (page: Page) => page.getByRole("link", { name: "Skip the story" });
+  const scrollTo = (page: Page, y: number) =>
+    page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+  const opacities = (page: Page) =>
+    page
+      .locator("[data-step]")
+      .evaluateAll((all) => all.map((step) => Number(getComputedStyle(step).opacity)));
+
+  /** Opens the page, comes near the story, and waits until the motion runs. */
+  async function begin(page: Page, size = { width: 1440, height: 900 }) {
+    await page.setViewportSize(size);
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const top = await story(page).evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await scrollTo(page, top - size.height - 300);
+    await expect(pinned(page)).toBeVisible();
+  }
+  /** Scrolls so far through the story: 0 where it stops, 1 where it lets go. */
+  async function goTo(page: Page, part: number) {
+    const y = await story(page).evaluate((track, at) => {
+      const held = track.querySelector<HTMLElement>("[data-stage]")!;
+      const start = track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(held).top);
+      return start + at * ((track as HTMLElement).offsetHeight - held.offsetHeight);
+    }, part);
+    await scrollTo(page, y);
+  }
+  const middleOf = (step: number) => (step + 0.6) / 4.95;
+  const only = (step: number) => steps.map((_, i) => (i === step ? 1 : 0));
+
+  /** Every script the page downloads that is GSAP. */
+  function watchForGsap(page: Page) {
+    const found: Promise<boolean>[] = [];
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "script")
+        found.push(
+          response.text().then(
+            (body) => body.includes("ScrollTrigger"),
+            () => false,
+          ),
+        );
+    });
+    return async () => (await Promise.all(found)).filter(Boolean).length;
+  }
+
+  test("plays its five steps forward and back, and keeps every heading for screen readers", async ({
+    page,
+  }) => {
+    await begin(page);
+    for (const step of [0, 1, 2, 3, 4, 3, 2, 1, 0]) {
+      await goTo(page, middleOf(step));
+      await expect.poll(() => opacities(page), { message: steps[step] }).toEqual(only(step));
+      for (const name of steps)
+        await expect(page.getByRole("heading", { level: 3, name, includeHidden: false })).toHaveCount(1);
+      const { y, height } = (await stage(page).boundingBox())!;
+      expect(Math.round(y)).toBe(72);
+      expect(Math.round(y + height)).toBe(900);
+    }
+  });
+
+  test("draws the diagram step by step, and its waiting words stay readable", async ({ page }) => {
+    await begin(page);
+    await goTo(page, middleOf(1));
+    const opacity = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluateAll((all) => [...new Set(all.map((el) => getComputedStyle(el).opacity))]);
+    await expect.poll(() => opacity('[data-n="1"] :is(rect, text)')).toEqual(["1"]);
+    expect(await opacity('[data-n="4"] rect')).toEqual(["0.22"]);
+    expect(await opacity('[data-n="4"] text')).toEqual(["0.85"]);
+    const results = await new AxeBuilder({ page }).include("[data-stage]").analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("downloads GSAP only when the story is near", async ({ page }) => {
+    const gsap = watchForGsap(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path, { waitUntil: "networkidle" });
+    expect(await gsap()).toBe(0);
+    await story(page).evaluate((el) =>
+      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 1200, behavior: "instant" }),
+    );
+    await expect(pinned(page)).toBeVisible();
+    expect(await gsap()).toBeGreaterThan(0);
+  });
+
+  test("stops in the right place after the page above it grows", async ({ page }) => {
+    await begin(page);
+    const words = page.getByText("Read the film: what it says and shows");
+    await words.click();
+    await expect(page.getByText("Music plays under the voice.")).toBeVisible();
+    // ScrollTrigger measures again within about 200 ms of a change.
+    await page.waitForTimeout(500);
+    await goTo(page, middleOf(2));
+    await expect.poll(() => opacities(page)).toEqual(only(2));
+    await goTo(page, 0);
+    await expect.poll(() => opacities(page)).toEqual(only(0));
+  });
+
+  test("keeps the visitor's step when the window becomes small in the middle, and large again", async ({
+    page,
+  }) => {
+    await begin(page);
+    await goTo(page, middleOf(2));
+    await expect.poll(() => opacities(page)).toEqual(only(2));
+    await page.setViewportSize({ width: 700, height: 900 });
+    await expect(pinned(page)).toHaveCount(0);
+    await expect.poll(() => opacities(page)).toEqual([1, 1, 1, 1, 1]);
+    await expect(page.getByRole("heading", { level: 3, name: steps[2] })).toBeInViewport();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(pinned(page)).toHaveCount(1);
+    await expect.poll(() => opacities(page)).toEqual(only(2));
+  });
+
+  test("keeps the visitor's step when the page above wraps again at another large size", async ({ page }) => {
+    await begin(page);
+    // Just after a change of step, where a small drift shows.
+    await goTo(page, 3.4 / 4.95);
+    await expect.poll(() => opacities(page)).toEqual(only(3));
+    const part = () =>
+      story(page).evaluate((track) => {
+        const held = track.querySelector<HTMLElement>("[data-stage]")!;
+        const gone = parseFloat(getComputedStyle(held).top) - track.getBoundingClientRect().top;
+        return gone / ((track as HTMLElement).offsetHeight - held.offsetHeight);
+      });
+    for (const width of [900, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(600);
+      expect(await part(), `${width}`).toBeCloseTo(3.4 / 4.95, 2);
+      await expect.poll(() => opacities(page)).toEqual(only(3));
+    }
+  });
+
+  test("never pulls the visitor back when it measures again while they scroll", async ({ page }) => {
+    // The visitor must move in the very frame that measures, just before it. This loop starts before
+    // GSAP's own, so its callback runs first in every frame; the test then tries each frame around
+    // the 200 ms that ScrollTrigger waits after a window change.
+    await page.addInitScript(() => {
+      const hooks = window as unknown as { onFrame?: () => void };
+      const loop = () => {
+        requestAnimationFrame(loop);
+        hooks.onFrame?.();
+      };
+      requestAnimationFrame(loop);
+    });
+    await begin(page);
+    await goTo(page, middleOf(1));
+    await expect.poll(() => opacities(page)).toEqual(only(1));
+    const pulled = await page.evaluate(async () => {
+      const hooks = window as unknown as { onFrame?: () => void };
+      const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+      const moves: number[] = [];
+      for (let frame = 8; frame <= 18; frame += 1) {
+        await wait(400);
+        const to = scrollY + (frame % 2 ? -600 : 600);
+        let count = 0;
+        window.dispatchEvent(new Event("resize"));
+        await new Promise<void>((done) => {
+          hooks.onFrame = () => {
+            count += 1;
+            if (count < frame) return;
+            hooks.onFrame = undefined;
+            window.scrollTo({ top: to, behavior: "instant" });
+            done();
+          };
+        });
+        await wait(300);
+        moves.push(Math.round(Math.abs(scrollY - to)));
+      }
+      return moves;
+    });
+    expect(Math.max(...pulled), pulled.join(" ")).toBeLessThan(2);
+  });
+
+  test("does not move a visitor below the story when the window changes", async ({ page }) => {
+    await begin(page);
+    const heading = page.getByRole("heading", { level: 2, name: "How strangers' code is kept contained" });
+    await heading.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const place = async () => (await heading.boundingBox())!.y;
+    await page.waitForTimeout(300); // the story sees the scroll in the next frame
+    // Only the height changes, so nothing above wraps again and any move is the story's.
+    await page.setViewportSize({ width: 1440, height: 690 });
+    await expect(pinned(page)).toHaveCount(0);
+    const small = await place();
+    expect(small).toBeGreaterThan(0);
+    expect(small).toBeLessThan(690);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(pinned(page)).toHaveCount(1);
+    expect(Math.abs((await place()) - small)).toBeLessThan(5);
+  });
+
+  for (const size of [
+    { width: 1280, height: 720 },
+    { width: 861, height: 700 },
+    { width: 1920, height: 1080 },
+  ])
+    test(`fits below the header at ${size.width} by ${size.height}`, async ({ page }) => {
+      await begin(page, size);
+      for (const step of [0, 1, 2, 3, 4]) {
+        await goTo(page, middleOf(step));
+        await expect.poll(() => opacities(page)).toEqual(only(step));
+        const words = (await page.locator("[data-step]").nth(step).boundingBox())!;
+        const bars = (await page.locator("[data-bar]").first().locator("..").boundingBox())!;
+        const map = (await page.locator(".story-map").boundingBox())!;
+        const list = (await page.locator("[data-stage] ol").boundingBox())!;
+        expect(words.y + words.height / 2, "in the middle of its place").toBeCloseTo(
+          list.y + list.height / 2,
+          0,
+        );
+        expect(bars.y).toBeGreaterThanOrEqual(72);
+        expect(words.y, "clear of the progress bars").toBeGreaterThan(bars.y + bars.height);
+        expect(words.y + words.height).toBeLessThanOrEqual(size.height);
+        expect(map.y).toBeGreaterThanOrEqual(72);
+        expect(map.y + map.height).toBeLessThanOrEqual(size.height);
+      }
+    });
+
+  for (const { name, width, height, reducedMotion } of [
+    { name: "a low window", width: 1280, height: 640, reducedMotion: "no-preference" },
+    { name: "a phone", width: 390, height: 844, reducedMotion: "no-preference" },
+    { name: "less motion", width: 1440, height: 900, reducedMotion: "reduce" },
+  ] as const)
+    test(`stays still, without GSAP, for ${name}`, async ({ page }) => {
+      const gsap = watchForGsap(page);
+      await page.emulateMedia({ reducedMotion });
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      for (const step of steps) {
+        const heading = page.getByRole("heading", { level: 3, name: step });
+        await heading.scrollIntoViewIfNeeded();
+        await expect(heading).toBeInViewport();
+      }
+      await page.waitForLoadState("networkidle");
+      expect(await opacities(page)).toEqual([1, 1, 1, 1, 1]);
+      expect(await gsap()).toBe(0);
+      await expect(skip(page)).toBeHidden();
+      await expect(pinned(page)).toHaveCount(0);
+    });
+
+  test("can be skipped: the focus goes to the next heading", async ({ page }) => {
+    await begin(page);
+    await skip(page).focus();
+    await page.keyboard.press("Enter");
+    const next = page.getByRole("heading", { level: 2, name: "How strangers' code is kept contained" });
+    await expect(next).toBeFocused();
+    await expect(next).toBeInViewport();
+  });
+
+  test("brings the visitor back to the same place after a link and Back", async ({ page }) => {
+    await begin(page);
+    const heading = page.getByRole("heading", { level: 2, name: "Two decisions the numbers made" });
+    await heading.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const before = (await heading.boundingBox())!.y;
+    // Not Playwright's click: it scrolls the sticky header into view first, which moves the page.
+    await page
+      .getByRole("link", { name: /Sunkanmi/ })
+      .first()
+      .evaluate((link: HTMLElement) => link.click());
+    await expect(page).toHaveURL(/\/$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/fastpilot$/);
+    await expect(pinned(page)).toHaveCount(1);
+    await expect.poll(async () => Math.abs((await heading.boundingBox())!.y - before)).toBeLessThan(2);
+  });
+
+  test("keeps the still version when GSAP cannot be downloaded", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(String(error)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path, { waitUntil: "networkidle" });
+    const lost = page.waitForEvent("requestfailed");
+    await page.route("**/_next/static/**", (route) => route.abort());
+    await story(page).evaluate((el) =>
+      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 1200, behavior: "instant" }),
+    );
+    await lost;
+    await page.waitForTimeout(300);
+    expect(await opacities(page)).toEqual([1, 1, 1, 1, 1]);
+    await expect(pinned(page)).toHaveCount(0);
+    expect(errors).toEqual([]);
   });
 });

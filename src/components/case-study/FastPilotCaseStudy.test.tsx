@@ -7,6 +7,23 @@ const repo = "https://github.com/olaheavy-dev/fastpilot";
 const show = (liveUrl: string | null = live) =>
   render(<FastPilotCaseStudy liveUrl={liveUrl} repoUrl={repo} />);
 
+// jsdom has neither of these. A small window that is never near the story: the still version.
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+});
+afterEach(() => vi.unstubAllGlobals());
+
 describe("FastPilotCaseStudy", () => {
   it("has one h1 and its parts in the approved order", () => {
     show();
@@ -87,9 +104,9 @@ describe("FastPilotCaseStudy", () => {
     expect(code).toHaveTextContent("Oversized: 413 {'detail': 'Maximum upload size is 64 bytes'}");
   });
 
-  it("gives the scroll story its hooks, a described diagram, and nothing to skip while it is still", () => {
+  it("gives the scroll story its hooks, a described diagram and a way past it", () => {
     show();
-    const story = document.querySelector("[data-story]")!;
+    const story = document.querySelector("[data-track] > [data-stage]")!;
     expect(story.querySelectorAll("[data-step]")).toHaveLength(5);
     expect(story.querySelectorAll("[data-bar]")).toHaveLength(5);
     const values = (name: string) =>
@@ -97,6 +114,8 @@ describe("FastPilotCaseStudy", () => {
     expect(values("data-n")).toEqual(new Set(["0", "1", "2", "3", "4"]));
     expect(values("data-s")).toEqual(new Set(["0", "1", "2", "3", "4"]));
     expect(within(story as HTMLElement).getByRole("img")).toHaveAccessibleName(/^FastPilot's parts/);
-    expect(screen.queryByText("Skip the story")).toBeNull();
+    // Its target must exist. It shows only while the story runs (e2e/case-study.spec.ts).
+    expect(screen.getByText("Skip the story")).toHaveAttribute("href", "#contained");
+    expect(document.getElementById("contained")).toHaveAttribute("tabindex", "-1");
   });
 });
